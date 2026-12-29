@@ -2,9 +2,7 @@
 
 import { useInView } from "framer-motion";
 import { Check } from "lucide-react";
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { validateIntake, type Intake, type IntakeErrors } from "@/lib/intake";
+import { useEffect, useRef, useState } from "react";
 import { ADDONS, TRACKS, calculateQuote, formatPrice, type AddonId, type Currency, type TrackId } from "@/lib/pricing";
 import { fill } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
@@ -12,22 +10,14 @@ import { Button } from "./Button";
 import { SectionHeader } from "./kinetic";
 import { QuoteSummary } from "./QuoteSummary";
 
-const CheckoutModal = dynamic(() => import("./CheckoutModal").then((module) => module.CheckoutModal), { ssr: false });
-const CallModal = dynamic(() => import("./CallModal").then((module) => module.CallModal), { ssr: false });
-
-const EMPTY_INTAKE: Intake = { name: "", email: "", company: "", vat: "", brief: "" };
-
 export function QuoteBuilder() {
   const { t, lang } = useLanguage();
   const [trackId, setTrackId] = useState<TrackId>("business");
   const [addonIds, setAddonIds] = useState<AddonId[]>([]);
   const [chosenCurrency, setChosenCurrency] = useState<Currency | null>(null);
-  const [intake, setIntake] = useState<Intake>(EMPTY_INTAKE);
-  const [errors, setErrors] = useState<IntakeErrors>({});
-  const [modal, setModal] = useState<"checkout" | "call" | null>(null);
 
   const optionsRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLFormElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const optionsInView = useInView(optionsRef, { margin: "-30% 0px -20% 0px" });
   const panelInView = useInView(panelRef, { amount: 0.05 });
 
@@ -35,7 +25,7 @@ export function QuoteBuilder() {
   const currency = chosenCurrency ?? (lang === "pl" ? "PLN" : "EUR");
   const quote = calculateQuote(trackId, addonIds, currency);
 
-  // A panel taller than the screen sticks by its bottom edge, so the buttons stay reachable.
+  // A panel taller than the screen sticks by its bottom edge, so its buttons stay reachable.
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
@@ -50,24 +40,6 @@ export function QuoteBuilder() {
       window.removeEventListener("resize", update);
     };
   }, []);
-
-  const changeIntake = (field: keyof Intake, value: string) => {
-    const next = { ...intake, [field]: value };
-    setIntake(next);
-    // Once a field is marked wrong, clear the message as soon as the value is right.
-    if (field !== "company" && errors[field] && !validateIntake(next)[field]) {
-      setErrors((current) => ({ ...current, [field]: undefined }));
-    }
-  };
-
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const found = validateIntake(intake);
-    setErrors(found);
-    const first = (["name", "email", "vat", "brief"] as const).find((field) => found[field]);
-    if (first) document.getElementById(`intake-${first}`)?.focus();
-    else setModal("checkout");
-  };
 
   const toggleAddon = (id: AddonId) =>
     setAddonIds((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]));
@@ -169,16 +141,7 @@ export function QuoteBuilder() {
             </fieldset>
           </div>
 
-          <QuoteSummary
-            ref={panelRef}
-            quote={quote}
-            currency={currency}
-            intake={intake}
-            errors={errors}
-            onIntakeChange={changeIntake}
-            onSubmit={submit}
-            onCall={() => setModal("call")}
-          />
+          <QuoteSummary ref={panelRef} quote={quote} currency={currency} />
         </div>
       </div>
 
@@ -198,8 +161,6 @@ export function QuoteBuilder() {
         </div>
       )}
 
-      <CheckoutModal open={modal === "checkout"} onClose={() => setModal(null)} quote={quote} currency={currency} intake={intake} />
-      <CallModal open={modal === "call"} onClose={() => setModal(null)} quote={quote} currency={currency} intake={intake} />
     </section>
   );
 }

@@ -21,17 +21,14 @@ export const ADDONS = [
 export type TrackId = (typeof TRACKS)[number]["id"];
 export type AddonId = (typeof ADDONS)[number]["id"];
 
-export const DEPOSIT_RATE = 0.5;
-
 export function calculateQuote(trackId: TrackId, addonIds: AddonId[], currency: Currency) {
   const track = TRACKS.find((t) => t.id === trackId) ?? TRACKS[0];
   const addons = ADDONS.filter((a) => addonIds.includes(a.id));
   const oneOff = addons.filter((a) => !a.monthly);
   const total = track.price[currency] + oneOff.reduce((sum, a) => sum + a.price[currency], 0);
-  const deposit = Math.round(total * DEPOSIT_RATE);
-  // The retainer is billed after launch, so it never enters the total or the deposit.
+  // The retainer is billed after launch, so it never enters the total.
   const monthly = addons.filter((a) => a.monthly).reduce((sum, a) => sum + a.price[currency], 0);
-  return { track, addons, oneOff, total, deposit, balance: total - deposit, monthly };
+  return { track, addons, total, monthly };
 }
 
 export type Quote = ReturnType<typeof calculateQuote>;
@@ -42,14 +39,4 @@ export function formatPrice(amount: number, currency: Currency, lang: Lang) {
   const n = new Intl.NumberFormat(LOCALES[lang], { useGrouping: "always" } as Intl.NumberFormatOptions).format(amount);
   if (currency === "PLN") return `${n}\u00a0${lang === "pl" ? "zł" : "PLN"}`;
   return lang === "en" ? `€${n}` : `${n}\u00a0€`;
-}
-
-export function formatDay(date: Date, lang: Lang, style: "short" | "long") {
-  return new Intl.DateTimeFormat(LOCALES[lang], { weekday: style, day: "numeric", month: style }).format(date);
-}
-
-/** Letters, digits, dashes and underscores only, as Stripe's client_reference_id requires. */
-export function orderReference(quote: Quote, currency: Currency) {
-  const extras = quote.addons.map((a) => a.id).join("-") || "base";
-  return `${quote.track.id}_${extras}_${currency}_${quote.deposit}`;
 }
