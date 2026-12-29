@@ -19,7 +19,19 @@ const FLATS: FlatStatus[][] = [
 const FLAT_AREAS = [48, 63, 74, 39];
 const FLAT_ROOMS = [2, 3, 4, 2];
 
-export function TopolaMockup() {
+const WALLS = {
+  brick: { wall: "#a84f38", roof: "#7c3a2a" },
+  green: { wall: "#4d6b57", roof: "#33493b" },
+};
+export type Facade = keyof typeof WALLS;
+
+const Bar = ({ className }: { className: string }) => <span className={`block bg-[#1d2b33]/20 ${className}`} />;
+
+/**
+ * `stage` lets the Live Build Room show the site half built:
+ * 1 wireframe, 2 colours and type, 3 apartments, 4 enquiries, 5 languages. The default is the finished site.
+ */
+export function TopolaMockup({ stage = 6, facade = "brick" }: { stage?: number; facade?: Facade }) {
   const { t } = useLanguage();
   const copy = t.mock.topola;
   const [picked, setPicked] = useState<[number, number]>([0, 2]);
@@ -28,18 +40,37 @@ export function TopolaMockup() {
   const floor = FLATS.length - row;
   const status = FLATS[row][col];
 
+  const wireframe = stage === 1;
+
   return (
-    <div className="@container min-h-[400px] bg-[#cfe3ee] text-[#1d2b33]">
-      <p className="px-5 pt-4 text-lg font-bold @2xl:px-8">Topola 9</p>
-      <div className="grid @2xl:grid-cols-[1.25fr_1fr]">
-        <div className="relative mt-3 px-5 @2xl:order-2 @2xl:mt-0 @2xl:self-end @2xl:pl-0 @2xl:pr-8">
-          <div className="mx-auto h-4 w-[86%] bg-[#7c3a2a]" />
-          <div className="bg-[#a84f38] px-3 pb-0 pt-3 @2xl:px-4">
+    <div className={`@container flex min-h-[400px] flex-col text-[#1d2b33] transition-colors duration-500 ${wireframe ? "bg-[#eef0f2]" : "bg-[#cfe3ee]"}`}>
+      <div className="flex min-h-11 items-end justify-between px-5 @2xl:px-8">
+        {wireframe ? <Bar className="h-5 w-24" /> : <p className="text-lg font-bold">Topola 9</p>}
+        {stage === 5 && <p className="text-sm font-bold">PL / EN / DE</p>}
+      </div>
+      <div className="grid grow @2xl:grid-cols-[1.25fr_1fr]">
+        <div className="relative mt-3 px-5 @2xl:order-2 @2xl:self-end @2xl:pl-0 @2xl:pr-8">
+          <div
+            className={`mx-auto h-4 w-[86%] transition-colors duration-500 ${wireframe ? "border-2 border-b-0 border-dashed border-[#77818c]" : ""}`}
+            style={wireframe ? undefined : { background: WALLS[facade].roof }}
+          />
+          <div
+            className={`border-2 border-b-0 px-3 pb-0 pt-3 transition-colors duration-500 @2xl:px-4 ${wireframe ? "border-dashed border-[#77818c]" : "border-transparent"}`}
+            style={wireframe ? undefined : { background: WALLS[facade].wall, borderColor: WALLS[facade].wall }}
+          >
             {FLATS.map((flats, r) => (
               <div key={r} className="mb-3 grid grid-cols-4 gap-2 @2xl:gap-3">
                 {flats.map((flat, c) => {
                   const number = `${FLATS.length - r}0${c + 1}`;
                   const active = r === row && c === col;
+                  if (stage < 3) {
+                    return (
+                      <span
+                        key={c}
+                        className={`h-14 @2xl:h-[68px] ${wireframe ? "border-2 border-dashed border-[#77818c]" : "border-b-[6px] border-[#f3dccf] bg-[#fff8e8]"}`}
+                      />
+                    );
+                  }
                   return (
                     <button
                       key={c}
@@ -67,46 +98,70 @@ export function TopolaMockup() {
                 })}
               </div>
             ))}
-            <div className="mx-auto h-9 w-14 rounded-t-full bg-[#1d2b33]" />
+            <div className={`mx-auto h-9 w-14 rounded-t-full ${wireframe ? "border-2 border-b-0 border-dashed border-[#77818c]" : "bg-[#1d2b33]"}`} />
           </div>
         </div>
-        <div className="bg-[#cfe3ee] p-5 @2xl:p-8 @2xl:pt-10">
-          <p className="text-3xl font-bold leading-tight tracking-tight">{copy.pick}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {(
-              [
-                ["free", "#fff8e8"],
-                ["reserved", "#e9b9a6"],
-                ["sold", "#5c2a1e"],
-              ] as const
-            ).map(([key, colour]) => (
-              <li key={key} className="flex items-center gap-2">
-                <span className="size-3.5 border border-[#1d2b33]" style={{ background: colour }} />
-                {copy[key]}
-              </li>
-            ))}
-          </ul>
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 border-t-2 border-[#1d2b33]">
-            {[
-              [copy.flat, `${floor}0${col + 1}`],
-              [copy.floor, String(floor)],
-              [copy.rooms, String(FLAT_ROOMS[col])],
-              [copy.area, `${FLAT_AREAS[col] + floor} m²`],
-            ].map(([label, value]) => (
-              <div key={label} className="border-b border-[#1d2b33]/30 py-2">
-                <dt className="text-sm">{label}</dt>
-                <dd className="text-xl font-bold tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <button
-            type="button"
-            disabled={asked || status !== "free"}
-            onClick={() => setAsked(true)}
-            className="mt-5 min-h-12 w-full bg-[#1d2b33] px-4 font-bold text-white outline-offset-2 outline-[#a84f38] hover:bg-[#7c3a2a] disabled:bg-[#b4cbd8] disabled:text-[#1d2b33]"
-          >
-            {asked ? copy.asked : status === "free" ? copy.ask : copy.reserved}
-          </button>
+        <div className="p-5 @2xl:p-8 @2xl:pt-10">
+          {wireframe ? (
+            <div className="space-y-2.5">
+              <Bar className="h-7 w-4/5" />
+              <Bar className="h-7 w-1/2" />
+            </div>
+          ) : (
+            <p className="text-3xl font-bold leading-tight tracking-tight">{copy.pick}</p>
+          )}
+          {stage < 3 ? (
+            <div aria-hidden="true" className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
+              {FLAT_AREAS.map((area) => (
+                <div key={area} className="space-y-2">
+                  <Bar className="h-3 w-1/2" />
+                  <Bar className="h-5 w-3/4" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {(
+                  [
+                    ["free", "#fff8e8"],
+                    ["reserved", "#e9b9a6"],
+                    ["sold", "#5c2a1e"],
+                  ] as const
+                ).map(([key, colour]) => (
+                  <li key={key} className="flex items-center gap-2">
+                    <span className="size-3.5 border border-[#1d2b33]" style={{ background: colour }} />
+                    {copy[key]}
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 border-t-2 border-[#1d2b33]">
+                {[
+                  [copy.flat, `${floor}0${col + 1}`],
+                  [copy.floor, String(floor)],
+                  [copy.rooms, String(FLAT_ROOMS[col])],
+                  [copy.area, `${FLAT_AREAS[col] + floor} m²`],
+                ].map(([label, value]) => (
+                  <div key={label} className="border-b border-[#1d2b33]/30 py-2">
+                    <dt className="text-sm">{label}</dt>
+                    <dd className="text-xl font-bold tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+          {stage < 4 ? (
+            <div className="mt-5 h-12 border-2 border-dashed border-[#77818c]" />
+          ) : (
+            <button
+              type="button"
+              disabled={asked || status !== "free"}
+              onClick={() => setAsked(true)}
+              className="mt-5 min-h-12 w-full bg-[#1d2b33] px-4 font-bold text-white outline-offset-2 outline-[#a84f38] hover:bg-[#7c3a2a] disabled:bg-[#b4cbd8] disabled:text-[#1d2b33]"
+            >
+              {asked ? copy.asked : status === "free" ? copy.ask : copy.reserved}
+            </button>
+          )}
         </div>
       </div>
     </div>

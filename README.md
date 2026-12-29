@@ -31,6 +31,7 @@ adds the contact email, order form, deposit checkout, call booking and a privacy
 | Any text, in all four languages | `src/lib/translations.ts` |
 | Site address | `src/lib/site-config.ts` |
 | Colours for both themes | `src/app/globals.css` |
-| Case studies and their previews | `src/components/WorkShowcase.tsx`, `WorkMockups.tsx` |
+| Case studies and their previews | `src/components/WorkShowcase.tsx`, `WorkMockups.tsx`, `ConceptMockups.tsx` |
+| Sample Live Build Room (demo only, no client data) | `src/components/LiveRoom.tsx` |
 
 `/?lang=pl` (or `fr`, `de`, `en`) opens the site in that language.
