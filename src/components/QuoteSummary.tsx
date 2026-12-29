@@ -2,14 +2,13 @@
 
 import { AnimatePresence } from "framer-motion";
 import * as m from "framer-motion/m";
-import { Check, Copy, Mail } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useEffect, useState, type Ref } from "react";
 import { estimateText } from "@/lib/estimate";
 import { formatPrice, type Currency, type Quote } from "@/lib/pricing";
-import { CONTACT_EMAIL } from "@/lib/site-config";
 import { fill } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { Button, LinkButton } from "./Button";
+import { Button } from "./Button";
 
 type QuoteSummaryProps = { ref: Ref<HTMLElement>; quote: Quote; currency: Currency };
 
@@ -42,7 +41,6 @@ export function QuoteSummary({ ref, quote, currency }: QuoteSummaryProps) {
   const [copied, setCopied] = useState(false);
   const price = (amount: number) => formatPrice(amount, currency, lang);
   const text = estimateText(quote, currency, lang);
-  const emailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Eutopia Stack: ${t.quote.subject}`)}&body=${encodeURIComponent(`${text}\n\n`)}`;
 
   useEffect(() => {
     if (!copied) return;
@@ -52,10 +50,10 @@ export function QuoteSummary({ ref, quote, currency }: QuoteSummaryProps) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`${CONTACT_EMAIL}\n\n${text}`);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
     } catch {
-      // Clipboard access can be refused. The estimate and the address stay readable on the page.
+      // Clipboard access can be refused. The estimate stays readable on the page.
     }
   };
 
@@ -100,18 +98,11 @@ export function QuoteSummary({ ref, quote, currency }: QuoteSummaryProps) {
       </p>
 
       <div className="mt-6 grid gap-2.5">
-        <LinkButton href={emailHref}>
-          <Mail className="size-[18px] shrink-0" aria-hidden="true" />
-          {t.quote.email}
-        </LinkButton>
-        <Button variant="secondary" onClick={copy}>
+        <Button onClick={copy}>
           {copied ? <Check className="size-[18px] shrink-0" aria-hidden="true" /> : <Copy className="size-[18px] shrink-0" aria-hidden="true" />}
           <span aria-live="polite">{copied ? t.quote.copied : t.quote.copy}</span>
         </Button>
       </div>
-      <p className="mt-4 text-[0.9375rem] leading-snug">
-        {t.quote.ask} <span className="font-semibold">{CONTACT_EMAIL}</span>
-      </p>
     </section>
   );
 }

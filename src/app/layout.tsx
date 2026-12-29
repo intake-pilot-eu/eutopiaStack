@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { Providers } from "@/providers/Providers";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site-config";
+import { SITE_URL } from "@/lib/site-config";
 import { translations } from "@/lib/translations";
 import "./globals.css";
 
@@ -40,7 +40,6 @@ const organization = {
   name: "Eutopia Stack",
   description,
   url: SITE_URL,
-  email: CONTACT_EMAIL,
   address: { "@type": "PostalAddress", addressLocality: "Warsaw", addressCountry: "PL" },
   areaServed: ["PL", "EU"],
   availableLanguage: ["en", "pl", "fr", "de"],

@@ -16,12 +16,12 @@ npm run build      # writes the static site to out/
 ## Deploy on Netlify
 
 `netlify.toml` holds the build settings. `NEXT_PUBLIC_SITE_URL` sets the address used in metadata and the sitemap. It is read at
-build time and defaults to `https://eutopiastack.pl`.
+build time and defaults to `https://eutopiastack.netlify.app`.
 
 ## Two versions
 
-`main` is the portfolio version: a price estimator and an email link, with no forms and no payments. The `full-version` branch
-adds the order form, deposit checkout, call booking and a privacy policy draft.
+`main` is the portfolio version: a price estimator, with no forms, payments or contact details. The `full-version` branch
+adds the contact email, order form, deposit checkout, call booking and a privacy policy draft.
 
 ## Where things are
 
@@ -29,7 +29,7 @@ adds the order form, deposit checkout, call booking and a privacy policy draft.
 | --- | --- |
 | Prices, packages, delivery times | `src/lib/pricing.ts` |
 | Any text, in all four languages | `src/lib/translations.ts` |
-| Site address and contact email | `src/lib/site-config.ts` |
+| Site address | `src/lib/site-config.ts` |
 | Colours for both themes | `src/app/globals.css` |
 | Case studies and their previews | `src/components/WorkShowcase.tsx`, `WorkMockups.tsx` |
 

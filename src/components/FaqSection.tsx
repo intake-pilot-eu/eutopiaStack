@@ -2,7 +2,6 @@
 
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import { CONTACT_EMAIL } from "@/lib/site-config";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { MaskedWords } from "./kinetic";
 
@@ -16,13 +15,6 @@ export function FaqSection() {
         <h2 className="display text-[clamp(2.25rem,4.4vw,3.75rem)]">
           <MaskedWords text={t.faq.title} />
         </h2>
-        <p className="mt-6 text-muted">
-          {t.faq.more}
-          <br />
-          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-accent underline underline-offset-4">
-            {CONTACT_EMAIL}
-          </a>
-        </p>
       </div>
 
       <div className="border-t border-line">

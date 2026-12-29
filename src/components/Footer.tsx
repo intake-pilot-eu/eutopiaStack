@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL } from "@/lib/site-config";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { LanguageSwitcher, ThemeToggle } from "./Controls";
 import { Logo } from "./Logo";
@@ -19,10 +18,6 @@ export function Footer() {
           <Logo />
           <p className="mt-4 text-muted">
             {t.footer.location}
-            <br />
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
-              {CONTACT_EMAIL}
-            </a>
           </p>
         </div>
         <div className="flex flex-col gap-4 md:items-end">
