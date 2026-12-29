@@ -72,7 +72,7 @@ export function WorkShowcase() {
   const projects = PROJECTS.filter((project) => filter === "all" || project.category === filter);
 
   return (
-    <section id="work" className="shell pb-24 md:pb-36">
+    <section id="work" className="shell py-24 md:py-36">
       <SectionHeader title={t.work.title} intro={t.work.intro} />
 
       <div role="group" aria-label={t.work.filter} className="-mt-4 mb-10 flex flex-wrap gap-2">

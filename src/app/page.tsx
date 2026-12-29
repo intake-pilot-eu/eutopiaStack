@@ -2,6 +2,7 @@ import { Capabilities } from "@/components/Capabilities";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { HeroKinetic } from "@/components/HeroKinetic";
+import { IndustryPicker } from "@/components/IndustryPicker";
 import { LiveRoom } from "@/components/LiveRoom";
 import { Navbar } from "@/components/Navbar";
 import { QuoteBuilder } from "@/components/QuoteBuilder";
@@ -16,6 +17,7 @@ export default function Home() {
       <main id="content">
         <HeroKinetic />
         <Statement />
+        <IndustryPicker />
         <WorkShowcase />
         <LiveRoom />
         <Capabilities />
