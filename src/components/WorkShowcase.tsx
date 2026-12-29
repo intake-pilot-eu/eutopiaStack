@@ -1,53 +1,114 @@
 "use client";
 
+import { useInView } from "framer-motion";
 import * as m from "framer-motion/m";
 import { ArrowUpRight, Check } from "lucide-react";
-import { useState, type ComponentType } from "react";
-import type { Dictionary } from "@/lib/translations";
+import dynamic from "next/dynamic";
+import { useRef, useState, type ComponentType } from "react";
+import { fill, type Dictionary } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
+import { Button } from "./Button";
 import { Dialog } from "./Dialog";
 import { SectionHeader } from "./kinetic";
-import { FinOpsMockup, KlinikaMockup, VeloceMockup } from "./WorkMockups";
 
 type ProjectId = keyof Dictionary["work"]["items"];
-type Project = { id: ProjectId; name: string; stack: string; Mockup: ComponentType };
+type Category = Exclude<keyof Dictionary["work"]["filters"], "all">;
+type Project = { id: ProjectId; name: string; category: Category; stack: string; Mockup: ComponentType };
+
+const loading = () => <div className="h-[400px] bg-surface" />;
+const FinOps = dynamic(() => import("./WorkMockups").then((file) => file.FinOpsMockup), { loading });
+const Klinika = dynamic(() => import("./WorkMockups").then((file) => file.KlinikaMockup), { loading });
+const Veloce = dynamic(() => import("./WorkMockups").then((file) => file.VeloceMockup), { loading });
+const Topola = dynamic(() => import("./ConceptMockups").then((file) => file.TopolaMockup), { loading });
+const Szczaw = dynamic(() => import("./ConceptMockups").then((file) => file.SzczawMockup), { loading });
+const Kargoria = dynamic(() => import("./ConceptMockups").then((file) => file.KargoriaMockup), { loading });
+const Lekcjo = dynamic(() => import("./ConceptMockups").then((file) => file.LekcjoMockup), { loading });
+const Dachowatt = dynamic(() => import("./ConceptMockups").then((file) => file.DachowattMockup), { loading });
 
 const PROJECTS: Project[] = [
-  { id: "finops", name: "FinOps Flow", stack: "Next.js, TypeScript, PostgreSQL", Mockup: FinOpsMockup },
-  { id: "klinika", name: "Klinika Wilanów", stack: "Next.js, TypeScript, Headless CMS", Mockup: KlinikaMockup },
-  { id: "veloce", name: "Veloce Gear EU", stack: "Next.js, TypeScript, Stripe", Mockup: VeloceMockup },
+  { id: "finops", name: "FinOps Flow", category: "app", stack: "Next.js, TypeScript, PostgreSQL", Mockup: FinOps },
+  { id: "klinika", name: "Klinika Wilanów", category: "website", stack: "Next.js, TypeScript, Headless CMS", Mockup: Klinika },
+  { id: "veloce", name: "Veloce Gear EU", category: "store", stack: "Next.js, TypeScript, Stripe", Mockup: Veloce },
+  { id: "topola", name: "Topola 9", category: "website", stack: "Next.js, TypeScript, Headless CMS", Mockup: Topola },
+  { id: "szczaw", name: "Szczaw & Miód", category: "website", stack: "Next.js, TypeScript, Headless CMS", Mockup: Szczaw },
+  { id: "kargoria", name: "Kargoria", category: "app", stack: "Next.js, TypeScript, PostgreSQL", Mockup: Kargoria },
+  { id: "lekcjo", name: "Lekcjo", category: "app", stack: "Next.js, TypeScript, PostgreSQL, Stripe", Mockup: Lekcjo },
+  { id: "dachowatt", name: "Dachowatt", category: "website", stack: "Next.js, TypeScript", Mockup: Dachowatt },
 ];
+
+const FILTERS = ["all", "website", "app", "store"] as const;
+
+/** On phones, the rest wait behind a button so that the page stays short. */
+const PHONE_LIMIT = 4;
+
+/** Full-width cards keep the two-column grid free of gaps. */
+function isWide(index: number, count: number) {
+  if (count % 2 === 1) return index === 0;
+  return count === 8 && (index === 0 || index === 5);
+}
+
+/** Loads the interface shortly before the card scrolls into view. The fixed height prevents layout shifts. */
+function CardPreview({ Mockup }: { Mockup: ComponentType }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useInView(ref, { once: true, margin: "600px 0px" });
+  return (
+    <div ref={ref} className="h-[300px] overflow-hidden rounded-xl border border-line bg-surface md:h-[400px]">
+      {near && (
+        <div inert aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+          <Mockup />
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function WorkShowcase() {
   const { t } = useLanguage();
   const [openId, setOpenId] = useState<ProjectId | null>(null);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("all");
+  const [showAll, setShowAll] = useState(false);
   const open = PROJECTS.find((project) => project.id === openId);
   const openCopy = open && t.work.items[open.id];
+  const projects = PROJECTS.filter((project) => filter === "all" || project.category === filter);
 
   return (
     <section id="work" className="shell pb-24 md:pb-36">
       <SectionHeader title={t.work.title} intro={t.work.intro} />
 
+      <div role="group" aria-label={t.work.filter} className="-mt-4 mb-10 flex flex-wrap gap-2">
+        {FILTERS.map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={filter === key}
+            onClick={() => setFilter(key)}
+            className="min-h-11 rounded-lg border border-line px-4 font-semibold text-muted transition-colors hover:border-field hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
+          >
+            {t.work.filters[key]}
+          </button>
+        ))}
+      </div>
+
       <ul className="grid gap-x-8 gap-y-14 lg:grid-cols-2">
-        {PROJECTS.map(({ id, name, Mockup }, i) => {
+        {projects.map(({ id, name, Mockup }, i) => {
           const copy = t.work.items[id];
+          const wide = isWide(i, projects.length);
           return (
             <m.li
               key={id}
-              className={`reveal group relative ${i === 0 ? "lg:col-span-2 lg:grid lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-8" : ""}`}
+              className={`reveal group relative ${i >= PHONE_LIMIT && !showAll ? "max-md:hidden" : ""} ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-8" : ""}`}
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <div className="h-[340px] overflow-hidden rounded-xl border border-line md:h-[400px]">
-                <div inert aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:scale-[1.025]">
-                  <Mockup />
-                </div>
-              </div>
+              <CardPreview Mockup={Mockup} />
 
-              <div className={i === 0 ? "mt-6 lg:mt-0" : "mt-6"}>
-                <p className="relative mb-3 inline-block rounded-md border border-field bg-bg px-2.5 py-0.5 text-sm font-semibold">{t.work.concept}</p>
+              <div className={wide ? "mt-6 lg:mt-0" : "mt-6"}>
+                <p className="relative mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 bg-bg text-sm">
+                  <span className="rounded-md border border-field px-2.5 py-0.5 font-semibold">{t.work.concept}</span>
+                  <span className="text-muted">{copy.industry}</span>
+                </p>
                 <h3 className="title text-[clamp(1.6rem,2.6vw,2.1rem)]">
                   <button
                     type="button"
@@ -74,6 +135,12 @@ export function WorkShowcase() {
           );
         })}
       </ul>
+
+      {!showAll && projects.length > PHONE_LIMIT && (
+        <Button variant="secondary" onClick={() => setShowAll(true)} className="mt-12 w-full md:hidden">
+          {fill(t.work.showAll, { n: String(projects.length) })}
+        </Button>
+      )}
 
       <Dialog
         wide
