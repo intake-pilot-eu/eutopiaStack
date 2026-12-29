@@ -58,7 +58,7 @@ export function QuoteSummary({ ref, quote, currency }: QuoteSummaryProps) {
   };
 
   return (
-    <section ref={ref} aria-label={t.quote.step3} className="scroll-mt-24 rounded-xl border border-line bg-surface p-5 md:p-7 lg:sticky lg:top-[92px]">
+    <section ref={ref} aria-label={t.quote.step3} className="scroll-mt-24 slab rounded-xl border border-line bg-surface p-5 md:p-7 lg:sticky lg:top-[92px]">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="title text-2xl">{t.quote.step3}</h3>

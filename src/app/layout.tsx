@@ -47,6 +47,7 @@ const organization = {
 
 /**
  * Runs before first paint. Theme: saved choice, then the system preference, dark otherwise.
+ * Lite: weak devices, data saving, reduced motion and browsers without WebGL get the page without 3D.
  * Language: ?lang= in the address, then the saved choice, then the browser language.
  */
 const bootScript = `(function(){var d=document.documentElement,s=null,l=null;
@@ -55,6 +56,8 @@ if(s!=="light"&&s!=="dark")s=matchMedia("(prefers-color-scheme: light)").matches
 d.dataset.theme=s;
 var ok=["en","pl","fr","de"],q=new URLSearchParams(location.search).get("lang");
 l=[q,l].concat((navigator.languages||[]).map(function(x){return x.slice(0,2).toLowerCase()})).find(function(x){return ok.indexOf(x)>-1})||"en";
+var n=navigator,c=n.connection||{},g=0;try{var v=document.createElement("canvas").getContext("webgl2");g=!!v;v&&v.getExtension("WEBGL_lose_context").loseContext()}catch(e){}
+if(!g||c.saveData||n.deviceMemory<3||n.hardwareConcurrency<3||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.lite="";
 window.__boot={theme:s,lang:l};d.lang=l;if(l!=="en")d.dataset.boot="";})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -63,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
-          <style>{`.reveal{transform:none!important;opacity:1!important}`}</style>
+          <style>{`.reveal{transform:none!important;opacity:1!important}.journey{height:auto!important}.journey-3d{display:none!important}`}</style>
         </noscript>
       </head>
       <body className="font-sans">

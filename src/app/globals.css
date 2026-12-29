@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Set by the boot script for reduced motion, weak devices and browsers without WebGL. */
+@custom-variant lite (&:where([data-lite] *));
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
@@ -18,6 +20,7 @@
   --slab-left: #141d2f;
   --slab-right: #0f1625;
   --slab-line: #4b5f82;
+  --key-edge: #1e40af;
   color-scheme: dark;
 }
 
@@ -37,6 +40,7 @@
   --slab-left: #dbe3ee;
   --slab-right: #c5d0e0;
   --slab-line: #8193ad;
+  --key-edge: #172f7a;
   color-scheme: light;
 }
 
@@ -107,6 +111,22 @@
     font-weight: 640;
     letter-spacing: -0.032em;
     line-height: 1.02;
+  }
+  /* The giant name behind the blocks. */
+  .wordmark {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.8;
+    font-size: min(17.7vw, 38svh);
+  }
+  /* A panel with a thick edge, like the blocks. */
+  .slab {
+    box-shadow:
+      0 1px 0 var(--slab-line),
+      0 10px 0 var(--slab-left),
+      0 11px 0 var(--slab-line),
+      0 34px 50px -18px rgb(3 6 14 / 0.45);
   }
   .title {
     font-stretch: 108%;

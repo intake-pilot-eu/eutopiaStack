@@ -373,6 +373,7 @@ const en = {
       { q: "What happens after launch (revisions & retainers)?", a: "Revisions within the agreed scope are part of the sprint. After launch you can run the site on your own, or add the Monthly Care & Growth Retainer for updates, monitoring and continued improvements. New features beyond the scope are quoted as a separate sprint." },
     ],
   },
+  finale: { title: "Let's build yours.", body: "Choose a package, add what you need, and see the price and delivery time straight away." },
   footer: {
     location: "Warsaw, Poland",
     theme: "Theme",
@@ -747,6 +748,7 @@ const pl: Dictionary = {
       { q: "Co dzieje się po starcie (poprawki i stała opieka)?", a: "Poprawki w ustalonym zakresie są częścią sprintu. Po starcie możesz prowadzić stronę samodzielnie albo dobrać miesięczną opiekę, która obejmuje aktualizacje, monitoring i dalszy rozwój. Nowe funkcje spoza zakresu wyceniamy jako osobny sprint." },
     ],
   },
+  finale: { title: "Zbudujmy Twój projekt.", body: "Wybierz pakiet, dodaj to, czego potrzebujesz, i od razu zobacz cenę oraz czas realizacji." },
   footer: {
     location: "Warszawa, Polska",
     theme: "Motyw",
@@ -1119,6 +1121,7 @@ const fr: Dictionary = {
       { q: "Que se passe-t-il après le lancement (révisions et forfaits)\u00a0?", a: "Les révisions prévues dans le périmètre font partie du sprint. Après le lancement, vous pouvez gérer le site vous-même ou ajouter le forfait mensuel pour les mises à jour, la surveillance et les améliorations continues. Les nouvelles fonctions hors périmètre font l'objet d'un sprint distinct." },
     ],
   },
+  finale: { title: "Construisons le vôtre.", body: "Choisissez une formule, ajoutez ce qu'il vous faut et voyez aussitôt le prix et le délai." },
   footer: {
     location: "Varsovie, Pologne",
     theme: "Thème",
@@ -1491,6 +1494,7 @@ const de: Dictionary = {
       { q: "Was passiert nach dem Launch (Änderungen & Betreuung)?", a: "Änderungen im vereinbarten Umfang gehören zum Sprint. Nach dem Launch betreiben Sie die Seite selbst oder buchen die monatliche Betreuung mit Updates, Monitoring und laufenden Verbesserungen. Neue Funktionen außerhalb des Umfangs bieten wir als eigenen Sprint an." },
     ],
   },
+  finale: { title: "Bauen wir Ihr Projekt.", body: "Wählen Sie ein Paket, ergänzen Sie, was Sie brauchen, und sehen Sie sofort Preis und Lieferzeit." },
   footer: {
     location: "Warschau, Polen",
     theme: "Design",

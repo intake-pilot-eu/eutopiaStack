@@ -9,7 +9,7 @@ import { fill } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Button } from "./Button";
 import type { Facade } from "./ConceptMockups";
-import { SectionHeader } from "./kinetic";
+import { Rise, SectionHeader } from "./kinetic";
 
 const loading = () => <div className="h-[560px] bg-raised" />;
 const Preview = dynamic(() => import("./ConceptMockups").then((file) => file.TopolaMockup), { loading });
@@ -77,118 +77,121 @@ export function LiveRoom() {
   );
 
   return (
-    <section id="room" className="mb-24 border-y border-line bg-surface py-24 md:mb-36 md:py-32">
-      <div className="shell">
-        <SectionHeader title={copy.title} intro={copy.intro} />
-
-        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-10">
-          <p className="max-w-[72ch] text-muted">
-            <strong className="mr-2 inline-block rounded-md bg-ink px-2.5 py-0.5 text-sm font-semibold text-bg">{copy.demo}</strong>
-            {copy.note}
-          </p>
-          <Button
-            variant="secondary"
-            className="shrink-0"
-            onClick={() => {
-              if (!playing) setStage(1);
-              setPlaying(!playing);
-            }}
-          >
-            {playing ? <Pause className="size-[18px]" aria-hidden="true" /> : <Play className="size-[18px]" aria-hidden="true" />}
-            {playing ? copy.pause : copy.play}
-          </Button>
-        </div>
-
-        <div ref={ref} className="overflow-hidden rounded-xl border border-field bg-bg">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 p-5 md:p-7">
-            <div>
-              <h3 className="title text-2xl">Topola 9</h3>
-              <p className="mt-1 flex items-center gap-2 text-[0.9375rem] text-muted">
-                <Link2 className="size-4 shrink-0" aria-hidden="true" />
-                {copy.link}
-              </p>
-            </div>
-            <div className="md:text-right">
-              <p className="text-[0.9375rem] text-muted">{live ? copy.launch : copy.countdown}</p>
-              <p className="overflow-hidden">
-                <m.span
-                  key={`${stage}${lang}`}
-                  className={`title block text-[clamp(1.6rem,3.4vw,2.5rem)] tabular-nums ${live ? "text-ok" : ""}`}
-                  initial={{ y: "100%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-                >
-                  {timeLeft}
-                </m.span>
-              </p>
-            </div>
+    <section id="room" className="border-y border-line">
+      <SectionHeader title={copy.title} intro={copy.intro} shape="crane" />
+      <div className="border-t border-line bg-bg pb-24 pt-10 md:pb-28">
+        <div className="shell">
+          <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-10">
+            <p className="max-w-[72ch] text-muted">
+              <strong className="mr-2 inline-block rounded-md bg-ink px-2.5 py-0.5 text-sm font-semibold text-bg">{copy.demo}</strong>
+              {copy.note}
+            </p>
+            <Button
+              variant="secondary"
+              className="shrink-0"
+              onClick={() => {
+                if (!playing) setStage(1);
+                setPlaying(!playing);
+              }}
+            >
+              {playing ? <Pause className="size-[18px]" aria-hidden="true" /> : <Play className="size-[18px]" aria-hidden="true" />}
+              {playing ? copy.pause : copy.play}
+            </Button>
           </div>
 
-          <div role="group" aria-label={copy.days} className="grid grid-cols-3 gap-px border-y border-line bg-line sm:grid-cols-6">
-            {copy.stages.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-pressed={stage === i + 1}
-                onClick={() => {
-                  setPlaying(false);
-                  setStage(i + 1);
-                }}
-                className="relative min-h-12 bg-bg px-2 py-3 font-semibold text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-raised aria-pressed:text-ink"
-              >
-                {name(i + 1)}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-1 origin-left transition-transform duration-500 ${i + 1 <= stage ? "scale-x-100" : "scale-x-0"} ${live ? "bg-ok" : "bg-accent"}`}
-                />
-              </button>
-            ))}
-          </div>
-
-          <div className="grid lg:grid-cols-[minmax(0,1fr)_320px]">
-            <div className="flex min-w-0 flex-col border-line lg:border-r">
-              <p className="flex items-center gap-2.5 border-b border-line px-5 py-2.5 text-[0.9375rem] md:px-7">
-                <span aria-hidden="true" className={`size-2.5 rounded-full ${live ? "bg-ok" : "bg-accent"}`} />
-                {live ? copy.online : copy.preview}
-              </p>
-              {/* On small screens the choice sits right above the building it changes. */}
-              {choice && <div className="border-b border-line p-5 md:px-7 lg:hidden">{choice}</div>}
-              <div className="grid grow grid-cols-[minmax(0,1fr)]">{near ? <Preview stage={stage} facade={facade} /> : loading()}</div>
-            </div>
-
-            <div className="flex flex-col gap-8 p-5 md:p-7">
-              <div>
-                <h4 className="title text-lg">{copy.done}</h4>
-                <ul className="mt-3 space-y-2.5">
-                  {done.map((item, i) => (
-                    <m.li
-                      key={`${stage}${item}`}
-                      className="flex gap-3 leading-snug"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.3, delay: i * 0.12 }}
+          <Rise>
+            <div ref={ref} className="slab overflow-hidden rounded-xl border border-field bg-bg">
+              <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 p-5 md:p-7">
+                <div>
+                  <h3 className="title text-2xl">Topola 9</h3>
+                  <p className="mt-1 flex items-center gap-2 text-[0.9375rem] text-muted">
+                    <Link2 className="size-4 shrink-0" aria-hidden="true" />
+                    {copy.link}
+                  </p>
+                </div>
+                <div className="md:text-right">
+                  <p className="text-[0.9375rem] text-muted">{live ? copy.launch : copy.countdown}</p>
+                  <p className="overflow-hidden">
+                    <m.span
+                      key={`${stage}${lang}`}
+                      className={`title block text-[clamp(1.6rem,3.4vw,2.5rem)] tabular-nums ${live ? "text-ok" : ""}`}
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
                     >
-                      <Check className="mt-0.5 size-[18px] shrink-0 text-ok" aria-hidden="true" />
-                      {item}
-                    </m.li>
-                  ))}
-                </ul>
+                      {timeLeft}
+                    </m.span>
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 className="title text-lg">{copy.next}</h4>
-                <p className="mt-2 leading-snug text-muted">{next}</p>
-              </div>
-              {choice && <div className="mt-auto hidden border-t border-line pt-6 lg:block">{choice}</div>}
-            </div>
-          </div>
-          <p aria-live="polite" className="sr-only">
-            {playing ? "" : `${name(stage)}. ${live ? "" : `${copy.countdown}: `}${timeLeft}`}
-          </p>
-        </div>
 
-        <div className="mt-12 grid gap-3 md:mt-16 md:grid-cols-[auto_1fr] md:items-baseline md:gap-12">
-          <h3 className="title text-[clamp(1.75rem,2.6vw,2.25rem)]">{copy.promise.title}</h3>
-          <p className="max-w-[62ch] text-lg text-muted">{copy.promise.body}</p>
+              <div role="group" aria-label={copy.days} className="grid grid-cols-3 gap-px border-y border-line bg-line sm:grid-cols-6">
+                {copy.stages.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-pressed={stage === i + 1}
+                    onClick={() => {
+                      setPlaying(false);
+                      setStage(i + 1);
+                    }}
+                    className="relative min-h-12 bg-bg px-2 py-3 font-semibold text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-raised aria-pressed:text-ink"
+                  >
+                    {name(i + 1)}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 bottom-0 h-1 origin-left transition-transform duration-500 ${i + 1 <= stage ? "scale-x-100" : "scale-x-0"} ${live ? "bg-ok" : "bg-accent"}`}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid lg:grid-cols-[minmax(0,1fr)_320px]">
+                <div className="flex min-w-0 flex-col border-line lg:border-r">
+                  <p className="flex items-center gap-2.5 border-b border-line px-5 py-2.5 text-[0.9375rem] md:px-7">
+                    <span aria-hidden="true" className={`size-2.5 rounded-full ${live ? "bg-ok" : "bg-accent"}`} />
+                    {live ? copy.online : copy.preview}
+                  </p>
+                  {/* On small screens the choice sits right above the building it changes. */}
+                  {choice && <div className="border-b border-line p-5 md:px-7 lg:hidden">{choice}</div>}
+                  <div className="grid grow grid-cols-[minmax(0,1fr)]">{near ? <Preview stage={stage} facade={facade} /> : loading()}</div>
+                </div>
+
+                <div className="flex flex-col gap-8 p-5 md:p-7">
+                  <div>
+                    <h4 className="title text-lg">{copy.done}</h4>
+                    <ul className="mt-3 space-y-2.5">
+                      {done.map((item, i) => (
+                        <m.li
+                          key={`${stage}${item}`}
+                          className="flex gap-3 leading-snug"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.3, delay: i * 0.12 }}
+                        >
+                          <Check className="mt-0.5 size-[18px] shrink-0 text-ok" aria-hidden="true" />
+                          {item}
+                        </m.li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="title text-lg">{copy.next}</h4>
+                    <p className="mt-2 leading-snug text-muted">{next}</p>
+                  </div>
+                  {choice && <div className="mt-auto hidden border-t border-line pt-6 lg:block">{choice}</div>}
+                </div>
+              </div>
+              <p aria-live="polite" className="sr-only">
+                {playing ? "" : `${name(stage)}. ${live ? "" : `${copy.countdown}: `}${timeLeft}`}
+              </p>
+            </div>
+          </Rise>
+
+          <div className="mt-16 grid gap-3 md:mt-20 md:grid-cols-[auto_1fr] md:items-baseline md:gap-12">
+            <h3 className="title text-[clamp(1.75rem,2.6vw,2.25rem)]">{copy.promise.title}</h3>
+            <p className="max-w-[62ch] text-lg text-muted">{copy.promise.body}</p>
+          </div>
         </div>
       </div>
     </section>

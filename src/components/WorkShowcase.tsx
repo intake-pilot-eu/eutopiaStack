@@ -9,7 +9,7 @@ import { fill, type Dictionary } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Button } from "./Button";
 import { Dialog } from "./Dialog";
-import { SectionHeader } from "./kinetic";
+import { SectionHeader, Tilt } from "./kinetic";
 
 type ProjectId = keyof Dictionary["work"]["items"];
 type Category = Exclude<keyof Dictionary["work"]["filters"], "all">;
@@ -52,7 +52,7 @@ function CardPreview({ Mockup }: { Mockup: ComponentType }) {
   const ref = useRef<HTMLDivElement>(null);
   const near = useInView(ref, { once: true, margin: "600px 0px" });
   return (
-    <div ref={ref} className="h-[300px] overflow-hidden rounded-xl border border-line bg-surface md:h-[400px]">
+    <div ref={ref} className="slab h-[300px] overflow-hidden rounded-xl border border-line bg-surface md:h-[400px]">
       {near && (
         <div inert aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:scale-[1.025]">
           <Mockup />
@@ -72,75 +72,80 @@ export function WorkShowcase() {
   const projects = PROJECTS.filter((project) => filter === "all" || project.category === filter);
 
   return (
-    <section id="work" className="shell py-24 md:py-36">
-      <SectionHeader title={t.work.title} intro={t.work.intro} />
+    <section id="work">
+      <SectionHeader title={t.work.title} intro={t.work.intro} shape="browser" />
+      <div className="border-t border-line bg-bg pb-24 pt-10 md:pb-32">
+        <div className="shell">
+          <div role="group" aria-label={t.work.filter} className="mb-10 flex flex-wrap gap-2">
+            {FILTERS.map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={filter === key}
+                onClick={() => setFilter(key)}
+                className="min-h-11 rounded-lg border border-line px-4 font-semibold text-muted transition-colors hover:border-field hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
+              >
+                {t.work.filters[key]}
+              </button>
+            ))}
+          </div>
 
-      <div role="group" aria-label={t.work.filter} className="-mt-4 mb-10 flex flex-wrap gap-2">
-        {FILTERS.map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={filter === key}
-            onClick={() => setFilter(key)}
-            className="min-h-11 rounded-lg border border-line px-4 font-semibold text-muted transition-colors hover:border-field hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
-          >
-            {t.work.filters[key]}
-          </button>
-        ))}
+          <ul className="grid gap-x-8 gap-y-14 lg:grid-cols-2">
+            {projects.map(({ id, name, Mockup }, i) => {
+              const copy = t.work.items[id];
+              const wide = isWide(i, projects.length);
+              return (
+                <m.li
+                  key={id}
+                  className={`reveal group relative ${i >= PHONE_LIMIT && !showAll ? "max-md:hidden" : ""} ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-8" : ""}`}
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+                >
+                  <Tilt>
+                    <CardPreview Mockup={Mockup} />
+                  </Tilt>
+
+                  <div className={wide ? "mt-9 lg:mt-0" : "mt-9"}>
+                    <p className="relative mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 bg-bg text-sm">
+                      <span className="rounded-md border border-field px-2.5 py-0.5 font-semibold">{t.work.concept}</span>
+                      <span className="text-muted">{copy.industry}</span>
+                    </p>
+                    <h3 className="title text-[clamp(1.6rem,2.6vw,2.1rem)]">
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={() => setOpenId(id)}
+                        className="bg-[linear-gradient(var(--accent),var(--accent))] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat text-left transition-[background-size] duration-300 after:absolute after:inset-0 group-hover:bg-[length:100%_2px]"
+                      >
+                        {name}
+                        <span className="sr-only">. {t.work.open}</span>
+                      </button>
+                    </h3>
+                    <p className="mt-2 font-medium leading-snug">{copy.kind}</p>
+                    <p className="mt-3 text-muted">{copy.summary}</p>
+                    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]">
+                      <span className="font-semibold text-ok">{copy.sprint}</span>
+                      <span className="text-muted">{copy.type}</span>
+                      <span aria-hidden="true" className="ml-auto inline-flex items-center gap-1.5 font-semibold text-accent">
+                        {t.work.open}
+                        <ArrowUpRight className="size-[18px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                </m.li>
+              );
+            })}
+          </ul>
+
+          {!showAll && projects.length > PHONE_LIMIT && (
+            <Button variant="secondary" onClick={() => setShowAll(true)} className="mt-12 w-full md:hidden">
+              {fill(t.work.showAll, { n: String(projects.length) })}
+            </Button>
+          )}
+        </div>
       </div>
-
-      <ul className="grid gap-x-8 gap-y-14 lg:grid-cols-2">
-        {projects.map(({ id, name, Mockup }, i) => {
-          const copy = t.work.items[id];
-          const wide = isWide(i, projects.length);
-          return (
-            <m.li
-              key={id}
-              className={`reveal group relative ${i >= PHONE_LIMIT && !showAll ? "max-md:hidden" : ""} ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-8" : ""}`}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-            >
-              <CardPreview Mockup={Mockup} />
-
-              <div className={wide ? "mt-6 lg:mt-0" : "mt-6"}>
-                <p className="relative mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 bg-bg text-sm">
-                  <span className="rounded-md border border-field px-2.5 py-0.5 font-semibold">{t.work.concept}</span>
-                  <span className="text-muted">{copy.industry}</span>
-                </p>
-                <h3 className="title text-[clamp(1.6rem,2.6vw,2.1rem)]">
-                  <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    onClick={() => setOpenId(id)}
-                    className="bg-[linear-gradient(var(--accent),var(--accent))] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat text-left transition-[background-size] duration-300 after:absolute after:inset-0 group-hover:bg-[length:100%_2px]"
-                  >
-                    {name}
-                    <span className="sr-only">. {t.work.open}</span>
-                  </button>
-                </h3>
-                <p className="mt-2 font-medium leading-snug">{copy.kind}</p>
-                <p className="mt-3 text-muted">{copy.summary}</p>
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]">
-                  <span className="font-semibold text-ok">{copy.sprint}</span>
-                  <span className="text-muted">{copy.type}</span>
-                  <span aria-hidden="true" className="ml-auto inline-flex items-center gap-1.5 font-semibold text-accent">
-                    {t.work.open}
-                    <ArrowUpRight className="size-[18px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </div>
-            </m.li>
-          );
-        })}
-      </ul>
-
-      {!showAll && projects.length > PHONE_LIMIT && (
-        <Button variant="secondary" onClick={() => setShowAll(true)} className="mt-12 w-full md:hidden">
-          {fill(t.work.showAll, { n: String(projects.length) })}
-        </Button>
-      )}
 
       <Dialog
         wide
