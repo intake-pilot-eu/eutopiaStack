@@ -1,0 +1,76 @@
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+import type { ReactNode } from "react";
+import { Providers } from "@/providers/Providers";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site-config";
+import { translations } from "@/lib/translations";
+import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const { title, description } = translations.en.meta;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Eutopia Stack",
+    title,
+    description,
+    url: "/",
+    locale: "en_IE",
+    alternateLocale: ["pl_PL", "fr_FR", "de_DE"],
+  },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport: Viewport = { themeColor: "#09090b" };
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Eutopia Stack",
+  description,
+  url: SITE_URL,
+  email: CONTACT_EMAIL,
+  address: { "@type": "PostalAddress", addressLocality: "Warsaw", addressCountry: "PL" },
+  areaServed: ["PL", "EU"],
+  availableLanguage: ["en", "pl", "fr", "de"],
+};
+
+/**
+ * Runs before first paint. Theme: saved choice, then the system preference, dark otherwise.
+ * Language: ?lang= in the address, then the saved choice, then the browser language.
+ */
+const bootScript = `(function(){var d=document.documentElement,s=null,l=null;
+try{s=localStorage.getItem("theme");l=localStorage.getItem("lang")}catch(e){}
+if(s!=="light"&&s!=="dark")s=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+d.dataset.theme=s;
+var ok=["en","pl","fr","de"],q=new URLSearchParams(location.search).get("lang");
+l=[q,l].concat((navigator.languages||[]).map(function(x){return x.slice(0,2).toLowerCase()})).find(function(x){return ok.indexOf(x)>-1})||"en";
+window.__boot={theme:s,lang:l};d.lang=l;if(l!=="en")d.dataset.boot="";})()`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" data-theme="dark" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <noscript>
+          <style>{`.reveal{transform:none!important;opacity:1!important}`}</style>
+        </noscript>
+      </head>
+      <body className="font-sans">
+        <Providers>{children}</Providers>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+      </body>
+    </html>
+  );
+}

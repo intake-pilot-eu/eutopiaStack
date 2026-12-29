@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #09090b;
+  --surface: #111827;
+  --raised: #1a2436;
+  --line: #263247;
+  --field: #64748b;
+  --ink: #f8fafc;
+  --muted: #a5b0c2;
+  --accent: #3b82f6;
+  --on-accent: #09090b;
+  --ok: #10b981;
+  --danger: #f87171;
+  --slab-top: #1d2940;
+  --slab-left: #141d2f;
+  --slab-right: #0f1625;
+  --slab-line: #4b5f82;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f1f5f9;
+  --raised: #ffffff;
+  --line: #d3dbe6;
+  --field: #76839a;
+  --ink: #0b1220;
+  --muted: #4a566a;
+  --accent: #1d4ed8;
+  --on-accent: #ffffff;
+  --ok: #047857;
+  --danger: #b91c1c;
+  --slab-top: #ffffff;
+  --slab-left: #dbe3ee;
+  --slab-right: #c5d0e0;
+  --slab-line: #8193ad;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button,
+  label,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  fieldset {
+    min-width: 0;
+  }
+  dialog::backdrop {
+    background: rgb(3 6 14 / 0.72);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  /* Archivo's width axis gives headings a wider, more engineered cut than the text. */
+  .display {
+    font-stretch: 114%;
+    font-weight: 640;
+    letter-spacing: -0.032em;
+    line-height: 1.02;
+  }
+  .title {
+    font-stretch: 108%;
+    font-weight: 620;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+  }
+}
+
+/* Visitors whose saved language is not English wait for the switch instead of seeing a flash. */
+html[data-boot] body {
+  visibility: hidden;
+  animation: boot-fallback 0s 1.5s forwards;
+}
+@keyframes boot-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+dialog[open] {
+  animation: dialog-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog[open]::backdrop {
+  animation: backdrop-in 0.25s ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
