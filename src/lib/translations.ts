@@ -54,7 +54,7 @@ const en = {
   industries: {
     title: "Pick your industry",
     intro: "A good website can remove a cost you pay every month. Choose the business closest to yours and try the fix.",
-    note: "Working demo with example figures. Nothing you enter leaves this page.",
+    note: "Working demo with sample data. Nothing you enter leaves this page.",
     cta: "Estimate a build like this",
     clinic: {
       name: "Clinics and salons",
@@ -85,7 +85,7 @@ const en = {
       problem: "Delivery apps take a share of every order.",
       fix: "Regular guests order on your own site instead, and you keep that share. Build an order, then enter your own numbers.",
       guest: "What your guest sees",
-      dishes: ["Duck pierogi", "Beetroot soup", "Baked cheesecake"],
+      dishes: ["Pierogi with meat", "Beetroot soup", "Cheesecake"],
       add: "Add: {dish}",
       remove: "Remove: {dish}",
       total: "Total",
@@ -97,7 +97,7 @@ const en = {
       share: "Orders that move to your site",
       keep: "You keep each month",
       now: "Commission you pay now",
-      basis: "The order you build here counts as your average order. Card fees and your own delivery costs are not included.",
+      basis: "We start with 30%, the rate two large apps list in Poland for delivery by their couriers (December 2026, before VAT). Dish prices are typical for Warsaw. The order you build counts as your average order. Card fees and your own delivery costs are not included.",
     },
     solar: {
       name: "Solar and renovation",
@@ -113,8 +113,8 @@ const en = {
       system: "System size",
       rates: "Your rates",
       perKw: "Price per kW installed",
-      batteryPrice: "Price of the battery",
-      basis: "Assumes 1 kW makes about 1,000 kWh a year and a flat roof adds 10%. The range is 10% either way.",
+      batteryPrice: "10 kWh battery, installed",
+      basis: "Starting rates are typical for Poland in autumn 2026, with installation and 8% VAT. Assumes 1 kW makes about 1,000 kWh a year and a flat roof adds 10%. The range is 10% either way.",
     },
   },
   work: {
@@ -428,7 +428,7 @@ const pl: Dictionary = {
   industries: {
     title: "Wybierz swoją branżę",
     intro: "Dobra strona może usunąć koszt, który ponosisz co miesiąc. Wybierz firmę najbliższą Twojej i wypróbuj rozwiązanie.",
-    note: "Działające demo z przykładowymi liczbami. Nic, co tu wpiszesz, nie opuszcza tej strony.",
+    note: "Działające demo z przykładowymi danymi. Nic, co tu wpiszesz, nie opuszcza tej strony.",
     cta: "Oszacuj taki projekt",
     clinic: {
       name: "Kliniki i salony",
@@ -459,7 +459,7 @@ const pl: Dictionary = {
       problem: "Aplikacje z dostawą biorą część każdego zamówienia.",
       fix: "Stali goście zamawiają na Twojej stronie, a ta część zostaje u Ciebie. Złóż zamówienie, a potem wpisz własne liczby.",
       guest: "Co widzi Twój gość",
-      dishes: ["Pierogi z kaczką", "Barszcz czerwony", "Sernik pieczony"],
+      dishes: ["Pierogi z mięsem", "Barszcz czerwony", "Sernik"],
       add: "Dodaj: {dish}",
       remove: "Usuń: {dish}",
       total: "Razem",
@@ -471,7 +471,7 @@ const pl: Dictionary = {
       share: "Zamówienia, które przejdą na Twoją stronę",
       keep: "Zostaje u Ciebie co miesiąc",
       now: "Prowizja, którą płacisz teraz",
-      basis: "Za średnie zamówienie przyjmujemy to, które tu złożysz. Bez opłat za płatności kartą i kosztów własnej dostawy.",
+      basis: "Zaczynamy od 30%, czyli stawki, którą dwie duże aplikacje podają w Polsce za dostawę swoim kurierem (grudzień 2026, bez VAT). Ceny dań są typowe dla Warszawy. Za średnie zamówienie przyjmujemy to, które tu złożysz. Bez opłat za płatności kartą i kosztów własnej dostawy.",
     },
     solar: {
       name: "Fotowoltaika i remonty",
@@ -487,8 +487,8 @@ const pl: Dictionary = {
       system: "Moc instalacji",
       rates: "Twoje stawki",
       perKw: "Cena za 1 kW z montażem",
-      batteryPrice: "Cena magazynu energii",
-      basis: "Zakładamy, że 1 kW daje około 1000 kWh rocznie, a płaski dach podnosi cenę o 10%. Przedział to 10% w obie strony.",
+      batteryPrice: "Magazyn 10 kWh z montażem",
+      basis: "Stawki początkowe są typowe dla Polski jesienią 2026, z montażem i 8% VAT. Zakładamy, że 1 kW daje około 1000 kWh rocznie, a płaski dach podnosi cenę o 10%. Przedział to 10% w obie strony.",
     },
   },
   work: {
@@ -800,7 +800,7 @@ const fr: Dictionary = {
   industries: {
     title: "Choisissez votre secteur",
     intro: "Un bon site peut supprimer un coût que vous payez chaque mois. Choisissez l'activité la plus proche de la vôtre et essayez la solution.",
-    note: "Démo fonctionnelle avec des chiffres d'exemple. Rien de ce que vous saisissez ne quitte cette page.",
+    note: "Démo fonctionnelle avec des données d'exemple. Rien de ce que vous saisissez ne quitte cette page.",
     cta: "Estimer un projet similaire",
     clinic: {
       name: "Cliniques et salons",
@@ -831,7 +831,7 @@ const fr: Dictionary = {
       problem: "Les applications de livraison prélèvent une part de chaque commande.",
       fix: "Vos habitués commandent sur votre propre site et cette part reste chez vous. Composez une commande, puis entrez vos chiffres.",
       guest: "Ce que voit votre client",
-      dishes: ["Pierogi au canard", "Soupe de betterave", "Gâteau au fromage"],
+      dishes: ["Pierogi à la viande", "Soupe de betterave", "Gâteau au fromage"],
       add: "Ajouter\u00a0: {dish}",
       remove: "Retirer\u00a0: {dish}",
       total: "Total",
@@ -843,7 +843,7 @@ const fr: Dictionary = {
       share: "Commandes qui passent sur votre site",
       keep: "Ce que vous gardez chaque mois",
       now: "Commission payée aujourd'hui",
-      basis: "La commande composée ici sert de commande moyenne. Hors frais de carte et coûts de votre propre livraison.",
+      basis: "Nous partons de 30\u00a0%, le taux affiché en Pologne par deux grandes applications pour la livraison par leurs coursiers (décembre 2026, hors TVA). Les prix des plats sont typiques de Varsovie. La commande composée ici sert de commande moyenne. Hors frais de carte et coûts de votre propre livraison.",
     },
     solar: {
       name: "Solaire et rénovation",
@@ -859,8 +859,8 @@ const fr: Dictionary = {
       system: "Puissance",
       rates: "Vos tarifs",
       perKw: "Prix par kW installé",
-      batteryPrice: "Prix de la batterie",
-      basis: "Hypothèses\u00a0: 1 kW produit environ 1\u00a0000 kWh par an et un toit plat ajoute 10\u00a0%. La fourchette est de 10\u00a0% de part et d'autre.",
+      batteryPrice: "Batterie de 10 kWh, installée",
+      basis: "Les tarifs de départ sont typiques de la Pologne à l'automne 2026, avec pose et TVA de 8\u00a0%. Hypothèses\u00a0: 1 kW produit environ 1\u00a0000 kWh par an et un toit plat ajoute 10\u00a0%. La fourchette est de 10\u00a0% de part et d'autre.",
     },
   },
   work: {
@@ -1172,7 +1172,7 @@ const de: Dictionary = {
   industries: {
     title: "Wählen Sie Ihre Branche",
     intro: "Eine gute Website kann Kosten beseitigen, die jeden Monat anfallen. Wählen Sie den Betrieb, der Ihrem am nächsten kommt, und testen Sie die Lösung.",
-    note: "Funktionierende Demo mit Beispielzahlen. Ihre Eingaben verlassen diese Seite nicht.",
+    note: "Funktionierende Demo mit Beispieldaten. Ihre Eingaben verlassen diese Seite nicht.",
     cta: "Ähnliches Projekt schätzen",
     clinic: {
       name: "Praxen und Salons",
@@ -1203,7 +1203,7 @@ const de: Dictionary = {
       problem: "Liefer-Apps behalten einen Teil jeder Bestellung.",
       fix: "Stammgäste bestellen auf Ihrer eigenen Website, und dieser Teil bleibt bei Ihnen. Stellen Sie eine Bestellung zusammen und geben Sie dann Ihre Zahlen ein.",
       guest: "Das sieht Ihr Gast",
-      dishes: ["Piroggen mit Ente", "Rote-Bete-Suppe", "Käsekuchen"],
+      dishes: ["Piroggen mit Fleisch", "Rote-Bete-Suppe", "Käsekuchen"],
       add: "Hinzufügen: {dish}",
       remove: "Entfernen: {dish}",
       total: "Summe",
@@ -1215,7 +1215,7 @@ const de: Dictionary = {
       share: "Bestellungen, die zu Ihrer Website wechseln",
       keep: "Bleibt jeden Monat bei Ihnen",
       now: "Provision, die Sie jetzt zahlen",
-      basis: "Die zusammengestellte Bestellung gilt als durchschnittliche Bestellung. Ohne Kartengebühren und Kosten für eigene Lieferung.",
+      basis: "Startwert sind 30\u00a0%, der Satz, den zwei große Apps in Polen für die Lieferung durch eigene Kuriere angeben (Dezember 2026, ohne MwSt.). Die Preise der Gerichte sind typisch für Warschau. Die zusammengestellte Bestellung gilt als durchschnittliche Bestellung. Ohne Kartengebühren und Kosten für eigene Lieferung.",
     },
     solar: {
       name: "Solar und Renovierung",
@@ -1231,8 +1231,8 @@ const de: Dictionary = {
       system: "Anlagengröße",
       rates: "Ihre Sätze",
       perKw: "Preis pro kW mit Montage",
-      batteryPrice: "Preis des Speichers",
-      basis: "Annahmen: 1 kW erzeugt rund 1.000 kWh im Jahr, ein Flachdach kostet 10\u00a0% mehr. Die Spanne beträgt 10\u00a0% in beide Richtungen.",
+      batteryPrice: "10-kWh-Speicher mit Montage",
+      basis: "Die Startwerte sind typisch für Polen im Herbst 2026, mit Montage und 8\u00a0% MwSt. Annahmen: 1 kW erzeugt rund 1.000 kWh im Jahr, ein Flachdach kostet 10\u00a0% mehr. Die Spanne beträgt 10\u00a0% in beide Richtungen.",
     },
   },
   work: {

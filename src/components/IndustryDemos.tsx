@@ -7,7 +7,7 @@ import { fill } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Button } from "./Button";
 
-/* Every figure here is an example that the visitor can change. Nothing is sent or stored. */
+/* Visitors can change every figure. Starting values and their sources: docs/market-figures.md. Nothing is sent or stored. */
 
 function useMoney() {
   const { lang } = useLanguage();
@@ -194,13 +194,13 @@ export function WaitingListDemo() {
   );
 }
 
-const DISH_PRICES = { EUR: [11, 6, 5], PLN: [46, 24, 22] };
+const DISH_PRICES = { EUR: [8, 4, 7], PLN: [35, 16, 32] };
 
 export function DirectOrderDemo() {
   const { t, lang } = useLanguage();
   const { currency, money } = useMoney();
   const copy = t.industries.food;
-  const [amounts, setAmounts] = useState([2, 1, 1]);
+  const [amounts, setAmounts] = useState([2, 1, 0]);
   const [ordered, setOrdered] = useState(false);
   const [orders, setOrders] = useState(300);
   const [rate, setRate] = useState(30);
@@ -269,8 +269,8 @@ export function DirectOrderDemo() {
 }
 
 const RATES = {
-  EUR: { perKw: { min: 600, max: 1800, step: 50, start: 1000 }, battery: { min: 2000, max: 9000, step: 250, start: 4000 } },
-  PLN: { perKw: { min: 2500, max: 8000, step: 100, start: 4500 }, battery: { min: 8000, max: 40000, step: 1000, start: 18000 } },
+  EUR: { perKw: { min: 600, max: 1800, step: 50, start: 1000 }, battery: { min: 3000, max: 9000, step: 100, start: 6200 } },
+  PLN: { perKw: { min: 2500, max: 8000, step: 100, start: 4500 }, battery: { min: 14000, max: 40000, step: 500, start: 27500 } },
 };
 
 export function PriceRangeDemo() {
@@ -279,7 +279,7 @@ export function PriceRangeDemo() {
   const copy = t.industries.solar;
   const { start: perKwStart, ...perKwRange } = RATES[currency].perKw;
   const { start: batteryStart, ...batteryRange } = RATES[currency].battery;
-  const [usage, setUsage] = useState(4500);
+  const [usage, setUsage] = useState(4000);
   const [flat, setFlat] = useState(false);
   const [battery, setBattery] = useState(false);
   const [perKw, setPerKw] = useState(perKwStart);
