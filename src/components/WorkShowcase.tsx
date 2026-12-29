@@ -47,6 +47,7 @@ export function WorkShowcase() {
               </div>
 
               <div className={i === 0 ? "mt-6 lg:mt-0" : "mt-6"}>
+                <p className="mb-3 inline-block rounded-md border border-field px-2.5 py-0.5 text-sm font-semibold">{t.work.concept}</p>
                 <h3 className="title text-[clamp(1.6rem,2.6vw,2.1rem)]">
                   <button
                     type="button"
@@ -78,7 +79,7 @@ export function WorkShowcase() {
         wide
         open={Boolean(open)}
         onClose={() => setOpenId(null)}
-        title={open?.name ?? ""}
+        title={open ? `${open.name} (${t.work.concept})` : ""}
         intro={openCopy?.kind}
         closeLabel={t.work.close}
       >
