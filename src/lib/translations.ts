@@ -130,6 +130,7 @@ const en = {
     stack: "Stack",
     type: "Type",
     sprint: "Sprint",
+    walk: "Walk through it in 3D",
     sample: "Interactive preview with sample data.",
     items: {
       finops: {
@@ -504,6 +505,7 @@ const pl: Dictionary = {
     stack: "Technologie",
     type: "Rodzaj",
     sprint: "Sprint",
+    walk: "Przejdź się po nim w 3D",
     sample: "Interaktywny podgląd z przykładowymi danymi.",
     items: {
       finops: {
@@ -876,6 +878,7 @@ const fr: Dictionary = {
     stack: "Technologies",
     type: "Type",
     sprint: "Sprint",
+    walk: "Visiter en 3D",
     sample: "Aperçu interactif avec des données d'exemple.",
     items: {
       finops: {
@@ -1248,6 +1251,7 @@ const de: Dictionary = {
     stack: "Technik",
     type: "Art",
     sprint: "Sprint",
+    walk: "In 3D durchgehen",
     sample: "Interaktive Vorschau mit Beispieldaten.",
     items: {
       finops: {

@@ -7,13 +7,13 @@ import dynamic from "next/dynamic";
 import { useRef, useState, type ComponentType } from "react";
 import { fill, type Dictionary } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { Button } from "./Button";
+import { Button, LinkButton } from "./Button";
 import { Dialog } from "./Dialog";
 import { SectionHeader } from "./kinetic";
 
 type ProjectId = keyof Dictionary["work"]["items"];
 type Category = Exclude<keyof Dictionary["work"]["filters"], "all">;
-type Project = { id: ProjectId; name: string; category: Category; stack: string; Mockup: ComponentType };
+type Project = { id: ProjectId; name: string; category: Category; stack: string; Mockup: ComponentType; walk?: string };
 
 const loading = () => <div className="h-[400px] bg-surface" />;
 const FinOps = dynamic(() => import("./WorkMockups").then((file) => file.FinOpsMockup), { loading });
@@ -29,7 +29,7 @@ const PROJECTS: Project[] = [
   { id: "finops", name: "FinOps Flow", category: "app", stack: "Next.js, TypeScript, PostgreSQL", Mockup: FinOps },
   { id: "klinika", name: "Klinika Wilanów", category: "website", stack: "Next.js, TypeScript, Headless CMS", Mockup: Klinika },
   { id: "veloce", name: "Veloce Gear EU", category: "store", stack: "Next.js, TypeScript, Stripe", Mockup: Veloce },
-  { id: "topola", name: "Topola 9", category: "website", stack: "Next.js, TypeScript, Headless CMS", Mockup: Topola },
+  { id: "topola", name: "Topola 9", category: "website", stack: "Next.js, TypeScript, Headless CMS", Mockup: Topola, walk: "/topola-9" },
   { id: "szczaw", name: "Szczaw & Miód", category: "website", stack: "Next.js, TypeScript, Headless CMS", Mockup: Szczaw },
   { id: "kargoria", name: "Kargoria", category: "app", stack: "Next.js, TypeScript, PostgreSQL", Mockup: Kargoria },
   { id: "lekcjo", name: "Lekcjo", category: "app", stack: "Next.js, TypeScript, PostgreSQL, Stripe", Mockup: Lekcjo },
@@ -156,6 +156,12 @@ export function WorkShowcase() {
               <open.Mockup />
             </div>
             <p className="mt-3 text-sm text-muted">{t.work.sample}</p>
+            {open.walk && (
+              <LinkButton href={open.walk} className="mt-5">
+                {t.work.walk}
+                <ArrowUpRight className="size-[18px]" aria-hidden="true" />
+              </LinkButton>
+            )}
             <div className="mt-8 grid gap-8 md:grid-cols-[1.3fr_1fr] md:gap-14">
               <div>
                 <p className="text-lg">{openCopy.summary}</p>

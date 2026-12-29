@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { LANGS, translations, type Dictionary, type Lang } from "@/lib/translations";
 
@@ -9,6 +10,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
+  const home = usePathname() === "/";
 
   // The boot script in layout.tsx has already picked the language and left it on window.__boot.
   useLayoutEffect(() => {
@@ -22,6 +24,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (root.lang === lang) root.removeAttribute("data-boot");
+    // Other pages set their own title.
+    if (!home) return;
     const setMeta = () => {
       document.title = translations[lang].meta.title;
       document.querySelector('meta[name="description"]')?.setAttribute("content", translations[lang].meta.description);
@@ -30,7 +34,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // Next.js writes its own title once hydration ends, so set ours again after that.
     const timer = setTimeout(setMeta, 300);
     return () => clearTimeout(timer);
-  }, [lang]);
+  }, [lang, home]);
 
   const setLang = useCallback((next: Lang) => {
     document.documentElement.lang = next;
