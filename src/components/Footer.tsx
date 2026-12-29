@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL } from "@/lib/site-config";
+import { policies } from "@/lib/privacy";
+import { CONTACT_EMAIL, PRIVACY_READY } from "@/lib/site-config";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { LanguageSwitcher, ThemeToggle } from "./Controls";
 import { Logo } from "./Logo";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   // The page is built once and served for months, so the current year is set in the browser.
   const [year, setYear] = useState(2026);
   useEffect(() => setYear(new Date().getFullYear()), []);
@@ -32,6 +33,11 @@ export function Footer() {
           </div>
           <p className="text-[0.9375rem] text-muted">
             © {year} Eutopia Stack. {t.footer.rights}
+            {PRIVACY_READY && (
+              <a href="/privacy" className="ml-3 font-semibold text-ink underline underline-offset-4">
+                {policies[lang].link}
+              </a>
+            )}
           </p>
         </div>
       </div>

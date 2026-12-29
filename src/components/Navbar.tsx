@@ -8,17 +8,18 @@ import { LanguageSwitcher, ThemeToggle } from "./Controls";
 import { Magnetic, RollLabel } from "./kinetic";
 import { Logo } from "./Logo";
 
-export function Navbar() {
+/** Pages other than the home page pass base="/" so that the section links lead back to it. */
+export function Navbar({ base = "" }: { base?: string }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const links = [
-    { href: "#work", label: t.nav.work },
-    { href: "#capabilities", label: t.nav.capabilities },
-    { href: "#process", label: t.nav.process },
-    { href: "#quote", label: t.nav.quote },
-    { href: "#faq", label: t.nav.faq },
+    { href: `${base}#work`, label: t.nav.work },
+    { href: `${base}#capabilities`, label: t.nav.capabilities },
+    { href: `${base}#process`, label: t.nav.process },
+    { href: `${base}#quote`, label: t.nav.quote },
+    { href: `${base}#faq`, label: t.nav.faq },
   ];
 
   useEffect(() => {
@@ -47,7 +48,7 @@ export function Navbar() {
         {t.nav.skip}
       </a>
       <div className="shell flex h-[72px] items-center justify-between gap-4">
-        <a href="#top" aria-label={t.nav.home} className="rounded-md">
+        <a href={`${base}#top`} aria-label={t.nav.home} className="rounded-md">
           <Logo />
         </a>
 
@@ -68,7 +69,7 @@ export function Navbar() {
           <LanguageSwitcher className="hidden sm:flex" />
           <ThemeToggle />
           <Magnetic className="hidden md:block">
-            <LinkButton href="#quote" className="min-h-10! whitespace-nowrap px-4! py-2! text-[0.9375rem]!">
+            <LinkButton href={`${base}#quote`} className="min-h-10! whitespace-nowrap px-4! py-2! text-[0.9375rem]!">
               <RollLabel>{t.nav.cta}</RollLabel>
             </LinkButton>
           </Magnetic>
@@ -99,7 +100,7 @@ export function Navbar() {
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <LanguageSwitcher className="sm:hidden" />
-            <LinkButton href="#quote" onClick={() => setOpen(false)} className="grow md:hidden">
+            <LinkButton href={`${base}#quote`} onClick={() => setOpen(false)} className="grow md:hidden">
               {t.nav.cta}
             </LinkButton>
           </div>

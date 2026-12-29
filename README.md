@@ -36,6 +36,8 @@ with Checkout Sessions created on a server.
 | Prices, packages, delivery times | `src/lib/pricing.ts` |
 | Any text, in all four languages | `src/lib/translations.ts` |
 | Links, email, call times, holidays | `src/lib/site-config.ts` |
+| Company details that complete the privacy policy | `COMPANY` in `src/lib/site-config.ts` |
+| Privacy policy text | `src/lib/privacy.ts` |
 | Colours for both themes | `src/app/globals.css` |
 | Case studies and their previews | `src/components/WorkShowcase.tsx`, `WorkMockups.tsx` |
 | Form fields sent to Netlify | `public/__forms.html`, which must match `src/lib/intake.ts` |

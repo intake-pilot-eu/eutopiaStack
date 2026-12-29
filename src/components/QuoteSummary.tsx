@@ -6,6 +6,8 @@ import { CalendarClock, Lock } from "lucide-react";
 import type { FormEvent, Ref } from "react";
 import type { Intake, IntakeErrors } from "@/lib/intake";
 import { formatPrice, type Currency, type Quote } from "@/lib/pricing";
+import { policies } from "@/lib/privacy";
+import { PRIVACY_READY } from "@/lib/site-config";
 import { fill } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Button } from "./Button";
@@ -157,7 +159,13 @@ export function QuoteSummary({ ref, quote, currency, intake, errors, onIntakeCha
             {t.quote.call}
           </Button>
         </div>
-        <p className="mt-3 text-sm leading-snug text-muted">{t.quote.privacy}</p>
+        <p className="mt-3 text-sm leading-snug text-muted">{t.quote.privacy}{" "}
+          {PRIVACY_READY && (
+            <a href="/privacy" target="_blank" className="font-semibold text-ink underline underline-offset-4">
+              {policies[lang].link}
+            </a>
+          )}
+        </p>
       </div>
     </form>
   );

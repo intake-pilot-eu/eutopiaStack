@@ -22,14 +22,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (root.lang === lang) root.removeAttribute("data-boot");
-    const setMeta = () => {
-      document.title = translations[lang].meta.title;
-      document.querySelector('meta[name="description"]')?.setAttribute("content", translations[lang].meta.description);
-    };
-    setMeta();
-    // Next.js writes its own title once hydration ends, so set ours again after that.
-    const timer = setTimeout(setMeta, 300);
-    return () => clearTimeout(timer);
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
