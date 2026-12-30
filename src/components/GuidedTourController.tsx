@@ -9,36 +9,34 @@ import { CUES, VOICE_CUES, leaveGate, setTour, startTour, tourClock, useTour, vo
 import { useLanguage } from "@/providers/LanguageProvider";
 import { EntryGate } from "./EntryGate";
 
-const SECTIONS = ["top", "capabilities", "work", "quote"];
-const GLIDE = 1.9; // seconds from one section to the next
+/** Sections of each stage. The third one visits three projects. */
+const SECTIONS = [["top"], ["capabilities"], ["work", "clinic", "shop"], ["quote"]];
 const HEADER = 72;
 const TOAST_MS = 3800;
 const SCROLL_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
 const BAR_COUNT = 14;
 
-const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
-
-/** Scroll position of a stage. Sections taller than the screen drift by, so that all of them is seen. */
-function stagePosition(stage: number, progress: number) {
-  if (stage === 0) return 0;
-  const box = document.getElementById(SECTIONS[stage])?.getBoundingClientRect();
-  if (!box) return scrollY;
-  // On large screens the projects sit a little higher, clear of the caption.
-  const top = box.top + scrollY - HEADER + (stage === 2 && innerWidth >= 768 ? 48 : 0);
-  const drift = stage === 1 ? Math.max(0, box.height + HEADER - innerHeight) : 0;
-  return top + drift * ease(clamp((progress - 0.35) / 0.65));
+/** What a stage points at, and how far along that is, from 0 to 1. */
+function stageStep(stage: number, progress: number) {
+  if (stage === 2) {
+    const step = Math.min(2, Math.floor(progress * 3));
+    return { step, within: progress * 3 - step };
+  }
+  // The map comes apart first, then its three layers light up one after the other.
+  if (stage === 1 && progress >= 0.28) return { step: Math.min(2, Math.floor(((progress - 0.28) / 0.72) * 3)), within: progress };
+  return { step: -1, within: progress };
 }
 
-/** Which card or project gets the spotlight. */
-function stageStep(stage: number, progress: number) {
-  if (stage !== 1 && stage !== 2) return -1;
-  const start = stage === 1 ? 0.28 : 0.2;
-  return progress < start ? -1 : Math.min(2, Math.floor(((progress - start) / (1 - start)) * 3));
+/** Moves the page to a section at once. The stage behind it flies there. */
+function goTo(id: string) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  scrollTo({ top: id === "top" ? 0 : section.getBoundingClientRect().top + scrollY - (id === "quote" ? HEADER : 0), behavior: "instant" });
+  if (id === "quote") section.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 500, fill: "backwards" });
 }
 
 /**
- * The guided tour. It scrolls through four stages, shows captions, plays the sound and then hands the page
+ * The guided tour. It moves the page through four stages, shows captions, plays the sound and then hands the page
  * over. Wheel, touch and keyboard scrolling rest while it runs. "Skip tour" and Escape end it at any time.
  */
 export function GuidedTourController() {
@@ -58,7 +56,7 @@ export function GuidedTourController() {
     audio.current?.close();
     audio.current = createBriefingAudio(voiceFile(lang), muted);
     tourClock.seconds = 0;
-    tourClock.opening = 0;
+    tourClock.progress = 0;
     setUnlocked(false);
     startTour();
   }, [lang, muted]);
@@ -96,7 +94,7 @@ export function GuidedTourController() {
     let frame = 0;
     let last = performance.now();
     let current = -1;
-    let from = scrollY;
+    let place = "";
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -122,14 +120,13 @@ export function GuidedTourController() {
       );
       if (index !== current) {
         current = index;
-        from = scrollY;
         sound?.cue(current);
       }
-      tourClock.opening = Math.min(1, time / cues[1]);
-      const progress = (time - cues[current]) / (cues[current + 1] - cues[current]);
-      setTour({ stage: current, step: stageStep(current, progress) });
-      const glide = still ? 1 : ease(clamp((time - cues[current]) / GLIDE));
-      scrollTo({ top: from + (stagePosition(current, still ? 0 : progress) - from) * glide, behavior: "instant" });
+      const { step, within } = stageStep(current, (time - cues[current]) / (cues[current + 1] - cues[current]));
+      tourClock.progress = still ? 0.5 : within;
+      setTour({ stage: current, step });
+      const next = SECTIONS[current][current === 2 ? step : 0];
+      if (next !== place) goTo((place = next));
 
       if (progressBar.current) progressBar.current.style.transform = `scaleX(${time / length})`;
       const levels = sound?.levels();
@@ -140,6 +137,7 @@ export function GuidedTourController() {
       }
     };
     frame = requestAnimationFrame(tick);
+    document.documentElement.dataset.touring = "";
 
     const hold = (event: Event) => event.preventDefault();
     const onKey = (event: KeyboardEvent) => {
@@ -153,6 +151,7 @@ export function GuidedTourController() {
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       cancelAnimationFrame(frame);
+      delete document.documentElement.dataset.touring;
       removeEventListener("wheel", hold);
       removeEventListener("touchmove", hold);
       removeEventListener("keydown", onKey);
@@ -181,12 +180,13 @@ export function GuidedTourController() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-3 p-3 pb-[max(12px,env(safe-area-inset-bottom))] md:p-6 xl:pr-[25rem] 2xl:pr-6"
+            data-theme={stage === 0 || stage === 2 ? "dark" : undefined}
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex bg-linear-to-t from-bg/95 from-55% to-transparent pt-16! text-ink flex-col items-center gap-3 p-3 pb-[max(12px,env(safe-area-inset-bottom))] md:p-6 xl:pr-[25rem] 2xl:pr-6"
           >
             <p
               key={stage}
               role="status"
-              className="caption glass-solid max-w-[62ch] rounded-2xl px-5 py-3 text-center text-[0.9375rem] font-medium leading-snug md:text-lg md:leading-snug"
+              className="caption max-w-[62ch] px-3 text-center text-[0.9375rem] font-medium leading-snug md:text-lg md:leading-snug"
             >
               {line}
             </p>

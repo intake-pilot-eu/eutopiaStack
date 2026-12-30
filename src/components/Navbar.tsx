@@ -40,7 +40,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/65 backdrop-blur-lg">
       <a
         href="#content"
         className="absolute left-4 top-3 z-10 -translate-y-24 rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent focus:translate-y-0"

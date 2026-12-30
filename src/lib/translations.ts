@@ -87,6 +87,7 @@ const en = {
     intro: "Each of these businesses pays for a problem a good website can remove.",
     note: "Working demo with sample data. Nothing you enter leaves this page.",
     cta: "Estimate a build like this",
+    open: "Try the demo",
     clinic: {
       name: "Clinics and salons",
       problem: "A cancelled visit leaves an empty slot.",
@@ -132,6 +133,7 @@ const en = {
         "We start with 30%, the rate two large apps list in Poland for delivery by their couriers (December 2026, before VAT). Dish prices are typical for Warsaw. The order you build counts as your average order. Card fees and your own delivery costs are not included.",
     },
     solar: {
+      short: "Solar energy",
       name: "Solar and renovation",
       problem: "Customers wait days for a quote, and some stop waiting.",
       fix: "Three answers give them a price range at once, worked out from your rates. Try it as the customer, then change the rates as the installer.",
@@ -514,6 +516,7 @@ const pl: Dictionary = {
     intro: "Każda z tych firm płaci za problem, który może usunąć dobra strona.",
     note: "Działające demo z przykładowymi danymi. Nic, co tu wpiszesz, nie opuszcza tej strony.",
     cta: "Oszacuj taki projekt",
+    open: "Wypróbuj demo",
     clinic: {
       name: "Kliniki i salony",
       problem: "Odwołana wizyta zostawia pustą godzinę.",
@@ -559,6 +562,7 @@ const pl: Dictionary = {
         "Zaczynamy od 30%, czyli stawki, którą dwie duże aplikacje podają w Polsce za dostawę swoim kurierem (grudzień 2026, bez VAT). Ceny dań są typowe dla Warszawy. Za średnie zamówienie przyjmujemy to, które tu złożysz. Bez opłat za płatności kartą i kosztów własnej dostawy.",
     },
     solar: {
+      short: "Fotowoltaika",
       name: "Fotowoltaika i remonty",
       problem: "Klienci czekają na wycenę kilka dni, a część z nich rezygnuje.",
       fix: "Po trzech odpowiedziach od razu widzą przedział cenowy, policzony według Twoich stawek. Sprawdź to jako klient, a potem zmień stawki jako wykonawca.",
@@ -946,6 +950,7 @@ const fr: Dictionary = {
     intro: "Chacune de ces entreprises paie pour un problème qu'un bon site peut supprimer.",
     note: "Démo fonctionnelle avec des données d'exemple. Rien de ce que vous saisissez ne quitte cette page.",
     cta: "Estimer un projet similaire",
+    open: "Essayer la démo",
     clinic: {
       name: "Cliniques et salons",
       problem: "Un rendez-vous annulé laisse un créneau vide.",
@@ -991,6 +996,7 @@ const fr: Dictionary = {
         "Nous partons de 30\u00a0%, le taux affiché en Pologne par deux grandes applications pour la livraison par leurs coursiers (décembre 2026, hors TVA). Les prix des plats sont typiques de Varsovie. La commande composée ici sert de commande moyenne. Hors frais de carte et coûts de votre propre livraison.",
     },
     solar: {
+      short: "Énergie solaire",
       name: "Solaire et rénovation",
       problem: "Les clients attendent un devis pendant des jours, et certains renoncent.",
       fix: "Trois réponses leur donnent aussitôt une fourchette de prix, calculée avec vos tarifs. Essayez côté client, puis changez les tarifs côté installateur.",
@@ -1396,6 +1402,7 @@ const de: Dictionary = {
     intro: "Jedes dieser Unternehmen zahlt für ein Problem, das eine gute Website beseitigen kann.",
     note: "Funktionierende Demo mit Beispieldaten. Ihre Eingaben verlassen diese Seite nicht.",
     cta: "Ähnliches Projekt schätzen",
+    open: "Demo ausprobieren",
     clinic: {
       name: "Praxen und Salons",
       problem: "Ein abgesagter Termin hinterlässt eine Lücke.",
@@ -1441,6 +1448,7 @@ const de: Dictionary = {
         "Startwert sind 30\u00a0%, der Satz, den zwei große Apps in Polen für die Lieferung durch eigene Kuriere angeben (Dezember 2026, ohne MwSt.). Die Preise der Gerichte sind typisch für Warschau. Die zusammengestellte Bestellung gilt als durchschnittliche Bestellung. Ohne Kartengebühren und Kosten für eigene Lieferung.",
     },
     solar: {
+      short: "Solarenergie",
       name: "Solar und Renovierung",
       problem: "Kunden warten tagelang auf ein Angebot, und manche springen ab.",
       fix: "Nach drei Antworten sehen sie sofort eine Preisspanne, berechnet mit Ihren Sätzen. Testen Sie es als Kunde und ändern Sie dann die Sätze als Installateur.",

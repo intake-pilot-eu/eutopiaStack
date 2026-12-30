@@ -44,8 +44,8 @@ export function setTour(change: Partial<TourState>) {
   listeners.forEach((listener) => listener());
 }
 
-/** Time of the running tour, and how far the opening stage is, from 0 to 1. Both change every frame, so they stay outside the state. */
-export const tourClock = { seconds: 0, opening: 0 };
+/** Time of the running tour, and how far its current scene is, from 0 to 1. Both change every frame, so they stay outside the state. */
+export const tourClock = { seconds: 0, progress: 0 };
 
 export function useTour() {
   return useSyncExternalStore(

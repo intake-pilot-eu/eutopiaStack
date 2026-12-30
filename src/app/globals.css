@@ -1,12 +1,19 @@
 @import "tailwindcss";
 
 /* Set by the boot script for reduced motion, weak devices and browsers without WebGL. */
+/* Screens where the text of a scene stands beside the picture instead of below it. The stage uses the same proportions. */
+@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 21/20));
+/* Small phones, then phones held sideways. */
+@custom-variant snug (@media (max-width: 767px) and (max-height: 700px));
+@custom-variant low (@media (max-height: 480px));
 @custom-variant lite (&:where([data-lite] *));
 /* Room for the key figures at the bottom of the first screen. */
 @custom-variant tall (@media (min-width: 768px) and (min-height: 760px));
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root {
+/* Scenes set their own tone, so that text stays readable on every picture. */
+:root,
+[data-theme="dark"] {
   --bg: #09090b;
   --surface: #111827;
   --raised: #1a2436;
@@ -132,30 +139,65 @@
     backdrop-filter: blur(16px);
     box-shadow: 0 18px 40px -16px rgb(3 6 14 / 0.6);
   }
-  /* A card the guided tour points at. */
-  .lit {
-    border-color: var(--accent);
-    box-shadow:
-      0 0 0 1px var(--accent),
-      0 0 44px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+  /* One screen of the page. The section gives it room to scroll, and its text stays in front of the stage. */
+  .scene {
+    position: relative;
+    height: 135svh;
+    scroll-margin-top: -88px;
   }
-  /* The three project cards: one in front, two turned away at the sides. */
-  .flow-card {
-    transform: translateX(-50%);
-    transition:
-      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-      filter 0.8s;
-    z-index: 2;
+  .scene-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    height: 100svh;
+    padding-top: 72px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
   }
-  .flow-card:not([data-place="0"]) {
-    --side: 1;
-    z-index: 1;
-    filter: brightness(var(--side-light)) saturate(0.85);
-    transform: translateX(calc(-50% + var(--side) * min(62%, 34vw))) perspective(1200px) translateZ(-260px)
-      rotateY(calc(var(--side) * -42deg));
+  .scene-panel > * {
+    translate: 0 var(--away, 0);
   }
-  .flow-card[data-place="-1"] {
-    --side: -1;
+  .scene-panel[data-on],
+  html:not([data-stage]) .scene[data-first] > .scene-panel {
+    pointer-events: auto;
+  }
+  .scene[data-first] {
+    margin-top: -72px;
+  }
+  .scene[data-first] > .scene-panel {
+    opacity: 1;
+  }
+  .scene-copy {
+    margin-top: auto;
+    padding-bottom: max(7svh, 28px);
+  }
+  /* The stage writes these headings into the scene itself. */
+  [data-stage] .stage-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Without the stage, every scene is a still picture with its text on top. */
+  [data-lite] .scene {
+    height: auto;
+    min-height: 88svh;
+    display: flex;
+    background: var(--still, none) center / cover;
+  }
+  [data-lite] .scene-panel {
+    position: relative;
+    inset: auto;
+    height: auto;
+    width: 100%;
+    opacity: 1;
+    pointer-events: auto;
+    padding-block: 96px 48px;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 34%, transparent) 75%);
   }
   /* A panel with a thick edge, like a building block. */
   .slab {
@@ -191,9 +233,6 @@ html[data-boot] body {
 }
 
 /* First visit: only the 3D scene and the entry panel show. */
-body:has([data-tour-controls]) .pointer-hint {
-  visibility: hidden;
-}
 html:not([data-gate]) .entry-gate {
   display: none;
 }
@@ -267,5 +306,31 @@ dialog[open]::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Text on photographs: brighter secondary colours and a soft halo. Outside the layers, to win over the themes. */
+.scene-panel[data-theme="dark"] {
+  --muted: #d7dbe4;
+  --ok: #6ee7b7;
+  text-shadow:
+    0 0 22px rgb(0 0 0 / 0.55),
+    0 1px 3px rgb(0 0 0 / 0.4);
+}
+.scene-panel[data-theme="light"] {
+  --ok: #06603f;
+  text-shadow: 0 0 18px rgb(255 255 255 / 0.8);
+}
+.scene-panel .bg-accent {
+  text-shadow: none;
+}
+
+/* The captions of the tour take the bottom of the screen. Small screens leave out what comes after them. */
+[data-touring] .scene-panel {
+  padding-bottom: 168px;
+}
+@media (max-width: 767px), (max-height: 760px) {
+  [data-touring] .tour-rest {
+    display: none;
   }
 }

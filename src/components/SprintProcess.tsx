@@ -1,55 +1,52 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { Button } from "./Button";
 import { Dialog } from "./Dialog";
 import { SectionTitle } from "./kinetic";
+import { Scene, TextButton } from "./Scene";
 
 const LiveRoom = dynamic(() => import("./LiveRoom").then((file) => file.LiveRoom), {
   ssr: false,
   loading: () => <div className="h-[70svh]" />,
 });
 
-/** The four stages, beside the map seen from above. The sample build room opens in a window. */
+/** The four stages of a sprint, on the way down a long hall. The sample build room opens in a window. */
 export function SprintProcess() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
 
   return (
-    <section id="process" data-view="process" className="flex min-h-svh items-center py-16 lite:min-h-0">
-      <div className="shell">
-        <div className="md:max-w-[56%] lite:max-w-none">
-          <SectionTitle title={t.process.title} intro={t.process.intro} />
-          <ol className="mt-7 grid gap-3 sm:grid-cols-2">
-            {t.process.steps.map((step, i) => (
-              <li key={step.title} className="glass flex flex-col rounded-2xl p-5">
-                <p className={`title text-2xl ${i === 3 ? "text-ok" : "text-accent"}`}>{step.when}</p>
-                <h3 className="mt-1 font-semibold leading-snug">{step.title}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-snug text-muted">
-                  {t.process.get}: {step.get}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <div className="glass mt-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl p-5">
-            <div className="max-w-[34ch]">
-              <h3 className="title text-xl">{t.room.title}</h3>
-              <p className="mt-1 leading-snug text-muted">{t.room.teaser}</p>
-            </div>
-            <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+    <>
+      <Scene scene="process" id="process" tone="dark" className="justify-end pb-[5svh] wide:justify-center wide:pb-0">
+        <div className="shell">
+          <div className="wide:max-w-[46%] lite:max-w-none">
+            <SectionTitle title={t.process.title} />
+            <ol className="mt-[2.4svh] grid gap-[1.4svh] wide:mt-[4svh] wide:gap-[2.4svh]">
+              {t.process.steps.map((step, i) => (
+                <li key={step.title} className="grid grid-cols-[5.6rem_1fr] gap-x-4 wide:grid-cols-[7.5rem_1fr] wide:gap-x-6">
+                  <p className={`title text-base wide:text-xl ${i === 3 ? "text-ok" : ""}`}>{step.when}</p>
+                  <div>
+                    <h3 className="font-semibold leading-snug low:text-base! wide:text-lg wide:leading-snug">{step.title}</h3>
+                    <p className="text-[0.9375rem] leading-snug text-muted max-md:hidden low:hidden">{step.get}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-[2.4svh] max-w-[44ch] leading-snug snug:hidden low:hidden wide:mt-[4svh] wide:text-lg wide:leading-snug">
+              {t.room.teaser}
+            </p>
+            <TextButton data-room="" aria-haspopup="dialog" className="mt-2" onClick={() => setOpen(true)}>
               {t.room.open}
-              <ArrowRight className="size-[18px]" aria-hidden="true" />
-            </Button>
+            </TextButton>
           </div>
         </div>
-      </div>
+      </Scene>
 
       <Dialog wide open={open} onClose={() => setOpen(false)} title={t.room.title} intro={t.room.intro} closeLabel={t.work.close}>
         <LiveRoom />
       </Dialog>
-    </section>
+    </>
   );
 }
