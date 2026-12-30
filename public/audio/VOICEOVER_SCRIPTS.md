@@ -2,9 +2,9 @@
 
 Four scripts for the guided tour, one for each language of the site.
 
-**Voice:** female, deep, calm and modern. Clear diction, a steady pace and no sales tone.
+**Voice:** female, deep and calm, with the echo of a laboratory. Clear diction, a steady pace and no sales tone.
 
-**Files:** export each recording as MP3, mono, 128 kbps, and save it in this folder:
+**Files:** export each recording as MP3, stereo, 160 kbps, and save it in this folder:
 
 | Language | File |
 | --- | --- |
@@ -15,7 +15,7 @@ Four scripts for the guided tour, one for each language of the site.
 
 The next build finds the files and plays them. A language without a file keeps the captions and the ambient tones.
 
-**Timing:** the times below are for the captions alone, 24 seconds in all. The recordings take 35 to 37 seconds, and the tour follows
+**Timing:** the times below are for the captions alone, 24 seconds in all. The recordings take about 34 seconds, and the tour follows
 them. The start of each part is under `VOICE_CUES` in `src/lib/tour.ts`. Update it with every new recording.
 
 ## English

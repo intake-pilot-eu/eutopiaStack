@@ -20,10 +20,10 @@ export const CUES = [0, 6, 12, 19, 24] as const;
  * Without an entry, the cues stretch evenly to the length of the recording.
  */
 export const VOICE_CUES: Partial<Record<Lang, readonly number[]>> = {
-  en: [0, 13.02, 21.33, 30.78, 35.2],
-  pl: [0, 12.98, 21.91, 32.31, 36.54],
-  fr: [0, 13.3, 21.28, 31.17, 36.17],
-  de: [0, 14.11, 20.98, 31.36, 36.34],
+  en: [0, 13.02, 21.33, 28.15, 34.36],
+  pl: [0, 12.98, 21.91, 27.81, 33.84],
+  fr: [0, 13.3, 21.28, 26.94, 33.75],
+  de: [0, 14.11, 21.41, 26.99, 33.77],
 };
 
 /** Languages with a recording in public/audio. next.config.ts looks for the files at build time. */
