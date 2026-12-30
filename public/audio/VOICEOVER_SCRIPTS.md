@@ -24,7 +24,7 @@ them. The start of each part is under `VOICE_CUES` in `src/lib/tour.ts`. Update 
 | --- | --- | --- |
 | 00:00–00:06 | Warsaw | Welcome to Eutopia Stack. From the heart of Warsaw, we engineer high-velocity digital products, conversion websites, and scalable web applications for ambitious European teams. |
 | 00:06–00:12 | Capabilities | One team covers rapid web engineering, full-stack apps and launch systems, all built from tested modules. |
-| 00:12–00:19 | Projects | Step inside three flagship concepts: FinOps Flow, Klinika Wilanów and Veloce Gear EU. Turn them, open them, try them. |
+| 00:12–00:19 | Projects | Step inside our three flagship concepts, built in full 3D. Turn them, open them, try them. |
 | 00:19–00:24 | Quote builder | Now it's your turn. Choose a track and see your price live. |
 
 ## Polski
@@ -33,7 +33,7 @@ them. The start of each part is under `VOICE_CUES` in `src/lib/tour.ts`. Update 
 | --- | --- | --- |
 | 00:00–00:06 | Warsaw | Witamy w Eutopia Stack. Z serca Warszawy tworzymy szybkie produkty cyfrowe, strony, które sprzedają, i skalowalne aplikacje webowe dla ambitnych zespołów z całej Europy. |
 | 00:06–00:12 | Capabilities | Jeden zespół: szybkie strony, aplikacje webowe i materiały na start, zbudowane ze sprawdzonych modułów. |
-| 00:12–00:19 | Projects | Zajrzyj do trzech flagowych koncepcji: FinOps Flow, Klinika Wilanów i Veloce Gear EU. Obróć je, otwórz i wypróbuj. |
+| 00:12–00:19 | Projects | Zajrzyj do naszych trzech flagowych koncepcji w pełnym 3D. Obróć je, otwórz i wypróbuj. |
 | 00:19–00:24 | Quote builder | Teraz Twoja kolej. Wybierz pakiet i od razu zobacz cenę. |
 
 ## Français
@@ -42,7 +42,7 @@ them. The start of each part is under `VOICE_CUES` in `src/lib/tour.ts`. Update 
 | --- | --- | --- |
 | 00:00–00:06 | Warsaw | Bienvenue chez Eutopia Stack. Au cœur de Varsovie, nous concevons des produits numériques rapides, des sites qui convertissent et des applications web évolutives pour des équipes européennes ambitieuses. |
 | 00:06–00:12 | Capabilities | Une seule équipe pour les sites rapides, les applications full-stack et le lancement, à partir de modules éprouvés. |
-| 00:12–00:19 | Projects | Explorez trois concepts phares : FinOps Flow, Klinika Wilanów et Veloce Gear EU. Tournez-les, ouvrez-les, essayez-les. |
+| 00:12–00:19 | Projects | Explorez nos trois concepts phares, entièrement en 3D. Tournez-les, ouvrez-les, essayez-les. |
 | 00:19–00:24 | Quote builder | À vous de jouer. Choisissez une formule et voyez votre prix en direct. |
 
 ## Deutsch
@@ -51,5 +51,5 @@ them. The start of each part is under `VOICE_CUES` in `src/lib/tour.ts`. Update 
 | --- | --- | --- |
 | 00:00–00:06 | Warsaw | Willkommen bei Eutopia Stack. Im Herzen von Warschau entwickeln wir schnelle digitale Produkte, Websites, die verkaufen, und skalierbare Web-Apps für ambitionierte Teams in Europa. |
 | 00:06–00:12 | Capabilities | Ein Team für schnelle Websites, Full-Stack-Apps und den Launch, gebaut aus erprobten Modulen. |
-| 00:12–00:19 | Projects | Entdecken Sie drei Konzepte: FinOps Flow, Klinika Wilanów und Veloce Gear EU. Drehen, öffnen, ausprobieren. |
+| 00:12–00:19 | Projects | Entdecken Sie unsere drei Konzeptprojekte, komplett in 3D. Drehen, öffnen, ausprobieren. |
 | 00:19–00:24 | Quote builder | Jetzt sind Sie dran. Paket wählen und den Preis sofort sehen. |

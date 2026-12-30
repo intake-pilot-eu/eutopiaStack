@@ -44,7 +44,7 @@ const en = {
     lines: [
       "Welcome to Eutopia Stack. From the heart of Warsaw, we engineer high-velocity digital products, conversion websites, and scalable web applications for ambitious European teams.",
       "One team covers rapid web engineering, full-stack apps and launch systems, all built from tested modules.",
-      "Step inside three flagship concepts: FinOps Flow, Klinika Wilanów and Veloce Gear EU. Turn them, open them, try them.",
+      "Step inside our three flagship concepts, built in full 3D. Turn them, open them, try them.",
       "Now it's your turn. Choose a track and see your price live.",
     ],
   },
@@ -471,7 +471,7 @@ const pl: Dictionary = {
     lines: [
       "Witamy w Eutopia Stack. Z serca Warszawy tworzymy szybkie produkty cyfrowe, strony, które sprzedają, i skalowalne aplikacje webowe dla ambitnych zespołów z całej Europy.",
       "Jeden zespół: szybkie strony, aplikacje webowe i materiały na start, zbudowane ze sprawdzonych modułów.",
-      "Zajrzyj do trzech flagowych koncepcji: FinOps Flow, Klinika Wilanów i Veloce Gear EU. Obróć je, otwórz i wypróbuj.",
+      "Zajrzyj do naszych trzech flagowych koncepcji w pełnym 3D. Obróć je, otwórz i wypróbuj.",
       "Teraz Twoja kolej. Wybierz pakiet i od razu zobacz cenę.",
     ],
   },
@@ -1353,7 +1353,7 @@ const de: Dictionary = {
     lines: [
       "Willkommen bei Eutopia Stack. Im Herzen von Warschau entwickeln wir schnelle digitale Produkte, Websites, die verkaufen, und skalierbare Web-Apps für ambitionierte Teams in Europa.",
       "Ein Team für schnelle Websites, Full-Stack-Apps und den Launch, gebaut aus erprobten Modulen.",
-      "Entdecken Sie drei Konzepte: FinOps Flow, Klinika Wilanów und Veloce Gear EU. Drehen, öffnen, ausprobieren.",
+      "Entdecken Sie unsere drei Konzeptprojekte, komplett in 3D. Drehen, öffnen, ausprobieren.",
       "Jetzt sind Sie dran. Paket wählen und den Preis sofort sehen.",
     ],
   },
