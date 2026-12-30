@@ -9,34 +9,35 @@ import { CUES, VOICE_CUES, leaveGate, setTour, startTour, tourClock, useTour, vo
 import { useLanguage } from "@/providers/LanguageProvider";
 import { EntryGate } from "./EntryGate";
 
-/** Sections of each stage. The third one visits three projects. */
-const SECTIONS = [["top"], ["capabilities"], ["work", "clinic", "shop"], ["quote"]];
 const HEADER = 72;
 const TOAST_MS = 3800;
 const SCROLL_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
 const BAR_COUNT = 14;
 
-/** What a stage points at, and how far along that is, from 0 to 1. */
-function stageStep(stage: number, progress: number) {
-  if (stage === 2) {
-    const step = Math.min(2, Math.floor(progress * 3));
-    return { step, within: progress * 3 - step };
-  }
-  // The map comes apart first, then its three layers light up one after the other.
-  if (stage === 1 && progress >= 0.28) return { step: Math.min(2, Math.floor(((progress - 0.28) / 0.72) * 3)), within: progress };
-  return { step: -1, within: progress };
+/** Where the page rests during a stage, from its first to its last moment. */
+function stageRange(stage: number) {
+  const top = (id: string) => (document.getElementById(id)?.getBoundingClientRect().top ?? 0) + scrollY;
+  /** Part of a section during which its text stays in place. */
+  const pinned = (id: string) => (document.getElementById(id)?.offsetHeight ?? innerHeight) - innerHeight;
+  if (stage === 0) return [0, pinned("top") * 0.7];
+  if (stage === 3) return [top("quote") - HEADER - 16, top("quote") - HEADER - 16];
+  const id = stage === 1 ? "capabilities" : "process";
+  return [top(id), top(id) + Math.max(0, pinned(id))];
 }
 
-/** Moves the page to a section at once. The stage behind it flies there. */
-function goTo(id: string) {
-  const section = document.getElementById(id);
-  if (!section) return;
-  scrollTo({ top: id === "top" ? 0 : section.getBoundingClientRect().top + scrollY - (id === "quote" ? HEADER : 0), behavior: "instant" });
-  if (id === "quote") section.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 500, fill: "backwards" });
+/** Scroll position of the tour. Each stage first travels on from the end of the last one, so the flight never cuts. */
+function tourScroll(stage: number, progress: number, still: boolean) {
+  const [from, to] = stageRange(stage);
+  if (still) return from;
+  const travel = stage === 0 ? 0 : 0.24;
+  if (progress >= travel) return from + ((progress - travel) / (1 - travel)) * (to - from);
+  const last = stageRange(stage - 1)[1];
+  const t = progress / travel;
+  return last + (from - last) * t * t * (3 - 2 * t);
 }
 
 /**
- * The guided tour. It moves the page through four stages, shows captions, plays the sound and then hands the page
+ * The guided tour. It flies the page through four stages, shows captions, plays the sound and then hands the page
  * over. Wheel, touch and keyboard scrolling rest while it runs. "Skip tour" and Escape end it at any time.
  */
 export function GuidedTourController() {
@@ -56,7 +57,6 @@ export function GuidedTourController() {
     audio.current?.close();
     audio.current = createBriefingAudio(voiceFile(lang), muted);
     tourClock.seconds = 0;
-    tourClock.progress = 0;
     setUnlocked(false);
     startTour();
   }, [lang, muted]);
@@ -65,7 +65,7 @@ export function GuidedTourController() {
     if (completed) audio.current?.chime();
     audio.current?.close(completed ? 2200 : 0);
     audio.current = null;
-    setTour({ status: "free", stage: -1, step: -1 });
+    setTour({ status: "free", stage: -1 });
     setUnlocked(true);
   }, []);
 
@@ -90,11 +90,10 @@ export function GuidedTourController() {
   useEffect(() => {
     if (!running) return;
     skipButton.current?.focus({ preventScroll: true });
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = document.documentElement.dataset.lite !== undefined;
     let frame = 0;
     let last = performance.now();
     let current = -1;
-    let place = "";
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -122,11 +121,9 @@ export function GuidedTourController() {
         current = index;
         sound?.cue(current);
       }
-      const { step, within } = stageStep(current, (time - cues[current]) / (cues[current + 1] - cues[current]));
-      tourClock.progress = still ? 0.5 : within;
-      setTour({ stage: current, step });
-      const next = SECTIONS[current][current === 2 ? step : 0];
-      if (next !== place) goTo((place = next));
+      setTour({ stage: current });
+      const top = tourScroll(current, (time - cues[current]) / (cues[current + 1] - cues[current]), still);
+      if (Math.abs(top - scrollY) > 0.5) scrollTo({ top, behavior: "instant" });
 
       if (progressBar.current) progressBar.current.style.transform = `scaleX(${time / length})`;
       const levels = sound?.levels();
@@ -180,7 +177,6 @@ export function GuidedTourController() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            data-theme={stage === 0 || stage === 2 ? "dark" : undefined}
             className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex bg-linear-to-t from-bg/95 from-55% to-transparent pt-16! text-ink flex-col items-center gap-3 p-3 pb-[max(12px,env(safe-area-inset-bottom))] md:p-6 xl:pr-[25rem] 2xl:pr-6"
           >
             <p

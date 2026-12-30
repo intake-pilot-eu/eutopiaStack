@@ -10,15 +10,11 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section
-      id="faq"
-      data-scene="river"
-      className="relative flex min-h-svh items-center bg-linear-to-l from-bg/90 via-bg/75 to-bg/45 py-20 lite:min-h-0"
-    >
-      <div className="shell">
-        <div className="md:ml-auto md:max-w-[62%] lite:max-w-none">
+    <section id="faq" className="relative px-2.5 py-16 md:px-6 md:py-24">
+      <div className="frost shell max-w-[1320px]! rounded-3xl py-8 md:py-12">
+        <div className="gap-12 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
           <SectionTitle title={t.faq.title} />
-          <div className="mt-7">
+          <div className="mt-4 lg:mt-0">
             {t.faq.items.map((item, i) => {
               const isOpen = open === i;
               return (

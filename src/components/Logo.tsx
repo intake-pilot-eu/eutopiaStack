@@ -1,9 +1,9 @@
+/** The Palace of Culture as two halves that meet along its needle. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" className={className} aria-hidden="true">
-      <path d="M14 2 26 8.5 14 15 2 8.5Z" className="fill-accent" />
-      <path d="M2 14 14 20.5 26 14" className="fill-none stroke-ink" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M2 19.5 14 26 26 19.5" className="fill-none stroke-ok" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M13.5 1v26H3v-8h4v-6h3V8h2.2Z" className="fill-accent" />
+      <path d="M14.5 1v26H25v-8h-4v-6h-3V8h-2.2Z" className="fill-ink" />
     </svg>
   );
 }

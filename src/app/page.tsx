@@ -1,12 +1,12 @@
-import { Capabilities } from "@/components/Capabilities";
+import { CapabilitiesSection } from "@/components/CapabilitiesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { GuidedTourController } from "@/components/GuidedTourController";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { QuoteBuilder } from "@/components/QuoteBuilder";
+import { ScrollHud } from "@/components/ScrollHud";
 import { SprintProcess } from "@/components/SprintProcess";
-import { WorkScenes } from "@/components/WorkScenes";
 
 export default function Home() {
   return (
@@ -14,15 +14,15 @@ export default function Home() {
       <Navbar />
       <main id="content" tabIndex={-1} className="outline-none">
         <HeroSection />
-        <Capabilities />
-        <WorkScenes />
+        <CapabilitiesSection />
         <SprintProcess />
-        <div className="page-content relative z-20 overflow-x-clip">
+        <div className="page-content relative z-20 overflow-x-clip pt-4">
           <QuoteBuilder />
           <FaqSection />
         </div>
       </main>
       <Footer />
+      <ScrollHud />
       <GuidedTourController />
     </>
   );

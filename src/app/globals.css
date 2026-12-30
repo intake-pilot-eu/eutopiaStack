@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
-/* Set by the boot script for reduced motion, weak devices and browsers without WebGL. */
-/* Screens where the text of a scene stands beside the picture instead of below it. The stage uses the same proportions. */
+/* Screens where the text of a section stands beside the Palace instead of below it. The camera uses the same proportions. */
 @custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 21/20));
 /* Small phones, then phones held sideways. */
 @custom-variant snug (@media (max-width: 767px) and (max-height: 700px));
+/* Laptops and tablets with little height. */
+@custom-variant shallow (@media (min-width: 768px) and (max-height: 790px));
 @custom-variant low (@media (max-height: 480px));
+/* Set by the boot script for reduced motion, weak devices and browsers without WebGL. */
 @custom-variant lite (&:where([data-lite] *));
 /* Room for the key figures at the bottom of the first screen. */
 @custom-variant tall (@media (min-width: 768px) and (min-height: 760px));
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Scenes set their own tone, so that text stays readable on every picture. */
 :root,
 [data-theme="dark"] {
   --bg: #09090b;
@@ -139,65 +140,184 @@
     backdrop-filter: blur(16px);
     box-shadow: 0 18px 40px -16px rgb(3 6 14 / 0.6);
   }
-  /* One screen of the page. The section gives it room to scroll, and its text stays in front of the stage. */
-  .scene {
+  /* The quote builder and the answers: dense enough to keep small text sharp over the city. */
+  .frost {
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    background: color-mix(in srgb, var(--bg) 93%, transparent);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 30px 80px -30px rgb(3 6 14 / 0.6);
+  }
+  /* A stretch of the flight. The section gives it room to scroll, and its panel stays in place meanwhile. */
+  .flight {
     position: relative;
-    height: 135svh;
+    z-index: 10;
     scroll-margin-top: -88px;
   }
-  .scene-panel {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
+  .flight-panel {
+    position: sticky;
+    top: 0;
     height: 100svh;
     padding-top: 72px;
     display: flex;
     flex-direction: column;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .flight-panel :is(a, button, .card) {
+    pointer-events: auto;
+  }
+  /* Haze from below, so that text stands clear of the city. */
+  .scrim-up {
+    isolation: isolate;
+  }
+  .scrim-up::before {
+    content: "";
+    position: absolute;
+    inset: 24% 0 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--bg) 90%, transparent) 30%,
+      color-mix(in srgb, var(--bg) 62%, transparent) 62%,
+      transparent
+    );
+  }
+  @media (min-width: 768px) and (min-aspect-ratio: 21/20) {
+    .scrim-side::before {
+      inset: 0;
+      background:
+        linear-gradient(to right, color-mix(in srgb, var(--bg) 78%, transparent) 18%, transparent 58%),
+        linear-gradient(to top, color-mix(in srgb, var(--bg) 82%, transparent) 6%, transparent 30%);
+    }
+  }
+  .halo {
+    filter: drop-shadow(0 0 12px var(--bg)) drop-shadow(0 0 3px color-mix(in srgb, var(--bg) 70%, transparent));
+  }
+  .scene-label {
+    text-shadow:
+      0 0 16px var(--bg),
+      0 0 5px var(--bg);
+  }
+  /* Capability cards: a deck on phones, a column that leans into the scene on wider screens. */
+  .cards {
+    display: grid;
+    perspective: 1100px;
+  }
+  .card {
+    grid-area: 1 / 1;
+    z-index: calc(5 - var(--turn));
+    border-radius: 1rem;
+    padding: 1.1rem 1rem;
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.5s,
+      border-color 0.5s;
+  }
+  .card .card-text {
+    transition: opacity 0.4s;
+  }
+  .card[data-state="on"] {
+    border-color: var(--accent);
+  }
+  .card[data-state="past"] {
+    transform: translateY(-46px) rotateX(14deg) scale(0.96);
     opacity: 0;
     pointer-events: none;
   }
-  .scene-panel > * {
-    translate: 0 var(--away, 0);
+  .card[data-state="next"] {
+    transform: translateY(calc(var(--turn) * 13px)) scale(calc(1 - var(--turn) * 0.05));
   }
-  .scene-panel[data-on],
-  html:not([data-stage]) .scene[data-first] > .scene-panel {
-    pointer-events: auto;
+  .card[data-state="next"] .card-text {
+    opacity: 0;
   }
-  .scene[data-first] {
-    margin-top: -72px;
+  @media (min-width: 768px) and (min-aspect-ratio: 21/20) {
+    .cards {
+      gap: 1.6svh;
+      transform-style: preserve-3d;
+    }
+    .cards .card {
+      grid-area: auto;
+      z-index: auto;
+      opacity: 1;
+      pointer-events: auto;
+      padding: clamp(0.7rem, 2.2svh, 1.4rem) 1.4rem;
+    }
+    .cards .card .card-text {
+      opacity: 1;
+    }
+    .cards .card[data-state="on"] {
+      transform: translate3d(-22px, 0, 46px);
+    }
+    .cards .card:is([data-state="past"], [data-state="next"]) {
+      transform: translate3d(0, 0, -50px) rotateY(-7deg);
+    }
   }
-  .scene[data-first] > .scene-panel {
-    opacity: 1;
+  .step {
+    transition: opacity 0.4s;
   }
-  .scene-copy {
-    margin-top: auto;
-    padding-bottom: max(7svh, 28px);
+  @media (max-width: 767px), (max-aspect-ratio: 21/20) {
+    .step {
+      display: grid;
+      grid-template-columns: 5.6rem 1fr;
+      column-gap: 0.75rem;
+    }
   }
-  /* The stage writes these headings into the scene itself. */
-  [data-stage] .stage-word {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+  .step[aria-current] > p {
+    color: var(--ok);
+  }
+  .scroll-cue {
+    position: relative;
+    width: 2px;
+    height: 26px;
     overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 25%, transparent);
   }
-  /* Without the stage, every scene is a still picture with its text on top. */
-  [data-lite] .scene {
+  .scroll-cue::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    animation: scroll-cue 1.9s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+  @keyframes scroll-cue {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  /* Without 3D, a still picture of the scene stands behind the page, and nothing is pinned. */
+  [data-lite] .scene-layer {
+    background: url("/scene/night.webp") 74% 0 / cover;
+  }
+  [data-lite][data-theme="light"] .scene-layer {
+    background-image: url("/scene/day.webp");
+  }
+  [data-lite] .flight-panel {
+    position: relative;
     height: auto;
     min-height: 88svh;
-    display: flex;
-    background: var(--still, none) center / cover;
+    padding-block: 104px 48px;
   }
-  [data-lite] .scene-panel {
-    position: relative;
-    inset: auto;
+  [data-lite] .flight {
     height: auto;
-    width: 100%;
+    background: color-mix(in srgb, var(--bg) 66%, transparent);
+  }
+  [data-lite] .flight-panel::before {
+    display: none;
+  }
+  [data-lite] .cards {
+    gap: 1rem;
+  }
+  [data-lite] .cards .card {
+    grid-area: auto;
+    transform: none;
     opacity: 1;
-    pointer-events: auto;
-    padding-block: 96px 48px;
-    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 34%, transparent) 75%);
+  }
+  [data-lite] .card .card-text {
+    opacity: 1;
   }
   /* A panel with a thick edge, like a building block. */
   .slab {
@@ -206,12 +326,6 @@
       0 10px 0 var(--slab-left),
       0 11px 0 var(--slab-line),
       0 34px 50px -18px rgb(3 6 14 / 0.45);
-  }
-  /* The floor of the project stage. */
-  .stage {
-    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 44px 44px;
-    background-position: center;
   }
   .title {
     font-stretch: 108%;
@@ -239,7 +353,7 @@ html:not([data-gate]) .entry-gate {
 html[data-gate] body {
   overflow: hidden;
 }
-html[data-gate] :is(header, footer, .page-content) {
+html[data-gate] :is(header, footer, .flight-panel, .page-content, .scroll-hud) {
   visibility: hidden;
 }
 .gate-panel {
@@ -309,25 +423,12 @@ dialog[open]::backdrop {
   }
 }
 
-/* Text on photographs: brighter secondary colours and a soft halo. Outside the layers, to win over the themes. */
-.scene-panel[data-theme="dark"] {
-  --muted: #d7dbe4;
-  --ok: #6ee7b7;
-  text-shadow:
-    0 0 22px rgb(0 0 0 / 0.55),
-    0 1px 3px rgb(0 0 0 / 0.4);
-}
-.scene-panel[data-theme="light"] {
-  --ok: #06603f;
-  text-shadow: 0 0 18px rgb(255 255 255 / 0.8);
-}
-.scene-panel .bg-accent {
-  text-shadow: none;
-}
-
 /* The captions of the tour take the bottom of the screen. Small screens leave out what comes after them. */
-[data-touring] .scene-panel {
+[data-touring] .flight-panel {
   padding-bottom: 168px;
+}
+[data-touring] .card .tour-rest {
+  display: none;
 }
 @media (max-width: 767px), (max-height: 760px) {
   [data-touring] .tour-rest {

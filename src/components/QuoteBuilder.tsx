@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { validateIntake, type Intake, type IntakeErrors } from "@/lib/intake";
 import { ADDONS, TRACKS, calculateQuote, formatPrice, type AddonId, type Currency, type TrackId } from "@/lib/pricing";
-import { onTier } from "@/lib/tier";
 import { fill } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Button } from "./Button";
@@ -53,16 +52,6 @@ export function QuoteBuilder() {
     };
   }, []);
 
-  // The project inspector can hand over a matching package.
-  useEffect(
-    () =>
-      onTier(({ track, addons }) => {
-        setTrackId(track);
-        setAddonIds(addons);
-      }),
-    [],
-  );
-
   const changeIntake = (field: keyof Intake, value: string) => {
     const next = { ...intake, [field]: value };
     setIntake(next);
@@ -84,8 +73,8 @@ export function QuoteBuilder() {
   const toggleAddon = (id: AddonId) => setAddonIds((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]));
 
   return (
-    <section id="quote" data-scene="dusk" className="relative bg-bg/80 py-16 md:py-20">
-      <div className="shell">
+    <section id="quote" className="relative px-2.5 md:px-6">
+      <div className="frost shell max-w-[1320px]! rounded-3xl py-8 md:py-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <SectionTitle title={t.quote.title} intro={t.quote.intro} />
           <fieldset className="flex flex-wrap items-center gap-x-5 gap-y-3">

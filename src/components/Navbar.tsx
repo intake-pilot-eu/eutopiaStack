@@ -15,7 +15,6 @@ export function Navbar() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const links = [
-    { href: "#work", label: t.nav.work },
     { href: "#capabilities", label: t.nav.capabilities },
     { href: "#process", label: t.nav.process },
     { href: "#quote", label: t.nav.quote },
