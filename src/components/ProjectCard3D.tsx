@@ -3,7 +3,7 @@
 import { useInView, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import * as m from "framer-motion/m";
 import dynamic from "next/dynamic";
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import type { PROJECTS } from "@/lib/projects";
 import { MOCKUPS } from "./ProjectMockup";
 
@@ -20,6 +20,8 @@ type ProjectCard3DProps = {
   project: (typeof PROJECTS)[number];
   /** -1 left, 0 in front, 1 right. */
   place: -1 | 0 | 1;
+  /** The guided tour turns and lights the card by itself. */
+  spotlight: boolean;
   onPress: () => void;
 };
 
@@ -28,7 +30,7 @@ type ProjectCard3DProps = {
  * mouse pointer. The buttons below the stage do the same as pressing a card, so the card itself is
  * hidden from the keyboard and screen readers.
  */
-export function ProjectCard3D({ project, place, onPress }: ProjectCard3DProps) {
+export function ProjectCard3D({ project, place, spotlight, onPress }: ProjectCard3DProps) {
   const { id } = project;
   const Mockup = MOCKUPS[id];
   const reduced = useReducedMotion();
@@ -64,6 +66,24 @@ export function ProjectCard3D({ project, place, onPress }: ProjectCard3DProps) {
     lift.set(0);
   };
 
+  useEffect(() => {
+    if (!spotlight || reduced) return;
+    lift.set(1);
+    const started = performance.now();
+    let frame = requestAnimationFrame(function sweep(now) {
+      const angle = ((now - started) / 1000) * 2.6;
+      pointerX.set(Math.sin(angle) * 0.95);
+      pointerY.set(Math.cos(angle) * -0.6);
+      glareX.set(50 + Math.sin(angle) * 45);
+      glareY.set(35 - Math.cos(angle) * 25);
+      frame = requestAnimationFrame(sweep);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      [pointerX, pointerY, lift].forEach((value) => value.set(0));
+    };
+  }, [spotlight, reduced, pointerX, pointerY, lift, glareX, glareY]);
+
   return (
     <div
       ref={ref}
@@ -75,7 +95,7 @@ export function ProjectCard3D({ project, place, onPress }: ProjectCard3DProps) {
       className="flow-card absolute inset-y-0 left-1/2 w-[min(82vw,700px)] cursor-pointer [perspective:1200px]"
     >
       <m.div className="relative h-full [transform-style:preserve-3d]" style={{ rotateX, rotateY }}>
-        <div className="glass absolute -inset-2 rounded-2xl md:-inset-3" />
+        <div className={`glass absolute -inset-2 rounded-2xl transition-shadow duration-500 md:-inset-3 ${spotlight ? "lit" : ""}`} />
         <div className="absolute inset-0 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_60px_-20px_rgb(3_6_14/0.7)] [transform:translateZ(20px)]">
           {near && (
             <div inert className="h-full [&>div]:min-h-full">

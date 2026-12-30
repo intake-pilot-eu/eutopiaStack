@@ -2,8 +2,9 @@
 
 import { ChevronLeft, ChevronRight, Rotate3d } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "@/lib/projects";
+import { useTour } from "@/lib/tour";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Button } from "./Button";
 import { Dialog } from "./Dialog";
@@ -19,13 +20,21 @@ const ProjectInspector = dynamic(() => import("./ProjectInspector").then((file) 
 const SWIPE = 45; // pixels
 const ARROW = "glass grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:border-accent";
 
-/** One project in front and its neighbours turned away at the sides, all standing in the city. */
+/** One project in front and its neighbours turned away at the sides, all standing in front of Warsaw. */
 export function WorkShowcase3D() {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const { stage, step: spotlight } = useTour();
+  const showing = stage === 2 && spotlight >= 0;
   const count = PROJECTS.length;
+
+  // The guided tour brings the projects to the front one by one.
+  useEffect(() => {
+    if (showing) setIndex(spotlight);
+  }, [showing, spotlight]);
+
   const project = PROJECTS[index];
   const copy = t.work.items[project.id];
   const step = (by: number) => setIndex((current) => (current + by + count) % count);
@@ -51,7 +60,15 @@ export function WorkShowcase3D() {
         {PROJECTS.map((item, i) => {
           const away = (i - index + count) % count;
           const place = away === 0 ? 0 : away === 1 ? 1 : -1;
-          return <ProjectCard3D key={item.id} project={item} place={place} onPress={() => (place === 0 ? setOpen(true) : setIndex(i))} />;
+          return (
+            <ProjectCard3D
+              key={item.id}
+              project={item}
+              place={place}
+              spotlight={showing && place === 0}
+              onPress={() => (place === 0 ? setOpen(true) : setIndex(i))}
+            />
+          );
         })}
       </div>
 

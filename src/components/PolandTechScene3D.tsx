@@ -21,10 +21,23 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { createCity, type Theme } from "@/lib/scene/city";
-import { viewAt, type Stop, type View } from "@/lib/scene/views";
+import { createPoland, type Theme } from "@/lib/scene/poland";
+import { HUB, SPOTS } from "@/lib/scene/geography";
+import { gateView, openingAt, viewAt, type Stop, type View } from "@/lib/scene/views";
+import { getTour, tourClock } from "@/lib/tour";
 
-export type LayerPoint = { x: number; y: number };
+type Point = { x: number; y: number };
+/** Screen positions for the labels in SceneLayer.tsx, and how visible they are. */
+export type SceneLabels = {
+  layers: Point[];
+  layerNames: number;
+  cities: Point[];
+  cityNames: number;
+  pointer: Point | null;
+  /** Where the map sits: 1 right, -1 left, 0 in the middle. The text is on the other side. */
+  side: number;
+  dim: number;
+};
 type SceneProps = {
   theme: Theme;
   /** False while something solid covers the scene. Nothing is drawn then. */
@@ -32,8 +45,7 @@ type SceneProps = {
   /** The parts of the page that have a view of their own, from top to bottom. */
   stops: Stop[];
   paused: boolean;
-  /** Screen position of the front corner of each layer, how visible the names are, and how dim the scene is. */
-  onFrame: (points: LayerPoint[], labels: number, dim: number) => void;
+  onFrame: (frame: SceneLabels) => void;
 };
 
 const GROW_SECONDS = 2.6;
@@ -67,15 +79,15 @@ function Scene({ theme, active, stops, paused, onFrame, small, glow }: SceneProp
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const size = useThree((state) => state.size);
   const dpr = useThree((state) => state.viewport.dpr);
-  const city = useMemo(() => createCity(small), [small]);
+  const poland = useMemo(() => createPoland(small), [small]);
   const bloom = useBloom(glow && theme === "dark");
 
-  useEffect(() => () => city.dispose(), [city]);
+  useEffect(() => () => poland.dispose(), [poland]);
   useEffect(() => {
-    city.setTheme(theme);
+    poland.setTheme(theme);
     scene.background = new Color(BACKGROUND[theme]);
     scene.environmentIntensity = theme === "dark" ? 0.85 : 0.5;
-  }, [city, scene, theme]);
+  }, [poland, scene, theme]);
 
   // Soft studio light, made once and reflected by every surface.
   useEffect(() => {
@@ -115,9 +127,9 @@ function Scene({ theme, active, stops, paused, onFrame, small, glow }: SceneProp
     };
   }, []);
 
-  const goal = useRef<View>({ turn: 0, rise: 0, distance: 0, aim: 0, x: 0, y: 0, gap: 0, dim: 0 });
+  const goal = useRef<View>({ turn: 0, rise: 0, distance: 0, aim: 0, x: 0, y: 0, gap: 0, dim: 0, hub: 0, names: 0 });
   const view = useRef<View | null>(null);
-  const live = useRef({ time: 0, grow: 0, leanX: 0, leanY: 0, x: 0, z: 0, strength: 0 });
+  const live = useRef({ time: 0, grow: 0, wake: 0, leanX: 0, leanY: 0, x: 0, z: 0, strength: 0 });
   const tools = useMemo(() => ({ ray: new Raycaster(), point: new Vector2(), hit: new Vector3(), corner: new Vector3() }), []);
 
   useFrame((_, elapsed) => {
@@ -129,8 +141,16 @@ function Scene({ theme, active, stops, paused, onFrame, small, glow }: SceneProp
     state.grow = Math.min(1, state.grow + delta / GROW_SECONDS);
 
     // The camera has some weight: it follows the scroll instead of being tied to it.
-    viewAt(stops, wide, goal.current);
-    view.current ??= { ...goal.current };
+    const tour = getTour();
+    const opening = tour.status === "running" && tour.stage === 0;
+    if (tour.status === "gate") gateView(wide, goal.current);
+    else if (opening) openingAt(tourClock.seconds, wide, goal.current);
+    else viewAt(stops, wide, goal.current);
+    // The tour starts with a cut to its first position. Everything else is one movement.
+    if (!view.current || (opening && tourClock.seconds < 0.1)) view.current = { ...goal.current };
+    // At the gate the lights are low. They come on when the tour or the visit begins.
+    const lights = tour.status === "gate" ? 0.4 : opening ? MathUtils.smoothstep(tourClock.seconds, 0.2, 3.6) * 0.95 + 0.05 : 1;
+    state.wake += (lights - state.wake) * (1 - Math.exp(-delta * 3));
     const now = view.current;
     const follow = 1 - Math.exp(-delta * 5.5);
     for (const key of Object.keys(now) as (keyof View)[]) now[key] += (goal.current[key] - now[key]) * follow;
@@ -141,16 +161,18 @@ function Scene({ theme, active, stops, paused, onFrame, small, glow }: SceneProp
     state.leanY += ((pointer?.y ?? 0) - state.leanY) * soft;
 
     const arrive = 1 - (1 - state.grow) ** 3;
-    const turn = MathUtils.degToRad(45 + now.turn + state.time * 1.6 + state.leanX * 9 - (1 - arrive) * 60);
+    const turn = MathUtils.degToRad(now.turn + Math.sin(state.time * 0.12) * 7 + state.leanX * 8 - (1 - arrive) * 40);
     const rise = MathUtils.degToRad(now.rise - state.leanY * 4);
-    // Narrow windows need more distance to fit the whole city.
+    // Narrow windows need more distance to fit the whole poland.
     const distance = now.distance * (wide ? Math.max(1, 1.5 / (size.width / size.height)) : 1) * (1.25 - arrive * 0.25);
+    const eastward = HUB.x * now.hub;
+    const southward = HUB.z * now.hub;
     camera.position.set(
-      Math.sin(turn) * Math.cos(rise) * distance,
+      eastward + Math.sin(turn) * Math.cos(rise) * distance,
       now.aim + Math.sin(rise) * distance,
-      Math.cos(turn) * Math.cos(rise) * distance,
+      southward + Math.cos(turn) * Math.cos(rise) * distance,
     );
-    camera.lookAt(0, now.aim, 0);
+    camera.lookAt(eastward, now.aim, southward);
     camera.setViewOffset(size.width, size.height, -now.x * size.width, -now.y * size.height, size.width, size.height);
     camera.updateMatrixWorld();
 
@@ -164,14 +186,22 @@ function Scene({ theme, active, stops, paused, onFrame, small, glow }: SceneProp
     }
     state.strength += ((pointer ? 1 : 0) - state.strength) * soft;
 
-    city.update({ time: state.time, gap: now.gap, grow: arrive, pointer: state, dust: dpr * (small ? 2.6 : 3.2) });
+    poland.update({ time: state.time, gap: now.gap, grow: arrive, wake: state.wake, pointer: state, dust: dpr * (small ? 2.6 : 3.2) });
 
-    // The names of the layers sit on the edge that faces the visitor.
-    const points = [0, 1, 2].map((i) => {
-      const corner = tools.corner.set(Math.sin(turn) * 16, -i * now.gap - 1.2, Math.cos(turn) * 16).project(camera);
-      return { x: ((corner.x + 1) / 2) * size.width, y: ((1 - corner.y) / 2) * size.height };
+    const toScreen = (x: number, y: number, z: number) => {
+      const spot = tools.corner.set(x, y, z).project(camera);
+      return { x: ((spot.x + 1) / 2) * size.width, y: ((1 - spot.y) / 2) * size.height };
+    };
+    onFrame({
+      // The names of the layers sit on the edge that faces the visitor.
+      layers: [0, 1, 2].map((i) => toScreen(Math.sin(turn) * 13, -i * now.gap - 1.2, Math.cos(turn) * 13)),
+      layerNames: MathUtils.smoothstep(now.gap, 8.5, 10.8),
+      cities: SPOTS.map(({ x, z }) => toScreen(x, 0.3, z)),
+      cityNames: MathUtils.smoothstep(now.names, 0.75, 1) * MathUtils.smoothstep(state.grow, 0.8, 1),
+      pointer: pointer && { x: ((pointer.x + 1) / 2) * size.width, y: ((1 - pointer.y) / 2) * size.height },
+      side: wide ? MathUtils.clamp(now.x * 5, -1, 1) : 0,
+      dim: now.dim,
     });
-    onFrame(points, MathUtils.smoothstep(now.gap, 8.5, 11), now.dim);
   });
 
   // Takes over drawing, so that a covered scene costs nothing.
@@ -189,13 +219,13 @@ function Scene({ theme, active, stops, paused, onFrame, small, glow }: SceneProp
         intensity={theme === "dark" ? 1.6 : 0.7}
         color={theme === "dark" ? "#5b9dff" : "#dbeafe"}
       />
-      <primitive object={city.root} />
+      <primitive object={poland.root} />
     </>
   );
 }
 
 /** The one canvas of the page. SceneLayer.tsx keeps it behind the content. */
-export function HeroScene3D(props: SceneProps) {
+export function PolandTechScene3D(props: SceneProps) {
   const [small] = useState(() => matchMedia("(max-width: 767px), (pointer: coarse)").matches);
   // Starts sharp. Devices that can't hold the frame rate lose the glow first, then some pixels.
   const [level, setLevel] = useState(small ? 1 : 0);

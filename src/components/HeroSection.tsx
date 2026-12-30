@@ -13,7 +13,7 @@ import { StackVisual } from "./StackVisual";
 
 const TICK_MS = 2600;
 
-/** The first screen: who we are, beside the 3D city that stays behind the whole page. */
+/** The first screen: who we are, beside the 3D map that stays behind the whole page. */
 export function HeroSection() {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
@@ -34,7 +34,7 @@ export function HeroSection() {
       <section
         id="top"
         data-view="hero"
-        className="relative z-10 -mt-[72px] flex min-h-svh scroll-mt-0 flex-col justify-end pt-[72px] md:justify-center tall:pb-0 lite:pt-[112px]"
+        className="page-content relative z-10 -mt-[72px] flex min-h-svh scroll-mt-0 flex-col justify-end pt-[72px] md:justify-center tall:pb-0 lite:pt-[112px]"
       >
         <div className="shell tall:my-auto lite:grid lite:items-center lite:gap-12 lite:lg:grid-cols-[1.4fr_1fr]">
           <div className="md:max-w-[52%] lite:max-w-none">
@@ -108,7 +108,7 @@ export function HeroSection() {
         </div>
         <p
           aria-hidden="true"
-          className="absolute bottom-6 right-6 hidden items-center gap-2 text-sm font-medium text-muted md:pointer-fine:flex tall:bottom-[132px] lite:hidden"
+          className="pointer-hint absolute bottom-6 right-6 hidden items-center gap-2 text-sm font-medium text-muted md:pointer-fine:flex tall:bottom-[132px] lite:hidden"
         >
           <MousePointer2 className="size-4" />
           {t.hero.hint}

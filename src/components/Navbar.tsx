@@ -1,10 +1,11 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { AudioLines, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { LinkButton } from "./Button";
 import { LanguageSwitcher, ThemeToggle } from "./Controls";
+import { replayTour } from "./GuidedTourController";
 import { Magnetic, RollLabel } from "./kinetic";
 import { Logo } from "./Logo";
 
@@ -65,6 +66,16 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={replayTour}
+            aria-label={t.nav.replay}
+            title={t.nav.replay}
+            className="hidden h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-line px-2.5 text-[0.9375rem] font-medium transition-colors hover:border-field sm:flex"
+          >
+            <AudioLines className="size-[18px] text-ok" aria-hidden="true" />
+            <span className="hidden min-[1500px]:inline">{t.nav.replay}</span>
+          </button>
           <LanguageSwitcher className="hidden sm:flex" />
           <ThemeToggle />
           <Magnetic className="hidden md:block">
@@ -103,6 +114,17 @@ export function Navbar() {
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <LanguageSwitcher className="sm:hidden" />
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                replayTour();
+              }}
+              className="flex min-h-12 items-center gap-2 rounded-lg border border-line px-4 font-semibold sm:hidden"
+            >
+              <AudioLines className="size-5 text-ok" aria-hidden="true" />
+              {t.nav.replay}
+            </button>
             <LinkButton href="#quote" onClick={() => setOpen(false)} className="grow md:hidden">
               {t.nav.cta}
             </LinkButton>

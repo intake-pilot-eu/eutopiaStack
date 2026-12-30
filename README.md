@@ -32,12 +32,26 @@ created on a server. The project brief typed into the order form is not stored a
 
 ## The 3D scene
 
-One canvas sits behind the page and shows a small city on three layers: interface, logic and hosting. It is built from code in
-`src/lib/scene/city.ts`, with no downloaded models. `src/lib/scene/views.ts` holds the camera position for each section. Sections
-pick theirs with `data-view`, and `src/components/SceneLayer.tsx` pauses the scene while only solid sections are on the screen.
-`src/components/HeroScene3D.tsx` moves the camera and draws. It lowers the glow and the sharpness on devices that can't keep up.
+One canvas sits behind the page and shows Poland as three glass plates: the map with the Warsaw skyline, city beacons and light arcs
+to Berlin and Paris, then the logic and hosting layers. It is built from code in `src/lib/scene/poland.ts`, with no downloaded
+models. The outline comes from Natural Earth (public domain) and sits in `src/lib/scene/geography.ts` with the cities.
+`src/lib/scene/views.ts` holds the camera position for each section. Sections pick theirs with `data-view`, and
+`src/components/SceneLayer.tsx` draws the labels and pauses the scene while only solid sections are on the screen.
+`src/components/PolandTechScene3D.tsx` moves the camera and draws. It lowers the glow and the sharpness on devices that can't keep up.
 Devices without WebGL2, with little memory, on data saver or with reduced motion get the page without the scene (`data-lite`,
 set in `src/app/layout.tsx`).
+
+## The guided tour
+
+First-time visitors see an entry panel (`src/components/EntryGate.tsx`). The tour (`src/components/GuidedTourController.tsx`) scrolls
+through four stages in 24 seconds with captions, and hands the page over at the end. `eutopia_tour_seen` in local storage keeps the
+panel away on later visits, and the sound wave button in the menu bar plays the tour again. Links with a `#section` and visitors with
+reduced motion go straight to the page.
+
+- Sound: `src/lib/briefing-audio.ts` plays `public/audio/briefing-{lang}.mp3` where the file exists at build time, otherwise soft tones.
+- Scripts for the recordings: `public/audio/VOICEOVER_SCRIPTS.md`. The captions are the same lines, in `src/lib/translations.ts`.
+- Timing: `CUES` in `src/lib/tour.ts`. A recording stretches them to its length. To match the stages exactly, add the start of each of
+  the four parts and the end, in seconds, for that language to `VOICE_CUES`.
 
 ## Where things are
 

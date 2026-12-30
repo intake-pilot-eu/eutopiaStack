@@ -13,7 +13,7 @@ const LiveRoom = dynamic(() => import("./LiveRoom").then((file) => file.LiveRoom
   loading: () => <div className="h-[70svh]" />,
 });
 
-/** The four stages, beside the city seen from above. The sample build room opens in a window. */
+/** The four stages, beside the map seen from above. The sample build room opens in a window. */
 export function SprintProcess() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
