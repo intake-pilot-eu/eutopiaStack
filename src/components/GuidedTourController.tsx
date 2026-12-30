@@ -58,6 +58,7 @@ export function GuidedTourController() {
     audio.current?.close();
     audio.current = createBriefingAudio(voiceFile(lang), muted);
     tourClock.seconds = 0;
+    tourClock.opening = 0;
     setUnlocked(false);
     startTour();
   }, [lang, muted]);
@@ -124,6 +125,7 @@ export function GuidedTourController() {
         from = scrollY;
         sound?.cue(current);
       }
+      tourClock.opening = Math.min(1, time / cues[1]);
       const progress = (time - cues[current]) / (cues[current + 1] - cues[current]);
       setTour({ stage: current, step: stageStep(current, progress) });
       const glide = still ? 1 : ease(clamp((time - cues[current]) / GLIDE));

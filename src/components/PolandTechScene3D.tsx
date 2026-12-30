@@ -144,12 +144,12 @@ function Scene({ theme, active, stops, paused, onFrame, small, glow }: SceneProp
     const tour = getTour();
     const opening = tour.status === "running" && tour.stage === 0;
     if (tour.status === "gate") gateView(wide, goal.current);
-    else if (opening) openingAt(tourClock.seconds, wide, goal.current);
+    else if (opening) openingAt(tourClock.opening, wide, goal.current);
     else viewAt(stops, wide, goal.current);
     // The tour starts with a cut to its first position. Everything else is one movement.
-    if (!view.current || (opening && tourClock.seconds < 0.1)) view.current = { ...goal.current };
+    if (!view.current || (opening && tourClock.opening < 0.02)) view.current = { ...goal.current };
     // At the gate the lights are low. They come on when the tour or the visit begins.
-    const lights = tour.status === "gate" ? 0.4 : opening ? MathUtils.smoothstep(tourClock.seconds, 0.2, 3.6) * 0.95 + 0.05 : 1;
+    const lights = tour.status === "gate" ? 0.4 : opening ? MathUtils.smoothstep(tourClock.opening, 0.03, 0.6) * 0.95 + 0.05 : 1;
     state.wake += (lights - state.wake) * (1 - Math.exp(-delta * 3));
     const now = view.current;
     const follow = 1 - Math.exp(-delta * 5.5);

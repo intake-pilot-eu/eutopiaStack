@@ -15,9 +15,8 @@ Four scripts for the guided tour, one for each language of the site.
 
 The next build finds the files and plays them. A language without a file keeps the captions and the ambient tones.
 
-**Timing:** the tour lasts 24 seconds. The first line is long for its six seconds, so a calm reading will take more time. That is
-fine: the tour stretches to the length of the recording. If the page moves on too early or too late, enter the start of each part
-under `VOICE_CUES` in `src/lib/tour.ts`.
+**Timing:** the times below are for the captions alone, 24 seconds in all. The recordings take 35 to 37 seconds, and the tour follows
+them. The start of each part is under `VOICE_CUES` in `src/lib/tour.ts`. Update it with every new recording.
 
 ## English
 

@@ -1,5 +1,3 @@
-import { CUES } from "@/lib/tour";
-
 /**
  * Where the camera stands for each part of the page. Sections name theirs with `data-view`, and the
  * camera travels from one to the next while the visitor scrolls.
@@ -80,10 +78,10 @@ export function viewAt(stops: Stop[], wide: boolean, target: View) {
 }
 
 /** The camera move of the first tour stage, `seconds` after the start. */
-export function openingAt(seconds: number, wide: boolean, target: View) {
+export function openingAt(progress: number, wide: boolean, target: View) {
   const hero = (wide ? WIDE : TALL).hero;
   const start = { ...hero, ...OPENING, distance: hero.distance * 0.45 };
-  const t = Math.min(1, seconds / (CUES[1] - 0.4));
+  const t = Math.min(1, progress / 0.93);
   const eased = t * t * (3 - 2 * t);
   for (const key of KEYS) target[key] = start[key] + (hero[key] - start[key]) * eased;
 }

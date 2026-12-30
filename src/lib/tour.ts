@@ -19,7 +19,12 @@ export const CUES = [0, 6, 12, 19, 24] as const;
  * Cues that fit a recording, for languages where the pace differs from CUES. The last number is the end.
  * Without an entry, the cues stretch evenly to the length of the recording.
  */
-export const VOICE_CUES: Partial<Record<Lang, readonly number[]>> = {};
+export const VOICE_CUES: Partial<Record<Lang, readonly number[]>> = {
+  en: [0, 13.02, 21.33, 30.78, 35.2],
+  pl: [0, 12.98, 21.91, 32.31, 36.54],
+  fr: [0, 13.3, 21.28, 31.17, 36.17],
+  de: [0, 14.11, 20.98, 31.36, 36.34],
+};
 
 /** Languages with a recording in public/audio. next.config.ts looks for the files at build time. */
 const RECORDED = (process.env.VOICE_LANGS ?? "").split(",");
@@ -39,8 +44,8 @@ export function setTour(change: Partial<TourState>) {
   listeners.forEach((listener) => listener());
 }
 
-/** Time of the running tour, for the camera. It changes every frame, so it stays outside the state. */
-export const tourClock = { seconds: 0 };
+/** Time of the running tour, and how far the opening stage is, from 0 to 1. Both change every frame, so they stay outside the state. */
+export const tourClock = { seconds: 0, opening: 0 };
 
 export function useTour() {
   return useSyncExternalStore(

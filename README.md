@@ -44,7 +44,7 @@ set in `src/app/layout.tsx`).
 ## The guided tour
 
 First-time visitors see an entry panel (`src/components/EntryGate.tsx`). The tour (`src/components/GuidedTourController.tsx`) scrolls
-through four stages in 24 seconds with captions, and hands the page over at the end. `eutopia_tour_seen` in local storage keeps the
+through four stages with captions, in 24 seconds or at the pace of the recording, and hands the page over at the end. `eutopia_tour_seen` in local storage keeps the
 panel away on later visits, and the sound wave button in the menu bar plays the tour again. Links with a `#section` and visitors with
 reduced motion go straight to the page.
 
