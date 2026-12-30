@@ -1,49 +1,60 @@
 "use client";
 
-import * as m from "framer-motion/m";
+import { ArrowRight } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import { useTour } from "@/lib/tour";
 import { useLanguage } from "@/providers/LanguageProvider";
+import { Button } from "./Button";
+import { Dialog } from "./Dialog";
 import { SectionTitle } from "./kinetic";
-import { usePinnedStep } from "./usePinnedStep";
 
-/** The moments when the route over the streets reaches a marker, see `uReach` in warsaw.ts. */
-const MARKS = [0, 0.27, 0.56, 0.9] as const;
+const LiveRoom = dynamic(() => import("./LiveRoom").then((file) => file.LiveRoom), {
+  ssr: false,
+  loading: () => <div className="h-[70svh]" />,
+});
 
-/** The four steps of a sprint, below the city from above. The line fills while the route is drawn over the streets. */
+/** The four stages, beside the city seen from above. The sample build room opens in a window. */
 export function SprintProcess() {
   const { t } = useLanguage();
-  const { ref, step, progress } = usePinnedStep(MARKS);
+  const { stage, step: spotlight, run } = useTour();
+  const [open, setOpen] = useState(false);
 
   return (
-    <section ref={ref} id="process" className="flight h-[260svh] lite:h-auto">
-      <div className="flight-panel scrim-up justify-end pb-[3svh] wide:pb-[5svh]">
-        <div className="shell">
-          <SectionTitle title={t.process.title} intro={t.process.intro} className="halo snug:[&>p]:hidden low:[&>p]:hidden" />
-          <ol className="relative mt-[2.4svh] grid gap-[1.6svh] pl-5 wide:mt-[4svh] wide:grid-cols-4 wide:gap-8 wide:pl-0 wide:pt-6">
-            <li
-              aria-hidden="true"
-              className="absolute bottom-1 left-0 top-1 w-[3px] rounded-full bg-field/50 wide:inset-x-0 wide:bottom-auto wide:top-0 wide:h-[3px] wide:w-auto"
-            >
-              <m.span
-                className="block size-full origin-top rounded-full bg-linear-to-b from-accent to-ok wide:hidden lite:transform-none!"
-                style={{ scaleY: progress }}
-              />
-              <m.span
-                className="hidden size-full origin-left rounded-full bg-linear-to-r from-accent to-ok wide:block lite:transform-none!"
-                style={{ scaleX: progress }}
-              />
-            </li>
-            {t.process.steps.map((item, i) => (
-              <li key={item.title} aria-current={i === step ? "step" : undefined} className="step">
-                <p className="title whitespace-nowrap text-base wide:text-2xl">{item.when}</p>
-                <div>
-                  <h3 className="font-semibold leading-snug wide:mt-1.5 wide:text-lg wide:leading-snug">{item.title}</h3>
-                  <p className="tour-rest text-[0.9375rem] leading-snug text-muted snug:hidden low:hidden wide:mt-1.5">{item.get}</p>
-                </div>
+    <section id="process" data-view="process" className="flex min-h-svh items-center py-16 lite:min-h-0">
+      <div className="shell">
+        <div className="md:max-w-[56%] lite:max-w-none">
+          <SectionTitle key={run} title={t.process.title} intro={t.process.intro} />
+          <ol className="mt-7 grid gap-3 sm:grid-cols-2">
+            {t.process.steps.map((step, i) => (
+              <li
+                key={step.title}
+                className={`glass flex flex-col rounded-2xl p-5 transition-[border-color,box-shadow] duration-500 ${stage === 2 && spotlight === i ? "lit" : ""}`}
+              >
+                <p className={`title text-2xl ${i === 3 ? "text-ok" : "text-accent"}`}>{step.when}</p>
+                <h3 className="mt-1 font-semibold leading-snug">{step.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-snug text-muted">
+                  {t.process.get}: {step.get}
+                </p>
               </li>
             ))}
           </ol>
+          <div className="glass mt-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl p-5">
+            <div className="max-w-[34ch]">
+              <h3 className="title text-xl">{t.room.title}</h3>
+              <p className="mt-1 leading-snug text-muted">{t.room.teaser}</p>
+            </div>
+            <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+              {t.room.open}
+              <ArrowRight className="size-[18px]" aria-hidden="true" />
+            </Button>
+          </div>
         </div>
       </div>
+
+      <Dialog wide open={open} onClose={() => setOpen(false)} title={t.room.title} intro={t.room.intro} closeLabel={t.checkout.close}>
+        <LiveRoom />
+      </Dialog>
     </section>
   );
 }

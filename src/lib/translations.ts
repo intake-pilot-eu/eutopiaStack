@@ -57,14 +57,17 @@ const en = {
     sub: "A senior team, fixed-scope sprints. You know the price, the deadline and the deliverables before we write a line of code.",
     ctaQuote: "Build Instant Quote",
     ctaCapabilities: "Explore Capabilities",
-    scroll: "Scroll to Explore Warsaw",
+    layers: { interface: "Interface", payments: "Payments", logic: "Logic", data: "Data", hosting: "Hosting" },
     metrics: [
       { value: "48h–14d", label: "Delivery Windows" },
       { value: "60fps", label: "Interactive Engineering" },
       { value: "100%", label: "IP Ownership" },
       { value: "EU & PL", label: "VAT Ready" },
     ],
+    hint: "Move cursor to interact",
   },
+  statement:
+    "Most of a website has been solved before. We keep those parts as tested modules, and spend your sprint on what only your business needs.",
   capabilities: {
     title: "Core capabilities",
     items: [
@@ -166,6 +169,57 @@ const en = {
     demoTitle: "The calendar is not connected yet",
     demo: "This is a preview of the booking. Your choice was {slot}. Nothing was sent.",
   },
+  room: {
+    title: "Watch your site being built",
+    intro:
+      "Every client gets a private link to a Live Build Room. Open it at any time to see the site as it stands, what we finished today and how long is left until launch.",
+    teaser: "A private link shows your site as it stands, every day of the sprint.",
+    open: "Open the sample room",
+    demo: "Demo",
+    sample: "Sample project: a clinic website",
+    note: "This sample room follows an example clinic website through a four-day sprint. The project and the schedule are invented. Pick a day, or play the whole sprint.",
+    link: "Private client link",
+    days: "Sprint day",
+    day: "Day {n}",
+    launch: "Launch",
+    play: "Play the sprint",
+    pause: "Pause",
+    countdown: "Time to launch",
+    live: "The site is live",
+    preview: "Private preview",
+    online: "Live site",
+    done: "Finished today",
+    next: "Next",
+    stages: [
+      {
+        done: ["Pages and features agreed", "Scope and price fixed", "Wireframe of the home page"],
+        next: "Colours, type and the list of specialists",
+      },
+      { done: ["Colours and type chosen", "Headline in place", "Specialists added"], next: "Booking by specialist and time" },
+      {
+        done: ["Visit times shown for each specialist", "Booking button connected", "Test bookings reached the clinic"],
+        next: "Language versions and tests on real devices",
+      },
+      {
+        done: ["Polish and English versions", "Tests on phones, tablets and laptops", "Loading speed tuned"],
+        next: "Launch today at 17:00",
+      },
+      {
+        done: ["Site live on the client's domain", "Code and accounts handed over", "Video guide recorded"],
+        next: "The client runs the site, with us or without us",
+      },
+    ],
+    choice: {
+      title: "Your decision: main colour",
+      body: "Clients settle small choices like this in the room. Pick one and the preview changes.",
+      green: "Green",
+      navy: "Navy",
+    },
+    promise: {
+      title: "No lock-in",
+      body: "After the final payment you have the code, the accounts and a short video guide that shows how to run everything. You can leave whenever you like.",
+    },
+  },
   process: {
     title: "How a sprint runs",
     intro: "This is a five-day sprint. Shorter and longer tracks go through the same four stages.",
@@ -179,7 +233,7 @@ const en = {
       {
         when: "Days 2–4",
         title: "UI/UX & Core Engineering",
-        get: "A private preview link, updated daily",
+        get: "A Live Build Room, updated daily",
       },
       {
         when: "Day 5",
@@ -188,7 +242,7 @@ const en = {
       },
       {
         when: "Launch",
-        title: "Launch Handover & 100% Code Ownership",
+        title: "Handover & 100% Code Ownership",
         get: "The full source code, in your name",
       },
     ],
@@ -206,7 +260,11 @@ const en = {
       },
       {
         q: "Who owns the source code and IP?",
-        a: "You do. Once the final payment clears, all rights to the custom code, design and content we made for you transfer to your company, together with the repository. Open-source libraries keep their own licences. There is no lock-in: you also receive access to every account the site runs on and a short video guide, and you are free to continue with any other team.",
+        a: "You do. Once the final payment clears, all rights to the custom code, design and content we made for you transfer to your company, together with the repository. Open-source libraries keep their own licences. You are free to continue with any other team.",
+      },
+      {
+        q: "Are we tied to you after launch?",
+        a: "No. After the final payment you receive the repository, access to every account the site runs on and a short video guide. You can run the site yourself, move it to another team or keep working with us.",
       },
       {
         q: "What happens after launch (revisions & retainers)?",
@@ -214,7 +272,6 @@ const en = {
       },
     ],
   },
-  hud: { city: "Warsaw", elevation: "Elevation" },
   footer: {
     location: "Warsaw, Poland",
     theme: "Theme",
@@ -264,7 +321,7 @@ const pl: Dictionary = {
     ],
   },
   hero: {
-    badge: "Warszawskie studio inżynierskie — zapisy na sprinty w I i II kwartale",
+    badge: "Warszawskie studio inżynierskie — zapisy na sprinty Q1/Q2",
     headline: "Dojrzała inżynieria, wdrożona w kilka dni.",
     tickerLead: "Tworzymy",
     ticker: ["aplikacje webowe", "MVP dla SaaS", "strony, które sprzedają", "systemy e-commerce"],
@@ -273,14 +330,17 @@ const pl: Dictionary = {
     sub: "Doświadczony zespół i sprinty o stałym zakresie. Znasz cenę, termin i zakres prac, zanim napiszemy pierwszą linię kodu.",
     ctaQuote: "Wyceń projekt od ręki",
     ctaCapabilities: "Poznaj nasze kompetencje",
-    scroll: "Przewiń i odkryj Warszawę",
+    layers: { interface: "Interfejs", payments: "Płatności", logic: "Logika", data: "Dane", hosting: "Hosting" },
     metrics: [
       { value: "48 h–14 dni", label: "Czas realizacji" },
       { value: "60 kl./s", label: "Płynne interakcje" },
       { value: "100%", label: "Praw autorskich dla Ciebie" },
       { value: "PL i UE", label: "Faktury VAT" },
     ],
+    hint: "Porusz kursorem, aby ożywić scenę",
   },
+  statement:
+    "Większość elementów strony ktoś już kiedyś dobrze rozwiązał. My trzymamy je jako sprawdzone moduły, a Twój sprint poświęcamy na to, czego potrzebuje tylko Twoja firma.",
   capabilities: {
     title: "W czym jesteśmy mocni",
     items: [
@@ -386,6 +446,60 @@ const pl: Dictionary = {
     demoTitle: "Kalendarz nie jest jeszcze podłączony",
     demo: "To podgląd rezerwacji. Wybrany termin: {slot}. Nic nie zostało wysłane.",
   },
+  room: {
+    title: "Zobacz, jak powstaje Twoja strona",
+    intro:
+      "Każdy klient dostaje prywatny link do Pokoju budowy. Możesz tam w każdej chwili sprawdzić, jak wygląda strona, co skończyliśmy dzisiaj i ile czasu zostało do startu.",
+    teaser: "Prywatny link pokazuje aktualny stan Twojej strony każdego dnia sprintu.",
+    open: "Otwórz przykładowy pokój",
+    demo: "Demo",
+    sample: "Przykładowy projekt: strona kliniki",
+    note: "Ten przykładowy pokój pokazuje czterodniowy sprint na przykładzie strony kliniki. Projekt i harmonogram są zmyślone. Wybierz dzień albo odtwórz cały sprint.",
+    link: "Prywatny link klienta",
+    days: "Dzień sprintu",
+    day: "Dzień {n}",
+    launch: "Start",
+    play: "Odtwórz sprint",
+    pause: "Zatrzymaj",
+    countdown: "Do startu zostało",
+    live: "Strona już działa",
+    preview: "Prywatny podgląd",
+    online: "Działająca strona",
+    done: "Skończone dzisiaj",
+    next: "Co dalej",
+    stages: [
+      {
+        done: ["Ustalone podstrony i funkcje", "Zamknięty zakres i cena", "Szkic strony głównej"],
+        next: "Kolory, typografia i lista specjalistów",
+      },
+      {
+        done: ["Wybrane kolory i typografia", "Nagłówek na swoim miejscu", "Dodani specjaliści"],
+        next: "Rezerwacja według specjalisty i godziny",
+      },
+      {
+        done: ["Godziny wizyt przy każdym specjaliście", "Podłączony przycisk rezerwacji", "Testowe rezerwacje dotarły do kliniki"],
+        next: "Wersje językowe i testy na prawdziwych urządzeniach",
+      },
+      {
+        done: ["Wersja polska i angielska", "Testy na telefonach, tabletach i laptopach", "Skrócony czas ładowania"],
+        next: "Start dzisiaj o 17:00",
+      },
+      {
+        done: ["Strona działa w domenie klienta", "Przekazany kod i dostępy do kont", "Nagrany przewodnik wideo"],
+        next: "Klient prowadzi stronę z nami albo bez nas",
+      },
+    ],
+    choice: {
+      title: "Twoja decyzja: kolor główny",
+      body: "Takie drobne wybory klient podejmuje w pokoju. Wybierz kolor, a podgląd się zmieni.",
+      green: "Zieleń",
+      navy: "Granat",
+    },
+    promise: {
+      title: "Bez uzależnienia od nas",
+      body: "Po ostatniej płatności masz kod, dostęp do kont i krótki przewodnik wideo, który pokazuje, jak wszystko obsługiwać. Możesz odejść, kiedy chcesz.",
+    },
+  },
   process: {
     title: "Jak przebiega sprint",
     intro: "Tak wygląda sprint pięciodniowy. Krótsze i dłuższe przechodzą przez te same cztery etapy.",
@@ -399,7 +513,7 @@ const pl: Dictionary = {
       {
         when: "Dni 2–4",
         title: "UI/UX i główne prace inżynierskie",
-        get: "Prywatny link do podglądu, aktualizowany codziennie",
+        get: "Pokój budowy aktualizowany codziennie",
       },
       {
         when: "Dzień 5",
@@ -408,7 +522,7 @@ const pl: Dictionary = {
       },
       {
         when: "Start",
-        title: "Start, przekazanie i 100% praw do kodu",
+        title: "Przekazanie i 100% praw do kodu",
         get: "Pełny kod źródłowy na Twoją firmę",
       },
     ],
@@ -426,7 +540,11 @@ const pl: Dictionary = {
       },
       {
         q: "Do kogo należą kod źródłowy i prawa autorskie?",
-        a: "Do Ciebie. Po zaksięgowaniu ostatniej płatności na Twoją firmę przechodzą wszystkie prawa do kodu, projektu i treści, które dla Ciebie przygotowaliśmy, razem z repozytorium. Biblioteki open source zachowują własne licencje. Nic Cię z nami nie wiąże: dostajesz też dostęp do wszystkich kont, na których działa strona, oraz krótki przewodnik wideo i możesz dalej pracować z dowolnym zespołem.",
+        a: "Do Ciebie. Po zaksięgowaniu ostatniej płatności na Twoją firmę przechodzą wszystkie prawa do kodu, projektu i treści, które dla Ciebie przygotowaliśmy, razem z repozytorium. Biblioteki open source zachowują własne licencje. Możesz dalej pracować z dowolnym zespołem.",
+      },
+      {
+        q: "Czy po starcie jesteśmy z Wami związani?",
+        a: "Nie. Po ostatniej płatności dostajesz repozytorium, dostęp do wszystkich kont, na których działa strona, i krótki przewodnik wideo. Możesz prowadzić stronę samodzielnie, przekazać ją innemu zespołowi albo dalej pracować z nami.",
       },
       {
         q: "Co dzieje się po starcie (poprawki i stała opieka)?",
@@ -434,7 +552,6 @@ const pl: Dictionary = {
       },
     ],
   },
-  hud: { city: "Warszawa", elevation: "Wysokość" },
   footer: {
     location: "Warszawa, Polska",
     theme: "Motyw",
@@ -482,7 +599,7 @@ const fr: Dictionary = {
     ],
   },
   hero: {
-    badge: "Studio d'ingénierie à Varsovie — sprints T1/T2 ouverts à la réservation",
+    badge: "Studio d'ingénierie à Varsovie — sprints T1/T2 ouverts",
     headline: "Une ingénierie senior, livrée en quelques jours.",
     tickerLead: "Nous créons des",
     ticker: ["applications web", "MVP SaaS", "sites qui convertissent", "systèmes e-commerce"],
@@ -491,14 +608,17 @@ const fr: Dictionary = {
     sub: "Une équipe expérimentée et des sprints à périmètre fixe. Vous connaissez le prix, le délai et les livrables avant la première ligne de code.",
     ctaQuote: "Obtenir mon devis immédiat",
     ctaCapabilities: "Découvrir nos expertises",
-    scroll: "Faites défiler pour explorer Varsovie",
+    layers: { interface: "Interface", payments: "Paiements", logic: "Logique", data: "Données", hosting: "Serveurs" },
     metrics: [
       { value: "48\u00a0h–14\u00a0j", label: "Délais de livraison" },
       { value: "60\u00a0i/s", label: "Interactions fluides" },
       { value: "100\u00a0%", label: "Propriété intellectuelle" },
       { value: "UE et PL", label: "Factures avec TVA" },
     ],
+    hint: "Bougez le curseur pour interagir",
   },
+  statement:
+    "La plupart des composants d'un site existent déjà. Nous les gardons sous forme de modules éprouvés, et consacrons votre sprint à ce dont seule votre entreprise a besoin.",
   capabilities: {
     title: "Nos expertises",
     items: [
@@ -609,6 +729,64 @@ const fr: Dictionary = {
     demoTitle: "L'agenda n'est pas encore connecté",
     demo: "Ceci est un aperçu de la réservation. Horaire choisi\u00a0: {slot}. Rien n'a été envoyé.",
   },
+  room: {
+    title: "Regardez votre site se construire",
+    intro:
+      "Chaque client reçoit un lien privé vers sa salle de suivi. Ouvrez-la quand vous voulez pour voir l'état du site, ce que nous avons terminé aujourd'hui et le temps qui reste avant le lancement.",
+    teaser: "Un lien privé montre l'état de votre site chaque jour du sprint.",
+    open: "Ouvrir la salle d'exemple",
+    demo: "Démo",
+    sample: "Projet d'exemple\u00a0: le site d'une clinique",
+    note: "Cette salle d'exemple suit le site fictif d'une clinique pendant un sprint de quatre jours. Le projet et le calendrier sont inventés. Choisissez un jour ou lancez tout le sprint.",
+    link: "Lien client privé",
+    days: "Jour du sprint",
+    day: "Jour {n}",
+    launch: "Lancement",
+    play: "Lire le sprint",
+    pause: "Pause",
+    countdown: "Avant le lancement",
+    live: "Le site est en ligne",
+    preview: "Aperçu privé",
+    online: "Site en ligne",
+    done: "Terminé aujourd'hui",
+    next: "Ensuite",
+    stages: [
+      {
+        done: ["Pages et fonctions définies", "Périmètre et prix figés", "Maquette filaire de l'accueil"],
+        next: "Couleurs, typographie et liste des spécialistes",
+      },
+      {
+        done: ["Couleurs et typographie choisies", "Titre en place", "Spécialistes ajoutés"],
+        next: "Réservation par spécialiste et par horaire",
+      },
+      {
+        done: [
+          "Horaires affichés pour chaque spécialiste",
+          "Bouton de réservation connecté",
+          "Réservations de test reçues par la clinique",
+        ],
+        next: "Versions linguistiques et tests sur de vrais appareils",
+      },
+      {
+        done: ["Versions polonaise et anglaise", "Tests sur téléphones, tablettes et ordinateurs", "Temps de chargement optimisé"],
+        next: "Lancement aujourd'hui à 17\u00a0h",
+      },
+      {
+        done: ["Site en ligne sur le domaine du client", "Code et comptes remis", "Guide vidéo enregistré"],
+        next: "Le client gère le site, avec ou sans nous",
+      },
+    ],
+    choice: {
+      title: "Votre décision\u00a0: la couleur principale",
+      body: "Le client tranche ce genre de détail dans la salle. Choisissez une couleur et l'aperçu change.",
+      green: "Vert",
+      navy: "Bleu marine",
+    },
+    promise: {
+      title: "Aucune dépendance",
+      body: "Après le paiement final, vous avez le code, les comptes et un court guide vidéo qui montre comment tout gérer. Vous pouvez partir quand vous voulez.",
+    },
+  },
   process: {
     title: "Comment se déroule un sprint",
     intro: "Voici un sprint de cinq jours. Les formules plus courtes ou plus longues suivent les mêmes quatre étapes.",
@@ -622,7 +800,7 @@ const fr: Dictionary = {
       {
         when: "Jours 2–4",
         title: "UI/UX et développement principal",
-        get: "Un lien d'aperçu privé, mis à jour chaque jour",
+        get: "Une salle de suivi, mise à jour chaque jour",
       },
       {
         when: "Jour 5",
@@ -631,7 +809,7 @@ const fr: Dictionary = {
       },
       {
         when: "Lancement",
-        title: "Lancement, livraison et code 100\u00a0% à vous",
+        title: "Livraison et code 100\u00a0% à vous",
         get: "Le code source complet, à votre nom",
       },
     ],
@@ -649,7 +827,11 @@ const fr: Dictionary = {
       },
       {
         q: "À qui appartiennent le code source et la propriété intellectuelle\u00a0?",
-        a: "À vous. Dès le paiement final encaissé, tous les droits sur le code, le design et les contenus créés pour vous sont transférés à votre entreprise, avec le dépôt. Les bibliothèques open source conservent leurs propres licences. Aucun engagement caché\u00a0: vous recevez aussi l'accès à tous les comptes utilisés par le site et un court guide vidéo, et vous êtes libre de continuer avec n'importe quelle autre équipe.",
+        a: "À vous. Dès le paiement final encaissé, tous les droits sur le code, le design et les contenus créés pour vous sont transférés à votre entreprise, avec le dépôt. Les bibliothèques open source conservent leurs propres licences. Vous êtes libre de continuer avec n'importe quelle autre équipe.",
+      },
+      {
+        q: "Sommes-nous liés à vous après le lancement\u00a0?",
+        a: "Non. Après le paiement final, vous recevez le dépôt, l'accès à tous les comptes utilisés par le site et un court guide vidéo. Vous pouvez gérer le site vous-même, le confier à une autre équipe ou continuer avec nous.",
       },
       {
         q: "Que se passe-t-il après le lancement (révisions et forfaits)\u00a0?",
@@ -657,7 +839,6 @@ const fr: Dictionary = {
       },
     ],
   },
-  hud: { city: "Varsovie", elevation: "Altitude" },
   footer: {
     location: "Varsovie, Pologne",
     theme: "Thème",
@@ -714,14 +895,17 @@ const de: Dictionary = {
     sub: "Ein erfahrenes Team und Sprints mit festem Umfang. Sie kennen Preis, Termin und Lieferumfang, bevor wir die erste Zeile Code schreiben.",
     ctaQuote: "Sofortangebot erstellen",
     ctaCapabilities: "Leistungen entdecken",
-    scroll: "Scrollen und Warschau entdecken",
+    layers: { interface: "Oberfläche", payments: "Zahlungen", logic: "Logik", data: "Daten", hosting: "Hosting" },
     metrics: [
       { value: "48 h–14 Tage", label: "Lieferzeit" },
       { value: "60 fps", label: "Flüssige Interaktion" },
       { value: "100 %", label: "Rechte bei Ihnen" },
       { value: "EU & PL", label: "Rechnung mit USt." },
     ],
+    hint: "Bewegen Sie den Cursor",
   },
+  statement:
+    "Die meisten Teile einer Website sind längst gelöst. Wir halten sie als erprobte Module bereit und nutzen Ihren Sprint für das, was nur Ihr Unternehmen braucht.",
   capabilities: {
     title: "Unsere Leistungen",
     items: [
@@ -829,6 +1013,57 @@ const de: Dictionary = {
     demoTitle: "Der Kalender ist noch nicht angebunden",
     demo: "Das ist eine Vorschau der Buchung. Ihr Termin: {slot}. Es wurde nichts gesendet.",
   },
+  room: {
+    title: "Sehen Sie zu, wie Ihre Website entsteht",
+    intro:
+      "Jeder Kunde erhält einen privaten Link zum Live-Bauraum. Dort sehen Sie jederzeit den aktuellen Stand der Website, was wir heute fertiggestellt haben und wie lange es bis zum Launch dauert.",
+    teaser: "Ein privater Link zeigt den Stand Ihrer Website an jedem Tag des Sprints.",
+    open: "Beispielraum öffnen",
+    demo: "Demo",
+    sample: "Beispielprojekt: Website einer Klinik",
+    note: "Dieser Beispielraum zeigt die Website einer Klinik in einem Vier-Tage-Sprint. Projekt und Zeitplan sind erfunden. Wählen Sie einen Tag oder spielen Sie den ganzen Sprint ab.",
+    link: "Privater Kundenlink",
+    days: "Sprint-Tag",
+    day: "Tag {n}",
+    launch: "Launch",
+    play: "Sprint abspielen",
+    pause: "Anhalten",
+    countdown: "Zeit bis zum Launch",
+    live: "Die Website ist online",
+    preview: "Private Vorschau",
+    online: "Website online",
+    done: "Heute fertig",
+    next: "Als Nächstes",
+    stages: [
+      {
+        done: ["Seiten und Funktionen vereinbart", "Umfang und Preis fixiert", "Wireframe der Startseite"],
+        next: "Farben, Schrift und die Liste der Fachärzte",
+      },
+      { done: ["Farben und Schrift gewählt", "Überschrift eingesetzt", "Fachärzte ergänzt"], next: "Buchung nach Fachgebiet und Uhrzeit" },
+      {
+        done: ["Freie Zeiten zu jedem Fachgebiet", "Buchungs-Schaltfläche angebunden", "Testbuchungen in der Klinik angekommen"],
+        next: "Sprachversionen und Tests auf echten Geräten",
+      },
+      {
+        done: ["Polnische und englische Version", "Tests auf Smartphones, Tablets und Laptops", "Ladezeit optimiert"],
+        next: "Launch heute um 17:00 Uhr",
+      },
+      {
+        done: ["Website auf der Domain des Kunden online", "Code und Konten übergeben", "Videoanleitung aufgenommen"],
+        next: "Der Kunde betreibt die Website, mit uns oder ohne uns",
+      },
+    ],
+    choice: {
+      title: "Ihre Entscheidung: Hauptfarbe",
+      body: "Solche kleinen Entscheidungen trifft der Kunde im Raum. Wählen Sie eine Farbe, und die Vorschau ändert sich.",
+      green: "Grün",
+      navy: "Marineblau",
+    },
+    promise: {
+      title: "Keine Bindung",
+      body: "Nach der Schlusszahlung haben Sie den Code, die Konten und eine kurze Videoanleitung, die alles Wichtige zeigt. Sie können jederzeit gehen.",
+    },
+  },
   process: {
     title: "So läuft ein Sprint ab",
     intro: "Das ist ein Fünf-Tage-Sprint. Kürzere und längere Pakete durchlaufen dieselben vier Phasen.",
@@ -842,7 +1077,7 @@ const de: Dictionary = {
       {
         when: "Tage 2–4",
         title: "UI/UX & Kernentwicklung",
-        get: "Ein privater Vorschau-Link, täglich aktualisiert",
+        get: "Ein Live-Bauraum, täglich aktualisiert",
       },
       {
         when: "Tag 5",
@@ -851,7 +1086,7 @@ const de: Dictionary = {
       },
       {
         when: "Launch",
-        title: "Launch, Übergabe & 100\u00a0% Code-Besitz",
+        title: "Übergabe & 100\u00a0% Code-Besitz",
         get: "Der gesamte Quellcode, auf Ihren Namen",
       },
     ],
@@ -869,7 +1104,11 @@ const de: Dictionary = {
       },
       {
         q: "Wem gehören Quellcode und Rechte?",
-        a: "Ihnen. Sobald die Schlusszahlung eingegangen ist, gehen alle Rechte an Code, Design und Inhalten, die wir für Sie erstellt haben, samt Repository auf Ihr Unternehmen über. Open-Source-Bibliotheken behalten ihre eigenen Lizenzen. Sie sind nicht an uns gebunden: Sie erhalten auch den Zugang zu allen Konten, auf denen die Website läuft, und eine kurze Videoanleitung und können jederzeit mit einem anderen Team weiterarbeiten.",
+        a: "Ihnen. Sobald die Schlusszahlung eingegangen ist, gehen alle Rechte an Code, Design und Inhalten, die wir für Sie erstellt haben, samt Repository auf Ihr Unternehmen über. Open-Source-Bibliotheken behalten ihre eigenen Lizenzen. Sie können jederzeit mit einem anderen Team weiterarbeiten.",
+      },
+      {
+        q: "Sind wir nach dem Launch an Sie gebunden?",
+        a: "Nein. Nach der Schlusszahlung erhalten Sie das Repository, den Zugang zu allen Konten, auf denen die Website läuft, und eine kurze Videoanleitung. Sie können die Website selbst betreiben, einem anderen Team übergeben oder weiter mit uns arbeiten.",
       },
       {
         q: "Was passiert nach dem Launch (Änderungen & Betreuung)?",
@@ -877,7 +1116,6 @@ const de: Dictionary = {
       },
     ],
   },
-  hud: { city: "Warschau", elevation: "Höhe" },
   footer: {
     location: "Warschau, Polen",
     theme: "Design",

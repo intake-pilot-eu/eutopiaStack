@@ -2,14 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { measureFlight } from "@/lib/scene/flight";
+import type { Stop, ViewName } from "@/lib/scene/views";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { useTheme } from "@/providers/ThemeProvider";
-import type { Marker } from "./WarsawPalaceScene3D";
+import type { LayerPoint } from "./HeroScene3D";
 
-const WarsawPalaceScene3D = dynamic(() => import("./WarsawPalaceScene3D").then((file) => file.WarsawPalaceScene3D), { ssr: false });
+const HeroScene3D = dynamic(() => import("./HeroScene3D").then((file) => file.HeroScene3D), { ssr: false });
 
-/** Shows the page with still pictures when the 3D scene can't load or run. */
+const LAYERS = ["interface", "logic", "hosting"] as const;
+
+/** Shows the page without 3D when the scene can't load or run. */
 class SceneBoundary extends Component<{ children: ReactNode }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -23,52 +25,64 @@ class SceneBoundary extends Component<{ children: ReactNode }> {
   }
 }
 
-/** The fixed layer behind the page: the 3D scene, or a still picture of it when `data-lite` is on <html>. */
+/**
+ * The 3D city behind the page. Sections with `data-view` are see-through and name the camera
+ * position they want, see views.ts. The scene rests while only solid sections are on the screen.
+ * With `data-lite` on <html>, no 3D code is loaded.
+ */
 export function SceneLayer({ paused }: { paused: boolean }) {
   const { t } = useLanguage();
   const { theme } = useTheme();
-  const [ready, setReady] = useState(false);
+  const [stops, setStops] = useState<Stop[]>([]);
+  const [active, setActive] = useState(true);
   const labels = useRef<(HTMLSpanElement | null)[]>([]);
+  const veil = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    measureFlight();
-    // Sections change their height with the language, the window and opened answers.
-    const observer = new ResizeObserver(measureFlight);
-    observer.observe(document.body);
-    addEventListener("resize", measureFlight);
-    if (document.documentElement.dataset.lite === undefined) setReady(true);
-    return () => {
-      observer.disconnect();
-      removeEventListener("resize", measureFlight);
-    };
+    if (document.documentElement.dataset.lite !== undefined) return;
+    const found = Array.from(document.querySelectorAll<HTMLElement>("[data-view]"), (element) => ({
+      name: element.dataset.view as ViewName,
+      element,
+    }));
+    setStops(found);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setActive(visible.size > 0);
+    });
+    found.forEach(({ element }) => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
 
-  const onMarkers = useCallback((markers: Marker[]) => {
-    markers.forEach(({ x, y, shows }, i) => {
-      const label = labels.current[i];
+  const onFrame = useCallback((points: LayerPoint[], opacity: number, dim: number) => {
+    labels.current.forEach((label, i) => {
       if (!label) return;
-      // Names near the edge would cover the elevation display.
-      label.style.opacity = x < 40 || x > innerWidth - 80 ? "0" : shows.toFixed(2);
-      label.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      label.style.opacity = String(opacity);
+      label.style.transform = `translate3d(${points[i].x}px, ${points[i].y}px, 0) translate(-50%, -50%)`;
     });
+    if (veil.current) veil.current.style.opacity = String(dim);
   }, []);
 
   return (
-    <div aria-hidden="true" className="scene-layer pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh overflow-hidden bg-bg">
-      {ready && (
+    <div aria-hidden="true" className="scene-3d pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh overflow-hidden bg-bg lite:hidden">
+      {stops.length > 0 && (
         <SceneBoundary>
-          <WarsawPalaceScene3D theme={theme} paused={paused} onMarkers={onMarkers} />
+          <HeroScene3D theme={theme} active={active} stops={stops} paused={paused} onFrame={onFrame} />
         </SceneBoundary>
       )}
-      {t.process.steps.map((step, i) => (
+      <div ref={veil} className="absolute inset-0 bg-bg opacity-0" />
+      {LAYERS.map((id, i) => (
         <span
-          key={i}
+          key={id}
           ref={(element) => {
             labels.current[i] = element;
           }}
-          className="absolute left-0 top-0 opacity-0 lite:hidden"
+          className="absolute left-0 top-0 whitespace-nowrap rounded-full border border-accent/60 bg-bg/85 px-3.5 py-1 text-sm font-semibold opacity-0 md:text-base"
         >
-          <span className="scene-label title block w-max -translate-x-1/2 -translate-y-full text-sm md:text-base">{step.when}</span>
+          {t.hero.layers[id]}
         </span>
       ))}
     </div>

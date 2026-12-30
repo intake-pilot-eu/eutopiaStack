@@ -130,7 +130,7 @@ export function Magnetic({ children, className }: { children: ReactNode; classNa
 export function SectionTitle({ title, intro, className = "" }: { title: string; intro?: string; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="display text-[clamp(2.1rem,4.2vw,3.6rem)] low:text-[1.75rem]">
+      <h2 className="display text-[clamp(2.1rem,4.2vw,3.6rem)]">
         <MaskedLetters text={title} />
       </h2>
       {intro && <p className="mt-3 max-w-[52ch] text-lg leading-snug text-muted">{intro}</p>}

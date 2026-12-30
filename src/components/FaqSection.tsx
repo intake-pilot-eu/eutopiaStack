@@ -10,15 +10,15 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="relative px-2.5 py-16 md:px-6 md:py-24">
-      <div className="frost shell max-w-[1320px]! rounded-3xl py-8 md:py-12">
-        <div className="gap-12 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+    <section id="faq" data-view="faq" className="flex min-h-[86svh] items-center border-t border-line py-16 lite:min-h-0">
+      <div className="shell">
+        <div className="md:ml-auto md:max-w-[54%] lite:max-w-none">
           <SectionTitle title={t.faq.title} />
-          <div className="mt-4 lg:mt-0">
+          <div className="glass mt-7 rounded-2xl px-5 md:px-6">
             {t.faq.items.map((item, i) => {
               const isOpen = open === i;
               return (
-                <div key={i} className="border-b border-field/60">
+                <div key={i} className="border-line not-last:border-b">
                   <h3>
                     <button
                       type="button"
@@ -43,7 +43,7 @@ export function FaqSection() {
                     className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                   >
                     <div className="overflow-hidden">
-                      <p className="max-w-[66ch] pb-5 leading-normal">{item.a}</p>
+                      <p className="max-w-[66ch] pb-5 leading-normal text-muted">{item.a}</p>
                     </div>
                   </div>
                 </div>

@@ -73,8 +73,8 @@ export function QuoteBuilder() {
   const toggleAddon = (id: AddonId) => setAddonIds((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]));
 
   return (
-    <section id="quote" className="relative px-2.5 md:px-6">
-      <div className="frost shell max-w-[1320px]! rounded-3xl py-8 md:py-12">
+    <section id="quote" className="border-t border-line bg-bg py-16 md:py-20">
+      <div className="shell">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <SectionTitle title={t.quote.title} intro={t.quote.intro} />
           <fieldset className="flex flex-wrap items-center gap-x-5 gap-y-3">

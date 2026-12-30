@@ -6,6 +6,8 @@ export type TourState = {
   status: "gate" | "running" | "free";
   /** 0 to 3 while the tour runs: Warsaw, capabilities, sprint process, quote builder. */
   stage: number;
+  /** The card in the spotlight during a stage, or -1. */
+  step: number;
   /** Counts the tours of this visit, so that headings can play again. */
   run: number;
 };
@@ -19,7 +21,7 @@ export const CUES = [0, 6, 12, 19, 24] as const;
  */
 export const VOICE_CUES: Partial<Record<Lang, readonly number[]>> = {
   en: [0, 13.02, 21.33, 28.56, 34.78],
-  pl: [0, 12.98, 21.91, 30, 36.04],
+  pl: [0, 12.98, 21.91, 30.0, 36.04],
   fr: [0, 13.3, 21.28, 28.18, 34.98],
   de: [0, 14.11, 21.41, 32.06, 38.84],
 };
@@ -29,7 +31,7 @@ const RECORDED = (process.env.VOICE_LANGS ?? "").split(",");
 export const voiceFile = (lang: Lang) => (RECORDED.includes(lang) ? `/audio/briefing-${lang}.mp3` : null);
 
 const SEEN_KEY = "eutopia_tour_seen";
-const FREE: TourState = { status: "free", stage: -1, run: 0 };
+const FREE: TourState = { status: "free", stage: -1, step: -1, run: 0 };
 
 let state = FREE;
 const listeners = new Set<() => void>();
@@ -42,8 +44,8 @@ export function setTour(change: Partial<TourState>) {
   listeners.forEach((listener) => listener());
 }
 
-/** Time of the running tour. It changes every frame, so it stays outside the state. */
-export const tourClock = { seconds: 0 };
+/** Time of the running tour, and how far the opening stage is, from 0 to 1. Both change every frame, so they stay outside the state. */
+export const tourClock = { seconds: 0, opening: 0 };
 
 export function useTour() {
   return useSyncExternalStore(
@@ -57,7 +59,7 @@ export function useTour() {
 }
 
 export function startTour() {
-  setTour({ status: "running", stage: 0, run: state.run + 1 });
+  setTour({ status: "running", stage: 0, step: -1, run: state.run + 1 });
 }
 
 /** Opens the page for free scrolling and remembers that this visitor has seen the gate. */

@@ -2,7 +2,7 @@
 
 Agency website for Eutopia Stack, a digital product and web engineering studio in Warsaw.
 
-Next.js (App Router, static export), TypeScript, Tailwind CSS, Framer Motion, Three.js with React Three Fiber and drei, Lucide.
+Next.js (App Router, static export), TypeScript, Tailwind CSS, Framer Motion, Lucide.
 
 ## Run it
 
@@ -22,7 +22,10 @@ build time and defaults to `https://eutopiastack.netlify.app`.
 
 `main` is the portfolio version: a price estimator, with no forms, payments or contact details. `full-version` is an earlier
 version with orders and a privacy policy draft. `3d-version` is the 3D site: the order panel is complete, but payments and calls
-stop at a notice until their links are set. `3d-photo-scenes` keeps the earlier 3D site with photographic scenes and project concepts.
+stop at a notice until their links are set.
+
+Earlier looks of the 3D site are kept on branches: `3d-poland-map` (map of Poland), `3d-photo-scenes` (full-screen photographs) and
+`3d-warsaw-flight` (flight around the Palace of Culture).
 
 ## Links for payments and calls
 
@@ -30,35 +33,20 @@ stop at a notice until their links are set. `3d-photo-scenes` keeps the earlier 
 nothing is sent and nothing is charged. A Stripe Payment Link has one fixed amount, so variable deposits need a checkout session
 created on a server. The project brief typed into the order form is not stored anywhere yet.
 
-## The flight over Warsaw
+## The 3D scene
 
-One canvas sits behind the page. It shows Warsaw around the Palace of Culture and Science, and scrolling flies the camera through it:
-
-| Page | Camera |
-| --- | --- |
-| 0–25%, hero | Low view, looking up at the needle |
-| 25–55%, capabilities | A 120° orbit, with rings and beams over the streets. Each card lights a part of the tower |
-| 55–80%, sprint process | The climb over the city, while a route of light reaches one marker for each step |
-| 80–100%, quote builder and footer | A calm, hazy view |
-
-The positions of the sections on the page set these marks, so camera and text agree on every screen.
-
-- `src/lib/scene/flight.ts` holds the camera path for wide and tall screens.
-- `palace.ts` and `city.ts` build the Palace, the landmarks and the street blocks from code, with `kit.ts` as their toolbox. One unit
-  is ten metres. There are no downloaded models. Heights follow the real buildings, distances are shortened.
-- `materials.ts` draws windows, floodlights, traffic and light effects on the graphics card. The clock shows the time in Warsaw.
-- `warsaw.ts` puts it all together. `LOOKS` has the colours for night and day.
-- `src/components/WarsawPalaceScene3D.tsx` is the canvas. It lowers the glow and the sharpness on devices that can't keep up.
-- `ScrollHud.tsx` shows the progress and the height of the camera.
-
-The page is sent in a plain version with a still picture from `public/scene/` (`data-lite`). Devices without WebGL2 or scripts, with
-little memory, on data saver or with reduced motion keep it. The script in `src/app/layout.tsx` decides.
+One canvas sits behind the page and shows a small city on three layers: interface, logic and hosting. It is built from code in
+`src/lib/scene/city.ts`, with no downloaded models. `src/lib/scene/views.ts` holds the camera position for each section. Sections
+pick theirs with `data-view`, and `src/components/SceneLayer.tsx` pauses the scene while only solid sections are on the screen.
+`src/components/HeroScene3D.tsx` moves the camera and draws. It lowers the glow and the sharpness on devices that can't keep up.
+Devices without WebGL2, with little memory, on data saver or with reduced motion get the page without the scene (`data-lite`,
+set in `src/app/layout.tsx`).
 
 ## The guided tour
 
-First-time visitors see an entry panel (`src/components/EntryGate.tsx`). The tour (`src/components/GuidedTourController.tsx`) moves
-through the hero, the capabilities, the sprint process and the quote builder with captions, in 24 seconds or at the pace of the recording,
-and hands the page over at the end. `eutopia_tour_seen` in local storage keeps the panel away on later visits, and the sound wave button in the menu bar plays the tour again. Links with a `#section` and visitors with
+First-time visitors see an entry panel (`src/components/EntryGate.tsx`). The tour (`src/components/GuidedTourController.tsx`) scrolls
+through four stages with captions, in 24 seconds or at the pace of the recording, and hands the page over at the end. `eutopia_tour_seen` in local storage keeps the
+panel away on later visits, and the sound wave button in the menu bar plays the tour again. Links with a `#section` and visitors with
 reduced motion go straight to the page.
 
 - Sound: `src/lib/briefing-audio.ts` plays `public/audio/briefing-{lang}.mp3` where the file exists at build time, otherwise soft tones.
@@ -74,6 +62,6 @@ reduced motion go straight to the page.
 | Any text, in all four languages | `src/lib/translations.ts` |
 | Site address, contact email, call times | `src/lib/site-config.ts` |
 | Colours for both themes | `src/app/globals.css` |
-| Camera path | `src/lib/scene/flight.ts` |
+| Sample Live Build Room (demo only, no client data) | `src/components/LiveRoom.tsx`, `SampleSite.tsx` |
 
 `/?lang=pl` (or `fr`, `de`, `en`) opens the site in that language.
