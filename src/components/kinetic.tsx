@@ -1,9 +1,8 @@
 "use client";
 
-import { useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import * as m from "framer-motion/m";
-import { Fragment, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import type { Shape } from "@/lib/scene/shapes";
+import { Fragment, useRef, type PointerEvent, type ReactNode } from "react";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -127,35 +126,14 @@ export function Magnetic({ children, className }: { children: ReactNode; classNa
   );
 }
 
-/**
- * Section title with room for a picture made of blocks. The canvas in HeroSection.tsx sits behind the
- * page and looks for `data-shape`. The area stays see-through, everything below it is solid.
- */
-export function SectionHeader({ title, intro, shape }: { title: string; intro?: string; shape: Shape }) {
+/** Title of a section with one sentence below it. */
+export function SectionTitle({ title, intro, className = "" }: { title: string; intro?: string; className?: string }) {
   return (
-    <div className="shell grid items-center gap-6 pb-14 pt-16 md:min-h-[min(78svh,680px)] md:grid-cols-[1.15fr_1fr] md:gap-12 md:py-16 lite:min-h-0 lite:grid-cols-1 lite:pb-12 lite:pt-24">
-      <div className="max-md:order-2">
-        <h2 className="display text-[clamp(2.5rem,6vw,5.25rem)]">
-          <MaskedLetters text={title} />
-        </h2>
-        {intro && <p className="mt-5 max-w-[46ch] text-lg text-muted">{intro}</p>}
-      </div>
-      <div data-shape={shape} aria-hidden="true" className="h-[250px] md:h-[min(56svh,500px)] lite:hidden" />
-    </div>
-  );
-}
-
-/** A panel that swings up from lying flat as it enters the screen. It stands still while in use. */
-export function Rise({ children, className }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.62"] });
-  const [flat, setFlat] = useState(true);
-  useEffect(() => setFlat(document.documentElement.dataset.lite !== undefined), []);
-  const rotateX = useTransform(scrollYProgress, [0, 1], [24, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-  return (
-    <div ref={ref} className={className}>
-      <m.div style={flat ? undefined : { rotateX, scale, transformPerspective: 1200, transformOrigin: "50% 0%" }}>{children}</m.div>
+    <div className={className}>
+      <h2 className="display text-[clamp(2.1rem,4.2vw,3.6rem)]">
+        <MaskedLetters text={title} />
+      </h2>
+      {intro && <p className="mt-3 max-w-[52ch] text-lg leading-snug text-muted">{intro}</p>}
     </div>
   );
 }

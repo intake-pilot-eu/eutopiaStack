@@ -24,7 +24,7 @@ type QuoteSummaryProps = {
 /** The chosen package as a base plate, with one more slab for every extra. */
 function BuildStack({ ids }: { ids: string[] }) {
   return (
-    <svg viewBox="0 0 120 124" className="h-[104px] w-auto shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 120 124" className="h-[84px] w-auto shrink-0" aria-hidden="true">
       <path d="M60 60 116 90V98L60 121 4 98V90Z" fill="#1d4ed8" />
       <path d="M60 60 116 88 60 114 4 88Z" fill="#3b82f6" />
       <AnimatePresence>
@@ -76,7 +76,7 @@ export function QuoteSummary({ ref, quote, currency, intake, errors, onIntakeCha
           {options.optional && <span className="font-normal text-muted"> ({t.quote.fields.optional})</span>}
         </label>
         {id === "brief" ? (
-          <textarea {...shared} rows={3} maxLength={1500} placeholder={t.quote.fields.briefHint} />
+          <textarea {...shared} rows={2} maxLength={1500} placeholder={t.quote.fields.briefHint} />
         ) : (
           <input {...shared} type={options.type ?? "text"} autoComplete={options.autoComplete} maxLength={160} />
         )}
@@ -97,7 +97,7 @@ export function QuoteSummary({ ref, quote, currency, intake, errors, onIntakeCha
       aria-label={t.quote.step3}
       className="slab scroll-mt-24 rounded-xl border border-line bg-surface lg:sticky lg:top-[92px]"
     >
-      <div className="p-5 md:p-6">
+      <div className="p-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h3 className="title text-2xl">{t.quote.step3}</h3>
@@ -143,12 +143,12 @@ export function QuoteSummary({ ref, quote, currency, intake, errors, onIntakeCha
         </p>
       </div>
 
-      <div className="border-t border-line p-5 md:p-6">
+      <div className="border-t border-line p-5">
         <div className="grid gap-x-3 gap-y-3.5 sm:grid-cols-2">
           {field("name", { autoComplete: "name", half: true })}
           {field("email", { type: "email", autoComplete: "email", half: true })}
-          {field("company", { autoComplete: "organization", optional: true })}
-          {field("vat", { optional: true })}
+          {field("company", { autoComplete: "organization", optional: true, half: true })}
+          {field("vat", { optional: true, half: true })}
           {field("brief", {})}
         </div>
 

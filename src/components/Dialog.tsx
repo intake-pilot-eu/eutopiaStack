@@ -45,10 +45,7 @@ export function Dialog({ open, onClose, title, intro, closeLabel, wide = false, 
       {open && (
         <>
           <div className="sticky top-0 z-10 flex items-start justify-between gap-6 border-b border-line bg-bg px-5 py-4 md:px-8 md:py-5">
-            <div>
-              <h2 className="title text-xl md:text-2xl">{title}</h2>
-              {intro && <p className="mt-1 text-[0.9375rem] leading-snug text-muted">{intro}</p>}
-            </div>
+            <h2 className="title self-center text-xl md:text-2xl">{title}</h2>
             <button
               type="button"
               onClick={onClose}
@@ -58,7 +55,10 @@ export function Dialog({ open, onClose, title, intro, closeLabel, wide = false, 
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
-          <div className="px-5 py-6 md:px-8 md:py-7">{children}</div>
+          <div className="px-5 py-5 md:px-8 md:py-6">
+            {intro && <p className="mb-5 max-w-[80ch] leading-snug text-muted">{intro}</p>}
+            {children}
+          </div>
         </>
       )}
     </dialog>

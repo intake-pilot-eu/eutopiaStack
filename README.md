@@ -32,9 +32,10 @@ created on a server. The project brief typed into the order form is not stored a
 
 ## The 3D scene
 
-One canvas sits behind the page (`src/components/HeroScene3D.tsx`, React Three Fiber). `HeroSection.tsx` tells it what to show
-while the visitor scrolls: the glass and metal stack, then the screen made of blocks, then a picture beside each section title.
-Pictures are small character maps in `src/lib/scene/shapes.ts`; the blocks are in `src/lib/scene/block-scene.ts`.
+One canvas sits behind the page and shows a small city on three layers: interface, logic and hosting. It is built from code in
+`src/lib/scene/city.ts`, with no downloaded models. `src/lib/scene/views.ts` holds the camera position for each section. Sections
+pick theirs with `data-view`, and `src/components/SceneLayer.tsx` pauses the scene while only solid sections are on the screen.
+`src/components/HeroScene3D.tsx` moves the camera and draws. It lowers the glow and the sharpness on devices that can't keep up.
 Devices without WebGL2, with little memory, on data saver or with reduced motion get the page without the scene (`data-lite`,
 set in `src/app/layout.tsx`).
 
@@ -48,7 +49,7 @@ set in `src/app/layout.tsx`).
 | Colours for both themes | `src/app/globals.css` |
 | Concept projects and their matching packages | `src/lib/projects.ts` |
 | Project cards, floating parts, 3D inspector, interfaces | `src/components/ProjectCard3D.tsx`, `ProjectWidgets.tsx`, `ProjectInspector.tsx`, `WorkMockups.tsx` |
-| "Pick your industry" demos (starting figures: `docs/market-figures.md`) | `src/components/IndustryPicker.tsx`, `IndustryDemos.tsx` |
+| Industry demos (starting figures: `docs/market-figures.md`) | `src/components/IndustryPicker.tsx`, `IndustryDemos.tsx` |
 | Sample Live Build Room (demo only, no client data) | `src/components/LiveRoom.tsx` |
 
 `/?lang=pl` (or `fr`, `de`, `en`) opens the site in that language.

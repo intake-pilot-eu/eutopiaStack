@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
-          <style>{`.reveal{transform:none!important;opacity:1!important}.journey{height:auto!important}.journey-3d{display:none!important}`}</style>
+          <style>{`.reveal{transform:none!important;opacity:1!important}.scene-3d{display:none!important}`}</style>
         </noscript>
       </head>
       <body className="font-sans">

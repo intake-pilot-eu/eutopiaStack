@@ -23,6 +23,7 @@
   --slab-right: #0f1625;
   --slab-line: #4b5f82;
   --key-edge: #1e40af;
+  --side-light: 0.62;
   color-scheme: dark;
 }
 
@@ -43,6 +44,7 @@
   --slab-right: #c5d0e0;
   --slab-line: #8193ad;
   --key-edge: #172f7a;
+  --side-light: 0.9;
   color-scheme: light;
 }
 
@@ -114,15 +116,34 @@
     letter-spacing: -0.032em;
     line-height: 1.02;
   }
-  /* The giant name behind the blocks. */
-  .wordmark {
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 0.8;
-    font-size: min(17.7vw, 38svh);
+  /* A see-through panel over the 3D scene. */
+  .glass {
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--bg) 66%, transparent), color-mix(in srgb, var(--bg) 82%, transparent));
+    backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--accent) 45%, transparent),
+      0 24px 48px -24px rgb(3 6 14 / 0.5);
   }
-  /* A panel with a thick edge, like the blocks. */
+  /* The three project cards: one in front, two turned away at the sides. */
+  .flow-card {
+    transform: translateX(-50%);
+    transition:
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.8s;
+    z-index: 2;
+  }
+  .flow-card:not([data-place="0"]) {
+    --side: 1;
+    z-index: 1;
+    filter: brightness(var(--side-light)) saturate(0.85);
+    transform: translateX(calc(-50% + var(--side) * min(62%, 34vw))) perspective(1200px) translateZ(-260px)
+      rotateY(calc(var(--side) * -42deg));
+  }
+  .flow-card[data-place="-1"] {
+    --side: -1;
+  }
+  /* A panel with a thick edge, like a building block. */
   .slab {
     box-shadow:
       0 1px 0 var(--slab-line),
@@ -132,9 +153,7 @@
   }
   /* The floor of the project stage. */
   .stage {
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size: 44px 44px;
     background-position: center;
   }

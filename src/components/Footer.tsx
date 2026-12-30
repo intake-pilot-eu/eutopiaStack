@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { LanguageSwitcher, ThemeToggle } from "./Controls";
-import { MaskedWords } from "./kinetic";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -14,8 +13,8 @@ export function Footer() {
   useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="shell flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
+    <footer className="relative z-10 border-t border-line bg-bg/80 backdrop-blur-xl">
+      <div className="shell flex flex-col gap-6 py-8 md:flex-row md:items-end md:justify-between">
         <div>
           <Logo />
           <p className="mt-4 text-muted">
@@ -39,9 +38,6 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p aria-hidden="true" className="wordmark overflow-hidden whitespace-nowrap text-center">
-        <MaskedWords text="EUTOPIA" />
-      </p>
     </footer>
   );
 }

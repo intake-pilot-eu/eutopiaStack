@@ -37,7 +37,7 @@ const en = {
     ticker: ["Web Applications", "SaaS MVPs", "Conversion Websites", "E-Commerce Systems"],
     pause: "Pause animation",
     play: "Resume animation",
-    sub: "Our team works in fixed-scope sprints, so you know the price, the deadline and the deliverables before we write a line of code. Senior engineers handle every build from architecture to launch.",
+    sub: "A senior team, fixed-scope sprints. You know the price, the deadline and the deliverables before we write a line of code.",
     ctaQuote: "Build Instant Quote",
     ctaWork: "Explore 3D Showcase",
     layers: { interface: "Interface", payments: "Payments", logic: "Logic", data: "Data", hosting: "Hosting" },
@@ -52,8 +52,8 @@ const en = {
   statement:
     "Most of a website has been solved before. We keep those parts as tested modules, and spend your sprint on what only your business needs.",
   industries: {
-    title: "Pick your industry",
-    intro: "A good website can remove a cost you pay every month. Choose the business closest to yours and try the fix.",
+    title: "Try a fix for your industry",
+    intro: "Each of these businesses pays for a problem a good website can remove.",
     note: "Working demo with sample data. Nothing you enter leaves this page.",
     cta: "Estimate a build like this",
     clinic: {
@@ -126,8 +126,9 @@ const en = {
     type: "Type",
     sprint: "Sprint",
     title: "Flagship projects in 3D",
-    intro:
-      "Three flagship concept projects by our team. Open one to turn it in 3D, switch between desktop and mobile, and try the interface.",
+    intro: "Three concept projects by our team. Open one, turn it and press every button.",
+    previous: "Previous project",
+    next: "Next project",
     open: "Inspect in 3D",
     close: "Close",
     view: "Screen size",
@@ -193,7 +194,6 @@ const en = {
   },
   capabilities: {
     title: "Core capabilities",
-    intro: "One team covers the site, the software behind it and everything needed on launch day.",
     items: [
       {
         title: "Rapid Web Engineering",
@@ -297,6 +297,8 @@ const en = {
     title: "Watch your site being built",
     intro:
       "Every client gets a private link to a Live Build Room. Open it at any time to see the site as it stands, what we finished today and how long is left until launch.",
+    teaser: "A private link shows your site as it stands, every day of the sprint.",
+    open: "Open the sample room",
     demo: "Demo",
     note: "This sample room follows our Klinika Wilanów concept project through a four-day sprint. The client and the schedule are invented. Pick a day, or play the whole sprint.",
     link: "Private client link",
@@ -349,25 +351,21 @@ const en = {
       {
         when: "Day 1",
         title: "Architecture & Scope Lock",
-        body: "We agree on pages, features and integrations, then freeze the scope and the price.",
         get: "Signed-off scope and build plan",
       },
       {
         when: "Days 2–4",
         title: "UI/UX & Core Engineering",
-        body: "We assemble tested modules, design your interface and build the custom parts.",
         get: "A Live Build Room, updated daily",
       },
       {
         when: "Day 5",
         title: "QA, Localization & Speed Optimization",
-        body: "We test on real devices, check every language and tune loading speed.",
         get: "Test results and a Lighthouse report",
       },
       {
         when: "Launch",
         title: "Handover & 100% Code Ownership",
-        body: "We go live on your domain and hand over the repository, accounts, documentation and a short video guide.",
         get: "The full source code, in your name",
       },
     ],
@@ -397,7 +395,6 @@ const en = {
       },
     ],
   },
-  finale: { title: "Let's build yours.", body: "Choose a package, add what you need, and see the price and delivery time straight away." },
   footer: {
     location: "Warsaw, Poland",
     theme: "Theme",
@@ -436,7 +433,7 @@ const pl: Dictionary = {
     ticker: ["aplikacje webowe", "MVP dla SaaS", "strony, które sprzedają", "systemy e-commerce"],
     pause: "Zatrzymaj animację",
     play: "Wznów animację",
-    sub: "Pracujemy w sprintach o stałym zakresie, więc cenę, termin i efekt znasz, zanim napiszemy pierwszą linię kodu. Każdy projekt prowadzą doświadczeni inżynierowie, od architektury po wdrożenie.",
+    sub: "Doświadczony zespół i sprinty o stałym zakresie. Znasz cenę, termin i zakres prac, zanim napiszemy pierwszą linię kodu.",
     ctaQuote: "Wyceń projekt od ręki",
     ctaWork: "Zobacz projekty 3D",
     layers: { interface: "Interfejs", payments: "Płatności", logic: "Logika", data: "Dane", hosting: "Hosting" },
@@ -451,8 +448,8 @@ const pl: Dictionary = {
   statement:
     "Większość elementów strony ktoś już kiedyś dobrze rozwiązał. My trzymamy je jako sprawdzone moduły, a Twój sprint poświęcamy na to, czego potrzebuje tylko Twoja firma.",
   industries: {
-    title: "Wybierz swoją branżę",
-    intro: "Dobra strona może usunąć koszt, który ponosisz co miesiąc. Wybierz firmę najbliższą Twojej i wypróbuj rozwiązanie.",
+    title: "Wypróbuj rozwiązanie dla swojej branży",
+    intro: "Każda z tych firm płaci za problem, który może usunąć dobra strona.",
     note: "Działające demo z przykładowymi danymi. Nic, co tu wpiszesz, nie opuszcza tej strony.",
     cta: "Oszacuj taki projekt",
     clinic: {
@@ -525,8 +522,9 @@ const pl: Dictionary = {
     type: "Rodzaj",
     sprint: "Sprint",
     title: "Flagowe projekty w 3D",
-    intro:
-      "Trzy flagowe projekty koncepcyjne naszego zespołu. Otwórz dowolny, obróć go w 3D, przełącz widok komputera i telefonu i wypróbuj interfejs.",
+    intro: "Trzy projekty koncepcyjne naszego zespołu. Otwórz dowolny, obróć go i sprawdź każdy przycisk.",
+    previous: "Poprzedni projekt",
+    next: "Następny projekt",
     open: "Obejrzyj w 3D",
     close: "Zamknij",
     view: "Rozmiar ekranu",
@@ -592,7 +590,6 @@ const pl: Dictionary = {
   },
   capabilities: {
     title: "W czym jesteśmy mocni",
-    intro: "Jeden zespół odpowiada za stronę, oprogramowanie, które za nią stoi, i wszystko, co potrzebne w dniu startu.",
     items: [
       {
         title: "Szybka inżynieria webowa",
@@ -700,6 +697,8 @@ const pl: Dictionary = {
     title: "Zobacz, jak powstaje Twoja strona",
     intro:
       "Każdy klient dostaje prywatny link do Pokoju budowy. Możesz tam w każdej chwili sprawdzić, jak wygląda strona, co skończyliśmy dzisiaj i ile czasu zostało do startu.",
+    teaser: "Prywatny link pokazuje aktualny stan Twojej strony każdego dnia sprintu.",
+    open: "Otwórz przykładowy pokój",
     demo: "Demo",
     note: "Ten przykładowy pokój pokazuje czterodniowy sprint na naszym projekcie koncepcyjnym Klinika Wilanów. Klient i harmonogram są zmyślone. Wybierz dzień albo odtwórz cały sprint.",
     link: "Prywatny link klienta",
@@ -755,25 +754,21 @@ const pl: Dictionary = {
       {
         when: "Dzień 1",
         title: "Architektura i zamknięcie zakresu",
-        body: "Ustalamy podstrony, funkcje i integracje, a potem zamrażamy zakres i cenę.",
         get: "Zatwierdzony zakres i plan prac",
       },
       {
         when: "Dni 2–4",
         title: "UI/UX i główne prace inżynierskie",
-        body: "Składamy sprawdzone moduły, projektujemy interfejs i budujemy elementy na miarę.",
         get: "Pokój budowy aktualizowany codziennie",
       },
       {
         when: "Dzień 5",
         title: "Testy, lokalizacja i optymalizacja szybkości",
-        body: "Testujemy na prawdziwych urządzeniach, sprawdzamy każdy język i skracamy czas ładowania.",
         get: "Wyniki testów i raport Lighthouse",
       },
       {
         when: "Start",
         title: "Przekazanie i 100% praw do kodu",
-        body: "Uruchamiamy projekt w Twojej domenie i przekazujemy repozytorium, dostępy, dokumentację i krótki przewodnik wideo.",
         get: "Pełny kod źródłowy na Twoją firmę",
       },
     ],
@@ -802,10 +797,6 @@ const pl: Dictionary = {
         a: "Poprawki w ustalonym zakresie są częścią sprintu. Po starcie możesz prowadzić stronę samodzielnie albo dobrać miesięczną opiekę, która obejmuje aktualizacje, monitoring i dalszy rozwój. Nowe funkcje spoza zakresu wyceniamy jako osobny sprint.",
       },
     ],
-  },
-  finale: {
-    title: "Zbudujmy Twój projekt.",
-    body: "Wybierz pakiet, dodaj to, czego potrzebujesz, i od razu zobacz cenę oraz czas realizacji.",
   },
   footer: {
     location: "Warszawa, Polska",
@@ -843,7 +834,7 @@ const fr: Dictionary = {
     ticker: ["applications web", "MVP SaaS", "sites qui convertissent", "systèmes e-commerce"],
     pause: "Mettre l'animation en pause",
     play: "Reprendre l'animation",
-    sub: "Notre équipe travaille en sprints à périmètre fixe\u00a0: vous connaissez le prix, le délai et les livrables avant la première ligne de code. Des ingénieurs seniors suivent chaque projet, de l'architecture à la mise en ligne.",
+    sub: "Une équipe expérimentée et des sprints à périmètre fixe. Vous connaissez le prix, le délai et les livrables avant la première ligne de code.",
     ctaQuote: "Obtenir mon devis immédiat",
     ctaWork: "Explorer les projets 3D",
     layers: { interface: "Interface", payments: "Paiements", logic: "Logique", data: "Données", hosting: "Serveurs" },
@@ -858,9 +849,8 @@ const fr: Dictionary = {
   statement:
     "La plupart des composants d'un site existent déjà. Nous les gardons sous forme de modules éprouvés, et consacrons votre sprint à ce dont seule votre entreprise a besoin.",
   industries: {
-    title: "Choisissez votre secteur",
-    intro:
-      "Un bon site peut supprimer un coût que vous payez chaque mois. Choisissez l'activité la plus proche de la vôtre et essayez la solution.",
+    title: "Essayez une solution pour votre secteur",
+    intro: "Chacune de ces entreprises paie pour un problème qu'un bon site peut supprimer.",
     note: "Démo fonctionnelle avec des données d'exemple. Rien de ce que vous saisissez ne quitte cette page.",
     cta: "Estimer un projet similaire",
     clinic: {
@@ -933,8 +923,9 @@ const fr: Dictionary = {
     type: "Type",
     sprint: "Sprint",
     title: "Projets phares en 3D",
-    intro:
-      "Trois projets conceptuels phares de notre équipe. Ouvrez-en un pour le tourner en 3D, passer de l'ordinateur au mobile et essayer l'interface.",
+    intro: "Trois projets conceptuels de notre équipe. Ouvrez-en un, tournez-le et essayez chaque bouton.",
+    previous: "Projet précédent",
+    next: "Projet suivant",
     open: "Inspecter en 3D",
     close: "Fermer",
     view: "Taille d'écran",
@@ -1009,7 +1000,6 @@ const fr: Dictionary = {
   },
   capabilities: {
     title: "Nos expertises",
-    intro: "Une seule équipe pour le site, le logiciel qui le fait tourner et tout ce qu'il faut le jour du lancement.",
     items: [
       {
         title: "Ingénierie web rapide",
@@ -1122,6 +1112,8 @@ const fr: Dictionary = {
     title: "Regardez votre site se construire",
     intro:
       "Chaque client reçoit un lien privé vers sa salle de suivi. Ouvrez-la quand vous voulez pour voir l'état du site, ce que nous avons terminé aujourd'hui et le temps qui reste avant le lancement.",
+    teaser: "Un lien privé montre l'état de votre site chaque jour du sprint.",
+    open: "Ouvrir la salle d'exemple",
     demo: "Démo",
     note: "Cette salle d'exemple suit notre projet conceptuel Klinika Wilanów pendant un sprint de quatre jours. Le client et le calendrier sont fictifs. Choisissez un jour ou lancez tout le sprint.",
     link: "Lien client privé",
@@ -1181,25 +1173,21 @@ const fr: Dictionary = {
       {
         when: "Jour 1",
         title: "Architecture et périmètre figé",
-        body: "Nous définissons les pages, les fonctions et les intégrations, puis figeons le périmètre et le prix.",
         get: "Un périmètre validé et un plan de réalisation",
       },
       {
         when: "Jours 2–4",
         title: "UI/UX et développement principal",
-        body: "Nous assemblons des modules éprouvés, concevons votre interface et développons les parties sur mesure.",
         get: "Une salle de suivi, mise à jour chaque jour",
       },
       {
         when: "Jour 5",
         title: "Tests, localisation et optimisation de la vitesse",
-        body: "Nous testons sur de vrais appareils, vérifions chaque langue et affinons le temps de chargement.",
         get: "Les résultats des tests et un rapport Lighthouse",
       },
       {
         when: "Lancement",
         title: "Livraison et code 100\u00a0% à vous",
-        body: "Nous mettons en ligne sur votre domaine et remettons le dépôt, les accès, la documentation et un court guide vidéo.",
         get: "Le code source complet, à votre nom",
       },
     ],
@@ -1228,10 +1216,6 @@ const fr: Dictionary = {
         a: "Les révisions prévues dans le périmètre font partie du sprint. Après le lancement, vous pouvez gérer le site vous-même ou ajouter le forfait mensuel pour les mises à jour, la surveillance et les améliorations continues. Les nouvelles fonctions hors périmètre font l'objet d'un sprint distinct.",
       },
     ],
-  },
-  finale: {
-    title: "Construisons le vôtre.",
-    body: "Choisissez une formule, ajoutez ce qu'il vous faut et voyez aussitôt le prix et le délai.",
   },
   footer: {
     location: "Varsovie, Pologne",
@@ -1269,7 +1253,7 @@ const de: Dictionary = {
     ticker: ["Webanwendungen", "SaaS-MVPs", "Websites, die verkaufen", "E-Commerce-Systeme"],
     pause: "Animation anhalten",
     play: "Animation fortsetzen",
-    sub: "Wir arbeiten in Sprints mit festem Umfang. Sie kennen Preis, Termin und Ergebnis, bevor wir die erste Zeile Code schreiben. Erfahrene Entwickler betreuen jedes Projekt von der Architektur bis zum Launch.",
+    sub: "Ein erfahrenes Team und Sprints mit festem Umfang. Sie kennen Preis, Termin und Lieferumfang, bevor wir die erste Zeile Code schreiben.",
     ctaQuote: "Sofortangebot erstellen",
     ctaWork: "3D-Projekte ansehen",
     layers: { interface: "Oberfläche", payments: "Zahlungen", logic: "Logik", data: "Daten", hosting: "Hosting" },
@@ -1284,9 +1268,8 @@ const de: Dictionary = {
   statement:
     "Die meisten Teile einer Website sind längst gelöst. Wir halten sie als erprobte Module bereit und nutzen Ihren Sprint für das, was nur Ihr Unternehmen braucht.",
   industries: {
-    title: "Wählen Sie Ihre Branche",
-    intro:
-      "Eine gute Website kann Kosten beseitigen, die jeden Monat anfallen. Wählen Sie den Betrieb, der Ihrem am nächsten kommt, und testen Sie die Lösung.",
+    title: "Testen Sie eine Lösung für Ihre Branche",
+    intro: "Jedes dieser Unternehmen zahlt für ein Problem, das eine gute Website beseitigen kann.",
     note: "Funktionierende Demo mit Beispieldaten. Ihre Eingaben verlassen diese Seite nicht.",
     cta: "Ähnliches Projekt schätzen",
     clinic: {
@@ -1359,8 +1342,9 @@ const de: Dictionary = {
     type: "Art",
     sprint: "Sprint",
     title: "Unsere Projekte in 3D",
-    intro:
-      "Drei Konzeptprojekte unseres Teams. Öffnen Sie eines, drehen Sie es in 3D, wechseln Sie zwischen Desktop und Mobil und probieren Sie die Oberfläche aus.",
+    intro: "Drei Konzeptprojekte unseres Teams. Öffnen Sie eines, drehen Sie es und testen Sie jede Schaltfläche.",
+    previous: "Vorheriges Projekt",
+    next: "Nächstes Projekt",
     open: "In 3D ansehen",
     close: "Schließen",
     view: "Bildschirmgröße",
@@ -1426,7 +1410,6 @@ const de: Dictionary = {
   },
   capabilities: {
     title: "Unsere Leistungen",
-    intro: "Ein Team für die Website, die Software dahinter und alles, was Sie am Launch-Tag brauchen.",
     items: [
       {
         title: "Schnelles Web-Engineering",
@@ -1536,6 +1519,8 @@ const de: Dictionary = {
     title: "Sehen Sie zu, wie Ihre Website entsteht",
     intro:
       "Jeder Kunde erhält einen privaten Link zum Live-Bauraum. Dort sehen Sie jederzeit den aktuellen Stand der Website, was wir heute fertiggestellt haben und wie lange es bis zum Launch dauert.",
+    teaser: "Ein privater Link zeigt den Stand Ihrer Website an jedem Tag des Sprints.",
+    open: "Beispielraum öffnen",
     demo: "Demo",
     note: "Dieser Beispielraum zeigt unser Konzeptprojekt Klinika Wilanów in einem Vier-Tage-Sprint. Kunde und Zeitplan sind erfunden. Wählen Sie einen Tag oder spielen Sie den ganzen Sprint ab.",
     link: "Privater Kundenlink",
@@ -1588,25 +1573,21 @@ const de: Dictionary = {
       {
         when: "Tag 1",
         title: "Architektur & fester Umfang",
-        body: "Wir legen Seiten, Funktionen und Integrationen fest und fixieren dann Umfang und Preis.",
         get: "Freigegebener Umfang und Bauplan",
       },
       {
         when: "Tage 2–4",
         title: "UI/UX & Kernentwicklung",
-        body: "Wir setzen erprobte Module zusammen, gestalten Ihre Oberfläche und bauen die individuellen Teile.",
         get: "Ein Live-Bauraum, täglich aktualisiert",
       },
       {
         when: "Tag 5",
         title: "QA, Lokalisierung & Ladezeit",
-        body: "Wir testen auf echten Geräten, prüfen jede Sprache und optimieren die Ladezeit.",
         get: "Testergebnisse und ein Lighthouse-Bericht",
       },
       {
         when: "Launch",
         title: "Übergabe & 100\u00a0% Code-Besitz",
-        body: "Wir gehen auf Ihrer Domain live und übergeben Repository, Zugänge, Dokumentation und eine kurze Videoanleitung.",
         get: "Der gesamte Quellcode, auf Ihren Namen",
       },
     ],
@@ -1635,10 +1616,6 @@ const de: Dictionary = {
         a: "Änderungen im vereinbarten Umfang gehören zum Sprint. Nach dem Launch betreiben Sie die Seite selbst oder buchen die monatliche Betreuung mit Updates, Monitoring und laufenden Verbesserungen. Neue Funktionen außerhalb des Umfangs bieten wir als eigenen Sprint an.",
       },
     ],
-  },
-  finale: {
-    title: "Bauen wir Ihr Projekt.",
-    body: "Wählen Sie ein Paket, ergänzen Sie, was Sie brauchen, und sehen Sie sofort Preis und Lieferzeit.",
   },
   footer: {
     location: "Warschau, Polen",
