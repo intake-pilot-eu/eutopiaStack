@@ -44,7 +44,7 @@ const en = {
     lines: [
       "Welcome to Eutopia Stack. From the heart of Warsaw, we engineer high-velocity digital products, conversion websites, and scalable web applications for ambitious European teams.",
       "One team covers rapid web engineering, full-stack apps and launch systems, all built from tested modules.",
-      "Step inside our three flagship concepts, built in full 3D. Turn them, open them, try them.",
+      "Step inside three flagship concepts. Turn them, open them, try them.",
       "Now it's your turn. Choose a track and see your price live.",
     ],
   },
@@ -471,7 +471,7 @@ const pl: Dictionary = {
     lines: [
       "Witamy w Eutopia Stack. Z serca Warszawy tworzymy szybkie produkty cyfrowe, strony, które sprzedają, i skalowalne aplikacje webowe dla ambitnych zespołów z całej Europy.",
       "Jeden zespół: szybkie strony, aplikacje webowe i materiały na start, zbudowane ze sprawdzonych modułów.",
-      "Zajrzyj do naszych trzech flagowych koncepcji w pełnym 3D. Obróć je, otwórz i wypróbuj.",
+      "Zajrzyj do trzech flagowych koncepcji. Obróć je, otwórz i wypróbuj.",
       "Teraz Twoja kolej. Wybierz pakiet i od razu zobacz cenę.",
     ],
   },
@@ -903,7 +903,7 @@ const fr: Dictionary = {
     lines: [
       "Bienvenue chez Eutopia Stack. Au cœur de Varsovie, nous concevons des produits numériques rapides, des sites qui convertissent et des applications web évolutives pour des équipes européennes ambitieuses.",
       "Une seule équipe pour les sites rapides, les applications full-stack et le lancement, à partir de modules éprouvés.",
-      "Explorez trois concepts phares\u00a0: FinOps Flow, Klinika Wilanów et Veloce Gear EU. Tournez-les, ouvrez-les, essayez-les.",
+      "Explorez trois concepts phares. Tournez-les, ouvrez-les, essayez-les.",
       "À vous de jouer. Choisissez une formule et voyez votre prix en direct.",
     ],
   },
@@ -1353,7 +1353,7 @@ const de: Dictionary = {
     lines: [
       "Willkommen bei Eutopia Stack. Im Herzen von Warschau entwickeln wir schnelle digitale Produkte, Websites, die verkaufen, und skalierbare Web-Apps für ambitionierte Teams in Europa.",
       "Ein Team für schnelle Websites, Full-Stack-Apps und den Launch, gebaut aus erprobten Modulen.",
-      "Entdecken Sie unsere drei Konzeptprojekte, komplett in 3D. Drehen, öffnen, ausprobieren.",
+      "Entdecken Sie drei Konzepte. Drehen, öffnen, ausprobieren.",
       "Jetzt sind Sie dran. Paket wählen und den Preis sofort sehen.",
     ],
   },
