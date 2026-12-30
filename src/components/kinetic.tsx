@@ -45,6 +45,47 @@ export function MaskedWords({ text, onLoad = false, delay = 0 }: { text: string;
   );
 }
 
+/** Letters rise one after another when a heading scrolls into view. Words never break apart. */
+export function MaskedLetters({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  let index = 0;
+
+  return (
+    <span ref={ref} key={text}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {splitWords(text).map((parts, w) => (
+          <Fragment key={w}>
+            {w > 0 && " "}
+            {parts.map((part, p) => (
+              <span
+                key={p}
+                className="-mb-[0.18em] inline-block overflow-hidden whitespace-nowrap pb-[0.18em] pr-[0.04em] -mr-[0.04em] align-top"
+              >
+                {Array.from(part).map((letter, l) => {
+                  const i = index++;
+                  return (
+                    <m.span
+                      key={l}
+                      className="reveal inline-block"
+                      initial={{ y: "115%", rotate: 8 }}
+                      animate={inView ? { y: "0%", rotate: 0 } : undefined}
+                      transition={{ duration: 0.6, delay: i * 0.022, ease: EASE }}
+                    >
+                      {letter}
+                    </m.span>
+                  );
+                })}
+              </span>
+            ))}
+          </Fragment>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 /** Two stacked copies of a label. Hovering or focusing the parent `group` rolls one over the other. */
 export function RollLabel({ children }: { children: string }) {
   return (
@@ -87,7 +128,7 @@ export function Magnetic({ children, className }: { children: ReactNode; classNa
 }
 
 /**
- * Section title with room for a picture made of blocks. The canvas in Journey.tsx sits behind the
+ * Section title with room for a picture made of blocks. The canvas in HeroSection.tsx sits behind the
  * page and looks for `data-shape`. The area stays see-through, everything below it is solid.
  */
 export function SectionHeader({ title, intro, shape }: { title: string; intro?: string; shape: Shape }) {
@@ -95,7 +136,7 @@ export function SectionHeader({ title, intro, shape }: { title: string; intro?: 
     <div className="shell grid items-center gap-6 pb-14 pt-16 md:min-h-[min(78svh,680px)] md:grid-cols-[1.15fr_1fr] md:gap-12 md:py-16 lite:min-h-0 lite:grid-cols-1 lite:pb-12 lite:pt-24">
       <div className="max-md:order-2">
         <h2 className="display text-[clamp(2.5rem,6vw,5.25rem)]">
-          <MaskedWords text={title} />
+          <MaskedLetters text={title} />
         </h2>
         {intro && <p className="mt-5 max-w-[46ch] text-lg text-muted">{intro}</p>}
       </div>
@@ -136,7 +177,9 @@ export function Tilt({ children, className }: { children: ReactNode; className?:
   };
   return (
     <div className={className} onPointerMove={move} onPointerLeave={reset}>
-      <m.div style={{ rotateX, rotateY, transformPerspective: 1000 }}>{children}</m.div>
+      <m.div className="h-full [transform-style:preserve-3d]" style={{ rotateX, rotateY, transformPerspective: 1000 }}>
+        {children}
+      </m.div>
     </div>
   );
 }

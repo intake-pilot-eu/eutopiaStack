@@ -1,26 +1,26 @@
 import { Capabilities } from "@/components/Capabilities";
 import { FaqSection } from "@/components/FaqSection";
-import { Footer } from "@/components/Footer";
 import { Finale } from "@/components/Finale";
+import { Footer } from "@/components/Footer";
+import { HeroSection } from "@/components/HeroSection";
 import { IndustryPicker } from "@/components/IndustryPicker";
-import { Journey } from "@/components/Journey";
 import { LiveRoom } from "@/components/LiveRoom";
-import { Metrics } from "@/components/Metrics";
+import { HeroDetails } from "@/components/Metrics";
 import { Navbar } from "@/components/Navbar";
 import { QuoteBuilder } from "@/components/QuoteBuilder";
 import { SprintProcess } from "@/components/SprintProcess";
-import { WorkShowcase } from "@/components/WorkShowcase";
+import { WorkShowcase3D } from "@/components/WorkShowcase3D";
 
 export default function Home() {
   return (
     <>
       <Navbar />
       <main id="content">
-        <Journey />
+        <HeroSection />
         <div className="relative z-10 overflow-x-clip">
-          <Metrics />
+          <HeroDetails />
+          <WorkShowcase3D />
           <IndustryPicker />
-          <WorkShowcase />
           <LiveRoom />
           <Capabilities />
           <QuoteBuilder />

@@ -1,36 +1,32 @@
 import {
   Color,
-  DirectionalLight,
   DynamicDrawUsage,
   InstancedBufferAttribute,
   InstancedMesh,
   MathUtils,
   Matrix4,
   MeshStandardMaterial,
-  NeutralToneMapping,
-  PCFShadowMap,
   PerspectiveCamera,
-  PMREMGenerator,
   Quaternion,
-  Scene,
   SRGBColorSpace,
   Texture,
   TextureLoader,
   Vector3,
-  WebGLRenderer,
 } from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { voxels, type Shape } from "./shapes";
 
 /**
  * One set of blocks for the whole page. The opening uses a loose cloud, our logo as three stacked
- * plates, and a wall that works as a screen (`render`). Further down, the same blocks build a
- * picture beside each section title (`renderShape`).
+ * plates, and a wall that works as a screen (`update`). While the plates are glass (HeroScene3D.tsx),
+ * only a few blocks stay on them as metal nodes. Further down, the same blocks build a
+ * picture beside each section title (`updateShape`).
  */
 export type SceneState = {
   /** 0 to 1, from the loose cloud to the finished logo. */
   build: number;
+  /** 0 when the plates are made of blocks, 1 when they are glass. */
+  glass: number;
   /** 0 to 1, how far the three plates are pulled apart. */
   explode: number;
   /** 0 to 1, from the logo to the wall. */
@@ -49,10 +45,12 @@ export type SceneState = {
 /** Where on the screen a picture goes, in pixels. */
 export type Slot = { shape: Shape; x: number; y: number; size: number };
 export type LayerPoint = { x: number; y: number };
+/** Where the plates stand, for everything that has to line up with them. */
+export type StackPose = { x: number; y: number; scale: number; gap: number; turn: Quaternion };
 
-const VIEW = 20; // world units that fit in the height of the screen
-const FOV = 28;
-const DISTANCE = VIEW / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
+export const VIEW = 20; // world units that fit in the height of the screen
+export const FOV = 28;
+export const DISTANCE = VIEW / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
 const THICKNESS = 0.7;
 const X = new Vector3(1, 0, 0);
 const Y = new Vector3(0, 1, 0);
@@ -71,6 +69,35 @@ function randomizer(seed: number) {
   };
 }
 
+/** Blocks that stay on each glass plate, as positions from 0 to 1. */
+const NODES = [
+  [
+    [0.2, 0.2],
+    [0.34, 0.2],
+    [0.2, 0.34],
+    [0.76, 0.2],
+    [0.76, 0.48],
+    [0.34, 0.76],
+    [0.62, 0.76],
+  ],
+  [
+    [0.48, 0.48],
+    [0.62, 0.48],
+    [0.48, 0.62],
+    [0.2, 0.62],
+    [0.76, 0.2],
+    [0.76, 0.76],
+  ],
+  [
+    [0.2, 0.2],
+    [0.2, 0.48],
+    [0.2, 0.76],
+    [0.48, 0.2],
+    [0.48, 0.76],
+    [0.76, 0.48],
+  ],
+];
+
 /** Colours of the plain wall: the outline of a web page, drawn with blocks. */
 function pageColour(x: number, y: number) {
   if (y < 0.14) return x < 0.18 ? "#10b981" : x > 0.7 ? "#0b1220" : "#f8fafc";
@@ -84,35 +111,11 @@ function pageColour(x: number, y: number) {
   return "#f8fafc";
 }
 
-export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: boolean }) {
+export function createBlocks(camera: PerspectiveCamera, { small, anisotropy }: { small: boolean; anisotropy: number }) {
   const side = small ? 6 : 8;
   const count = side * side * 3;
   const cols = small ? 13 : 18;
   const rows = small ? 7 : 10;
-
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-  renderer.toneMapping = NeutralToneMapping;
-  renderer.shadowMap.enabled = !small;
-  renderer.shadowMap.type = PCFShadowMap;
-  let ratio = Math.min(devicePixelRatio, small ? 1.75 : 2);
-
-  const scene = new Scene();
-  const camera = new PerspectiveCamera(FOV, 1, 1, 120);
-  camera.position.z = DISTANCE;
-  const pmrem = new PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = environment.texture;
-  scene.environmentIntensity = 0.75;
-  pmrem.dispose();
-
-  const key = new DirectionalLight("#ffffff", 2.4);
-  key.position.set(-10, 22, 18);
-  key.castShadow = !small;
-  key.shadow.mapSize.set(1024, 1024);
-  Object.assign(key.shadow.camera, { left: -16, right: 16, top: 14, bottom: -14, near: 1, far: 70 });
-  key.shadow.bias = -0.0015;
-  key.shadow.normalBias = 0.03;
-  scene.add(key);
 
   const uniforms = {
     uTop: { value: new Texture() },
@@ -125,7 +128,10 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute vec2 aCell;\nvarying vec2 vCell;\nvarying vec3 vLocal;\nvarying float vFace;")
+      .replace(
+        "#include <common>",
+        "#include <common>\nattribute vec2 aCell;\nvarying vec2 vCell;\nvarying vec3 vLocal;\nvarying float vFace;",
+      )
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvCell = aCell;\nvLocal = position;\nvFace = normal.y;");
     shader.fragmentShader = shader.fragmentShader
       .replace(
@@ -144,6 +150,10 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
         diffuseColor.rgb = mix(diffuseColor.rgb, screen * 0.3, screenOn);`,
       )
       .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += screen * screenOn * 0.72;")
+      .replace(
+        "#include <roughnessmap_fragment>",
+        "#include <roughnessmap_fragment>\n// Matte, so that studio light doesn't wash out dark screens.\nroughnessFactor = mix(roughnessFactor, 1.0, screenOn);",
+      )
       .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor *= 1.0 - screenOn;");
   };
 
@@ -152,7 +162,6 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
   mesh.frustumCulled = false;
   mesh.castShadow = mesh.receiveShadow = !small;
-  scene.add(mesh);
 
   // Where every block belongs in each shape.
   const random = randomizer(71);
@@ -170,8 +179,10 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
     const angle = random() * Math.PI * 2;
     const reach = 11 + random() * 13;
     const debris = random() * Math.PI * 2;
+    const cell = (value: number) => Math.round(value * (side - 1));
     return {
       layer,
+      node: NODES[layer].some(([x, y]) => cell(x) === col && cell(y) === row),
       stack: new Vector3(col - (side - 1) / 2, 1 - layer, row - (side - 1) / 2),
       wall: inWall
         ? new Vector3(wallCol - (cols - 1) / 2, (rows - 1) / 2 - wallRow, 0)
@@ -180,7 +191,7 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
       out: new Vector3((random() - 0.5) * 46, (random() - 0.5) * 30, DISTANCE + 4 + random() * 10),
       turn: new Quaternion().setFromAxisAngle(new Vector3(random() - 0.5, random() - 0.5, random() - 0.5).normalize(), 1 + random() * 5),
       inWall,
-      delayBuild: clamp(((2 - layer) + (col + row) / (side * 2) + random() * 0.6) / 3.4),
+      delayBuild: clamp((2 - layer + (col + row) / (side * 2) + random() * 0.6) / 3.4),
       delayWall: random(),
       delayFlip: inWall ? clamp((wallCol / cols + wallRow / rows) / 2 + random() * 0.08) : random(),
       bulge: 3 + random() * 7,
@@ -204,7 +215,8 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
   function setTheme(theme: string) {
     const dark = theme !== "light";
     layerColours = [new Color(dark ? "#3b82f6" : "#2563eb"), new Color(dark ? "#e8eef8" : "#172136"), new Color("#10b981")];
-    scene.environmentIntensity = dark ? 0.62 : 0.95;
+    material.metalness = dark ? 0.55 : 0.3;
+    material.roughness = dark ? 0.26 : 0.36;
   }
   setTheme("dark");
   const inks: Record<string, Color> = {
@@ -227,7 +239,7 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
         if (mine !== request) return next.forEach((texture) => texture.dispose());
         next.forEach((texture) => {
           texture.colorSpace = SRGBColorSpace;
-          texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          texture.anisotropy = Math.min(8, anisotropy);
         });
         textures.forEach((texture) => texture.dispose());
         textures = next;
@@ -241,10 +253,6 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
     if (w === width && h === height) return;
     width = w;
     height = h;
-    renderer.setPixelRatio(ratio);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
   }
 
   const position = new Vector3();
@@ -262,6 +270,7 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
   const part = new Quaternion();
   const point = { x: 0, y: 0, strength: 0 };
   let spin = 0;
+  const pose: StackPose = { x: 0, y: 0, scale: 1, gap: 1, turn: new Quaternion() };
   const layerPoints: LayerPoint[] = [0, 1, 2].map(() => ({ x: 0, y: 0 }));
 
   // The pointer eases in and out, so blocks never jump.
@@ -286,17 +295,16 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
     mesh.setColorAt(i, colour);
   }
 
-  function draw() {
+  function commit() {
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    renderer.render(scene, camera);
   }
 
   let current = "";
   let morph = 0;
 
   /** Builds the picture for a section. Blocks travel there from wherever they were last. */
-  function renderShape({ shape, x, y, size }: Slot, pointer: SceneState["pointer"], still: boolean, delta: number) {
+  function updateShape({ shape, x, y, size }: Slot, pointer: SceneState["pointer"], still: boolean, delta: number) {
     const follow = followPointer(pointer, delta);
     if (!still) spin += delta;
     if (shape !== current) {
@@ -336,7 +344,10 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
       const block = blocks[i];
       let target = cell;
       if (isLogo) {
-        position.set(block.stack.x * 1.03, block.stack.y * side * 0.29, block.stack.z * 1.03).multiplyScalar(cell).applyQuaternion(stackTurn);
+        position
+          .set(block.stack.x * 1.03, block.stack.y * side * 0.29, block.stack.z * 1.03)
+          .multiplyScalar(cell)
+          .applyQuaternion(stackTurn);
         quaternion.copy(stackTurn);
         colour.copy(layerColours[block.layer]);
       } else {
@@ -346,7 +357,11 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
           if (shape === "gear") position.applyAxisAngle(wallPosition.set(0, 0, 1), spin * 0.25);
           position.applyQuaternion(stackTurn);
           quaternion.copy(wallTurn);
-          if (shape === "gear") quaternion.copy(stackTurn).multiply(part.setFromAxisAngle(wallPosition.set(0, 0, 1), spin * 0.25)).multiply(part.setFromAxisAngle(X, Math.PI / 2));
+          if (shape === "gear")
+            quaternion
+              .copy(stackTurn)
+              .multiply(part.setFromAxisAngle(wallPosition.set(0, 0, 1), spin * 0.25))
+              .multiply(part.setFromAxisAngle(X, Math.PI / 2));
           colour.copy(voxel.ink === "B" ? layerColours[0] : voxel.ink === "W" ? layerColours[1] : inks[voxel.ink]);
         } else {
           // Spare blocks circle the picture. Most of them stay hidden.
@@ -375,10 +390,10 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
       }
       place(i, target);
     }
-    draw();
+    commit();
   }
 
-  function render(state: SceneState, delta: number) {
+  function update(state: SceneState, delta: number) {
     current = "";
     const viewWidth = VIEW * camera.aspect;
     const wide = camera.aspect > 1.05;
@@ -390,8 +405,12 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
     const wallProgress = state.wall;
     const wallEase = ease(wallProgress);
 
-    const stackScale = wide ? Math.min((viewWidth * 0.4) / (side * 1.42), (VIEW * 0.64) / (side * 1.32)) : Math.min((viewWidth * 0.74) / (side * 1.42), (VIEW * 0.36) / (side * 1.3));
-    const wallScale = wide ? Math.min((viewWidth * 0.53) / cols, (VIEW * 0.68) / rows) : Math.min((viewWidth * 0.9) / cols, (VIEW * 0.42) / rows);
+    const stackScale = wide
+      ? Math.min((viewWidth * 0.37) / (side * 1.42), (VIEW * 0.62) / (side * 1.32))
+      : Math.min((viewWidth * 0.74) / (side * 1.42), (VIEW * 0.36) / (side * 1.3));
+    const wallScale = wide
+      ? Math.min((viewWidth * 0.53) / cols, (VIEW * 0.68) / rows)
+      : Math.min((viewWidth * 0.9) / cols, (VIEW * 0.42) / rows);
     const stackSize = MathUtils.lerp(stackScale, stackScale * (wide ? 0.82 : 0.8), explode);
     const gap = MathUtils.lerp(side * 0.29, side * 0.55, explode);
 
@@ -399,7 +418,7 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
     wallBase.setFromAxisAngle(Y, wide ? -0.3 + drift * 0.35 : drift * 0.5);
     sway.setFromAxisAngle(Y, point.x * 0.16 * point.strength).multiply(part.setFromAxisAngle(X, -point.y * 0.1 * point.strength));
 
-    centre.set(wide ? state.side * viewWidth * 0.225 : 0, wide ? 0.2 : VIEW * 0.17, 0);
+    centre.set(wide ? state.side * viewWidth * 0.235 : 0, wide ? 0.2 : VIEW * 0.17, 0);
     const wallX = wide ? viewWidth * 0.185 : 0;
     const wallY = wide ? 0 : VIEW * 0.15;
 
@@ -421,9 +440,14 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
       const spread = 1.03 + explode * 0.12;
 
       // Logo
-      position.set(block.stack.x * spread, block.stack.y * gap, block.stack.z * spread).multiplyScalar(stackSize).applyQuaternion(stackTurn);
+      const solid = state.glass > 0 ? ease(stagger(1 - state.glass, block.delayWall, 0.5)) : 1;
+      const raised = block.node ? (1 - solid) * 0.56 : 0;
+      position
+        .set(block.stack.x * spread, block.stack.y * gap + raised, block.stack.z * spread)
+        .multiplyScalar(stackSize)
+        .applyQuaternion(stackTurn);
       quaternion.copy(stackTurn);
-      let size = stackSize;
+      let size = stackSize * (block.node ? MathUtils.lerp(0.86, 1, solid) : Math.max(0.0001, solid));
       colour.copy(layerColours[block.layer]);
       let centreX = centre.x;
       let centreY = centre.y;
@@ -479,43 +503,46 @@ export function createBlockScene(canvas: HTMLCanvasElement, { small }: { small: 
 
       place(i, size);
     }
-    draw();
+    commit();
+
+    pose.x = centre.x;
+    pose.y = centre.y;
+    pose.scale = stackSize;
+    pose.gap = gap;
+    pose.turn.copy(sway).multiply(stackTurn);
 
     // Screen positions of the outer corner of each plate, for the labels.
     for (let layer = 0; layer < 3; layer++) {
       const reach = (side / 2) * (1 + explode * 0.12);
-      position.set(reach, (1 - layer) * gap, reach).multiplyScalar(stackSize).applyQuaternion(stackTurn).applyQuaternion(sway);
+      position
+        .set(reach, (1 - layer) * gap, reach)
+        .multiplyScalar(stackSize)
+        .applyQuaternion(stackTurn)
+        .applyQuaternion(sway);
       position.x += centre.x;
       position.y += centre.y;
       position.project(camera);
       layerPoints[layer].x = ((position.x + 1) / 2) * width;
       layerPoints[layer].y = ((1 - position.y) / 2) * height;
     }
-    return layerPoints;
   }
 
   return {
-    render,
-    renderShape,
+    mesh,
+    side,
+    pose,
+    layerPoints,
+    update,
+    updateShape,
     resize,
     setTheme,
     setScreens,
-    /** Fewer pixels for devices that can't keep up. Returns false when there is nothing left to save. */
-    lower() {
-      if (ratio <= 0.8) return false;
-      ratio = Math.max(0.75, ratio * 0.72);
-      renderer.setPixelRatio(ratio);
-      renderer.setSize(width, height, false);
-      return true;
-    },
     dispose() {
       request++;
       textures.forEach((texture) => texture.dispose());
       geometry.dispose();
       material.dispose();
       mesh.dispose();
-      environment.dispose();
-      renderer.dispose();
     },
   };
 }

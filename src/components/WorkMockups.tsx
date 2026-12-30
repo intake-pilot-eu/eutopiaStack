@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { formatPrice } from "@/lib/pricing";
 import { useLanguage } from "@/providers/LanguageProvider";
 
@@ -31,7 +31,7 @@ export function FinOpsMockup() {
   return (
     <div className="@container bg-[#101312] text-[#f2f5ee]">
       <div className="grid min-h-[400px] @2xl:grid-cols-[180px_1fr]">
-        <div className="flex gap-1 overflow-x-auto border-b border-[#2b312d] p-3 @2xl:flex-col @2xl:border-b-0 @2xl:border-r @2xl:p-4">
+        <div className="flex gap-1 overflow-x-auto border-b border-[#2b312d] p-3 @2xl:flex-col @2xl:overflow-visible @2xl:border-b-0 @2xl:border-r @2xl:p-4">
           <p className="mr-3 shrink-0 self-center whitespace-nowrap font-bold @2xl:mb-5 @2xl:self-start @2xl:px-3">
             FinOps <span className="text-[#c5f04a]">Flow</span>
           </p>
@@ -89,11 +89,16 @@ export function FinOpsMockup() {
           {tab === 1 && (
             <ul>
               {INVOICES.map((invoice) => (
-                <li key={invoice.client} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#2b312d] py-4">
+                <li
+                  key={invoice.client}
+                  className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#2b312d] py-4"
+                >
                   <span className="font-medium">{invoice.client}</span>
                   <span className="flex items-center gap-4 text-sm">
                     <span className="tabular-nums">{euro(invoice.amount)}</span>
-                    <span className={`rounded px-2 py-1 font-medium ${invoice.paid ? "bg-[#c5f04a] text-[#101312]" : "bg-[#3a2f17] text-[#ffd479]"}`}>
+                    <span
+                      className={`rounded px-2 py-1 font-medium ${invoice.paid ? "bg-[#c5f04a] text-[#101312]" : "bg-[#3a2f17] text-[#ffd479]"}`}
+                    >
                       {invoice.paid ? copy.paid : copy.due}
                     </span>
                   </span>
@@ -128,7 +133,7 @@ export function FinOpsMockup() {
   );
 }
 
-const KLINIKA = {
+export const KLINIKA = {
   pl: {
     lead: "Umów wizytę u specjalisty na Wilanowie",
     doctors: ["Kardiologia", "Dermatologia", "Ortopedia"],
@@ -150,32 +155,48 @@ const SLOTS = [
   ["09:00", "11:45", "15:30", "17:15"],
 ];
 
-export function KlinikaMockup() {
+const CLINIC_COLOURS = { green: "#1f5a46", navy: "#24477f" };
+export type ClinicColour = keyof typeof CLINIC_COLOURS;
+
+/**
+ * `stage` lets the Live Build Room show the site half built:
+ * 1 wireframe, 2 colours and specialists, 3 booking, 4 languages. The default is the finished site.
+ */
+export function KlinikaMockup({ stage = 5, colour = "green" }: { stage?: number; colour?: ClinicColour }) {
   const { lang } = useLanguage();
   const [chosen, setChosen] = useState<"pl" | "en" | null>(null);
   const site = chosen ?? (lang === "pl" ? "pl" : "en");
   const copy = KLINIKA[site];
+  const main = CLINIC_COLOURS[colour];
   const [doctor, setDoctor] = useState(0);
   const [slot, setSlot] = useState<string | null>("09:15");
   const [booked, setBooked] = useState(false);
 
+  if (stage === 1) return <KlinikaWireframe />;
+
   return (
-    <div lang={site} className="@container min-h-[400px] bg-[#e9f0ea] text-[#17352b]">
+    <div
+      lang={site}
+      className={`@container min-h-[400px] transition-colors duration-500 ${colour === "navy" ? "bg-[#e8edf5] text-[#172844]" : "bg-[#e9f0ea] text-[#17352b]"}`}
+      style={{ "--main": main } as CSSProperties}
+    >
       <div className="flex items-center justify-between gap-4 px-5 py-4 @2xl:px-8">
         <p className="font-bold">Klinika Wilanów</p>
-        <div className="flex rounded-full bg-white p-0.5">
-          {(["pl", "en"] as const).map((code) => (
-            <button
-              key={code}
-              type="button"
-              aria-pressed={site === code}
-              onClick={() => setChosen(code)}
-              className="min-h-9 min-w-10 rounded-full px-3 text-sm font-semibold outline-[#1f5a46] aria-pressed:bg-[#1f5a46] aria-pressed:text-white"
-            >
-              {code.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        {stage > 3 && (
+          <div className="flex rounded-full bg-white p-0.5">
+            {(["pl", "en"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={site === code}
+                onClick={() => setChosen(code)}
+                className="min-h-9 min-w-10 rounded-full px-3 text-sm font-semibold outline-(--main) aria-pressed:bg-(--main) aria-pressed:text-white"
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div className="grid gap-6 px-5 pb-7 pt-3 @2xl:grid-cols-2 @2xl:gap-10 @2xl:px-8 @2xl:pt-8">
         <p className="max-w-[14ch] text-4xl font-semibold leading-[1.08] tracking-tight @2xl:text-5xl">{copy.lead}</p>
@@ -191,51 +212,87 @@ export function KlinikaMockup() {
                   setSlot(null);
                   setBooked(false);
                 }}
-                className="min-h-10 rounded-full border border-[#a9beb2] px-4 text-sm font-medium outline-[#1f5a46] aria-pressed:border-[#1f5a46] aria-pressed:bg-[#1f5a46] aria-pressed:text-white"
+                className="min-h-10 rounded-full border border-[#a9beb2] px-4 text-sm font-medium outline-(--main) aria-pressed:border-(--main) aria-pressed:bg-(--main) aria-pressed:text-white"
               >
                 {name}
               </button>
             ))}
           </div>
-          <p className="mb-2 mt-5 text-sm font-medium">{copy.pick}</p>
-          <div className="grid grid-cols-4 gap-2">
-            {SLOTS[doctor].map((time) => (
+          {stage > 2 && (
+            <>
+              <p className="mb-2 mt-5 text-sm font-medium">{copy.pick}</p>
+              <div className="grid grid-cols-4 gap-2">
+                {SLOTS[doctor].map((time) => (
+                  <button
+                    key={time}
+                    type="button"
+                    aria-pressed={slot === time}
+                    onClick={() => {
+                      setSlot(time);
+                      setBooked(false);
+                    }}
+                    className="min-h-11 rounded-lg bg-[#eef2f1] text-sm font-semibold tabular-nums outline-(--main) hover:bg-[#d6e4da] aria-pressed:bg-[#ffd9a8]"
+                  >
+                    {time}
+                  </button>
+                ))}
+              </div>
               <button
-                key={time}
                 type="button"
-                aria-pressed={slot === time}
-                onClick={() => {
-                  setSlot(time);
-                  setBooked(false);
-                }}
-                className="min-h-11 rounded-lg bg-[#e9f0ea] text-sm font-semibold tabular-nums outline-[#1f5a46] hover:bg-[#d6e4da] aria-pressed:bg-[#ffd9a8]"
+                disabled={!slot || booked}
+                onClick={() => setBooked(true)}
+                className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-(--main) px-4 font-semibold text-white outline-(--main) disabled:bg-[#d6e4da] disabled:text-[#17352b]"
               >
-                {time}
+                {booked && <Check className="size-5" aria-hidden="true" />}
+                {booked ? `${copy.done}, ${slot}` : copy.book}
               </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            disabled={!slot || booked}
-            onClick={() => setBooked(true)}
-            className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#17352b] px-4 font-semibold text-white outline-[#1f5a46] disabled:bg-[#d6e4da] disabled:text-[#17352b]"
-          >
-            {booked && <Check className="size-5" aria-hidden="true" />}
-            {booked ? `${copy.done}, ${slot}` : copy.book}
-          </button>
+            </>
+          )}
         </div>
       </div>
     </div>
   );
 }
 
-const SHELLS = [
+function KlinikaWireframe() {
+  const box = "rounded border-2 border-dashed border-[#77818c]";
+  return (
+    <div className="@container min-h-[400px] bg-[#eef0f2]">
+      <div className="flex items-center justify-between px-5 py-4 @2xl:px-8">
+        <span className="h-5 w-28 bg-[#17352b]/20" />
+        <span className={`h-9 w-20 ${box}`} />
+      </div>
+      <div className="grid gap-6 px-5 pb-7 pt-3 @2xl:grid-cols-2 @2xl:gap-10 @2xl:px-8 @2xl:pt-8">
+        <div className="space-y-3">
+          <span className="block h-9 w-4/5 bg-[#17352b]/20" />
+          <span className="block h-9 w-3/5 bg-[#17352b]/20" />
+          <span className="block h-9 w-2/3 bg-[#17352b]/20" />
+        </div>
+        <div className={`grid gap-4 p-5 ${box}`}>
+          <div className="flex gap-2">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className={`h-10 grow ${box}`} />
+            ))}
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={`h-11 ${box}`} />
+            ))}
+          </div>
+          <span className="h-12 bg-[#17352b]/20" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const SHELLS = [
   { body: "#ff5a1f", shade: "#d9430d", trim: "#1b1b19" },
   { body: "#2a2b2e", shade: "#17181a", trim: "#ff5a1f" },
   { body: "#8cc6e0", shade: "#62a6c4", trim: "#1b1b19" },
 ];
 
-function Jacket({ body, shade, trim }: (typeof SHELLS)[number]) {
+export function Jacket({ body, shade, trim }: (typeof SHELLS)[number]) {
   return (
     <svg viewBox="0 0 240 240" className="mx-auto block h-auto w-full max-w-[250px]" aria-hidden="true">
       <path d="M84 40 40 62 14 176 48 188 66 116Z" fill={shade} />

@@ -15,7 +15,6 @@ export function Navbar() {
 
   const links = [
     { href: "#work", label: t.nav.work },
-    { href: "#room", label: t.nav.room },
     { href: "#capabilities", label: t.nav.capabilities },
     { href: "#process", label: t.nav.process },
     { href: "#quote", label: t.nav.quote },
@@ -53,7 +52,7 @@ export function Navbar() {
         </a>
 
         <nav aria-label={t.nav.label} className="hidden xl:block">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-7">
             {links.map((link) => (
               <li key={link.href}>
                 <a href={link.href} className="group relative block whitespace-nowrap py-2 text-[0.9375rem] font-medium">
@@ -87,7 +86,11 @@ export function Navbar() {
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-line bg-bg xl:hidden">
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-line bg-bg xl:hidden"
+      >
         <nav aria-label={t.nav.label} className="shell py-6">
           <ul>
             {links.map((link) => (

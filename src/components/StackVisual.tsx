@@ -80,7 +80,14 @@ export function StackVisual({ active, labels }: { active: number; labels: Record
               </Slab>
             </m.g>
             <path d={`M${CX + HALF_W + 8} ${y}H${CX + HALF_W + 34}`} stroke="var(--slab-line)" />
-            <circle cx={CX + HALF_W + 42} cy={y} r="5" fill={on ? "var(--ok)" : "none"} stroke={on ? "var(--ok)" : "var(--slab-line)"} strokeWidth="1.5" />
+            <circle
+              cx={CX + HALF_W + 42}
+              cy={y}
+              r="5"
+              fill={on ? "var(--ok)" : "none"}
+              stroke={on ? "var(--ok)" : "var(--slab-line)"}
+              strokeWidth="1.5"
+            />
             <text x={CX + HALF_W + 56} y={y + 7} fontSize="20" fontWeight="560" fill={on ? "var(--ink)" : "var(--muted)"}>
               {labels[id]}
             </text>

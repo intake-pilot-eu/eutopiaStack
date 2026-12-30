@@ -40,7 +40,7 @@ export function Dialog({ open, onClose, title, intro, closeLabel, wide = false, 
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
-      className={`m-auto max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-xl border border-line bg-bg text-ink ${wide ? "max-w-[1080px]" : "max-w-[600px]"}`}
+      className={`m-auto max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-xl border border-line bg-bg text-ink ${wide ? "max-w-[1240px]" : "max-w-[600px]"}`}
     >
       {open && (
         <>

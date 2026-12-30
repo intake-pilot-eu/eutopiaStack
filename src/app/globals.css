@@ -2,6 +2,8 @@
 
 /* Set by the boot script for reduced motion, weak devices and browsers without WebGL. */
 @custom-variant lite (&:where([data-lite] *));
+/* Room for the key figures at the bottom of the first screen. */
+@custom-variant tall (@media (min-width: 768px) and (min-height: 760px));
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
@@ -127,6 +129,14 @@
       0 10px 0 var(--slab-left),
       0 11px 0 var(--slab-line),
       0 34px 50px -18px rgb(3 6 14 / 0.45);
+  }
+  /* The floor of the project stage. */
+  .stage {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: center;
   }
   .title {
     font-stretch: 108%;

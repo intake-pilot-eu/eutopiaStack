@@ -46,13 +46,13 @@ const organization = {
 };
 
 /**
- * Runs before first paint. Theme: saved choice, then the system preference, dark otherwise.
+ * Runs before first paint. Theme: saved choice, dark otherwise.
  * Lite: weak devices, data saving, reduced motion and browsers without WebGL get the page without 3D.
  * Language: ?lang= in the address, then the saved choice, then the browser language.
  */
 const bootScript = `(function(){var d=document.documentElement,s=null,l=null;
 try{s=localStorage.getItem("theme");l=localStorage.getItem("lang")}catch(e){}
-if(s!=="light"&&s!=="dark")s=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+if(s!=="light"&&s!=="dark")s="dark";
 d.dataset.theme=s;
 var ok=["en","pl","fr","de"],q=new URLSearchParams(location.search).get("lang");
 l=[q,l].concat((navigator.languages||[]).map(function(x){return x.slice(0,2).toLowerCase()})).find(function(x){return ok.indexOf(x)>-1})||"en";

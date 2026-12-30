@@ -24,7 +24,15 @@ function Panes({ left, right }: { left: ReactNode; right: ReactNode }) {
   );
 }
 
-type SliderProps = { label: string; text: string; min: number; max: number; step: number; value: number; onChange: (value: number) => void };
+type SliderProps = {
+  label: string;
+  text: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  onChange: (value: number) => void;
+};
 
 function Slider({ label, text, onChange, ...input }: SliderProps) {
   return (
@@ -104,7 +112,9 @@ export function WaitingListDemo() {
                 <li key={visit.time} className="flex min-h-16 items-center gap-4 border-b border-line py-2">
                   <span className="w-12 shrink-0 font-semibold tabular-nums">{visit.time}</span>
                   <span className="min-w-0 grow leading-snug">
-                    {name ?? <span className="text-muted">{offer && slot === i ? fill(copy.offering, { name: offer.name }) : copy.free}</span>}
+                    {name ?? (
+                      <span className="text-muted">{offer && slot === i ? fill(copy.offering, { name: offer.name }) : copy.free}</span>
+                    )}
                     {fromList && (
                       <span className="flex items-center gap-1.5 text-[0.9375rem] text-ok">
                         <Check className="size-4 shrink-0" aria-hidden="true" />
@@ -214,7 +224,8 @@ export function DirectOrderDemo() {
     setAmounts(amounts.map((amount, i) => (i === index ? Math.min(9, Math.max(0, amount + by)) : amount)));
     setOrdered(false);
   };
-  const step = "grid size-11 shrink-0 place-items-center rounded-lg border border-field transition-colors hover:border-ink aria-disabled:opacity-40";
+  const step =
+    "grid size-11 shrink-0 place-items-center rounded-lg border border-field transition-colors hover:border-ink aria-disabled:opacity-40";
 
   return (
     <Panes
@@ -228,11 +239,25 @@ export function DirectOrderDemo() {
                   <span className="block font-semibold">{dish}</span>
                   <span className="text-muted">{money(prices[i])}</span>
                 </span>
-                <button type="button" aria-label={fill(copy.remove, { dish })} aria-disabled={amounts[i] === 0} onClick={() => change(i, -1)} className={step}>
+                <button
+                  type="button"
+                  aria-label={fill(copy.remove, { dish })}
+                  aria-disabled={amounts[i] === 0}
+                  onClick={() => change(i, -1)}
+                  className={step}
+                >
                   <Minus className="size-4" aria-hidden="true" />
                 </button>
-                <span aria-live="polite" className="w-5 text-center font-semibold tabular-nums">{amounts[i]}</span>
-                <button type="button" aria-label={fill(copy.add, { dish })} aria-disabled={amounts[i] === 9} onClick={() => change(i, 1)} className={step}>
+                <span aria-live="polite" className="w-5 text-center font-semibold tabular-nums">
+                  {amounts[i]}
+                </span>
+                <button
+                  type="button"
+                  aria-label={fill(copy.add, { dish })}
+                  aria-disabled={amounts[i] === 9}
+                  onClick={() => change(i, 1)}
+                  className={step}
+                >
                   <Plus className="size-4" aria-hidden="true" />
                 </button>
               </li>
@@ -296,7 +321,15 @@ export function PriceRangeDemo() {
         <>
           <h3 className="title text-xl">{copy.customer}</h3>
           <div className="mt-4">
-            <Slider label={copy.usage} text={`${number(usage)}\u00a0kWh`} min={2000} max={12000} step={500} value={usage} onChange={setUsage} />
+            <Slider
+              label={copy.usage}
+              text={`${number(usage)}\u00a0kWh`}
+              min={2000}
+              max={12000}
+              step={500}
+              value={usage}
+              onChange={setUsage}
+            />
           </div>
           <fieldset className="mt-5">
             <legend>{copy.roof}</legend>
@@ -318,7 +351,12 @@ export function PriceRangeDemo() {
             </div>
           </fieldset>
           <label className="mt-5 flex min-h-12 items-center gap-3">
-            <input type="checkbox" checked={battery} onChange={(event) => setBattery(event.target.checked)} className="size-5 shrink-0 accent-accent" />
+            <input
+              type="checkbox"
+              checked={battery}
+              onChange={(event) => setBattery(event.target.checked)}
+              className="size-5 shrink-0 accent-accent"
+            />
             {copy.battery}
           </label>
           <dl className="mt-5 border-t border-line pt-5" aria-live="polite">
@@ -336,7 +374,13 @@ export function PriceRangeDemo() {
           <h3 className="title text-xl">{copy.rates}</h3>
           <div className="mt-4 space-y-4">
             <Slider label={copy.perKw} text={money(perKw)} {...perKwRange} value={perKw} onChange={setPerKw} />
-            <Slider label={copy.batteryPrice} text={money(batteryPrice)} {...batteryRange} value={batteryPrice} onChange={setBatteryPrice} />
+            <Slider
+              label={copy.batteryPrice}
+              text={money(batteryPrice)}
+              {...batteryRange}
+              value={batteryPrice}
+              onChange={setBatteryPrice}
+            />
           </div>
           <p className="mt-6 text-[0.9375rem] leading-snug text-muted">{copy.basis}</p>
         </>

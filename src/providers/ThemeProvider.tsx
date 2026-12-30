@@ -12,31 +12,13 @@ function applyTheme(theme: Theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#09090b" : "#ffffff");
 }
 
-function savedTheme() {
-  try {
-    return localStorage.getItem("theme");
-  } catch {
-    return null;
-  }
-}
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const update = (next: Theme) => {
-      applyTheme(next);
-      setTheme(next);
-    };
-    update(window.__boot?.theme ?? "dark");
-
-    // Follow system changes until the visitor makes a choice of their own.
-    const query = matchMedia("(prefers-color-scheme: light)");
-    const onChange = () => {
-      if (!savedTheme()) update(query.matches ? "light" : "dark");
-    };
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    const saved = window.__boot?.theme ?? "dark";
+    applyTheme(saved);
+    setTheme(saved);
   }, []);
 
   const toggleTheme = useCallback(() => {

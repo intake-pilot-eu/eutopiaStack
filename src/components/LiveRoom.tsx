@@ -8,24 +8,23 @@ import { useEffect, useRef, useState } from "react";
 import { fill } from "@/lib/translations";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Button } from "./Button";
-import type { Facade } from "./ConceptMockups";
 import { Rise, SectionHeader } from "./kinetic";
+import type { ClinicColour } from "./WorkMockups";
 
 const loading = () => <div className="h-[560px] bg-raised" />;
-const Preview = dynamic(() => import("./ConceptMockups").then((file) => file.TopolaMockup), { loading });
+const Preview = dynamic(() => import("./WorkMockups").then((file) => file.KlinikaMockup), { loading });
 
-const LAUNCH = 6;
-// Days and hours left on each evening of the sample week, and at midday on day 5.
+const LAUNCH = 5;
+// Days and hours left on each evening of the sample sprint, and at midday on day 4.
 const TIME_LEFT = [
-  [3, 23],
   [2, 23],
   [1, 23],
   [0, 23],
   [0, 5],
 ];
-const FACADES: { id: Facade; colour: string }[] = [
-  { id: "brick", colour: "#a84f38" },
-  { id: "green", colour: "#4d6b57" },
+const COLOURS: { id: ClinicColour; colour: string }[] = [
+  { id: "green", colour: "#1f5a46" },
+  { id: "navy", colour: "#24477f" },
 ];
 
 /** A sample of the private room a client gets. Everything in it is invented and stays in the browser. */
@@ -34,7 +33,7 @@ export function LiveRoom() {
   const copy = t.room;
   const [stage, setStage] = useState(3);
   const [playing, setPlaying] = useState(false);
-  const [facade, setFacade] = useState<Facade>("brick");
+  const [main, setMain] = useState<ClinicColour>("green");
   const ref = useRef<HTMLDivElement>(null);
   const near = useInView(ref, { once: true, margin: "600px 0px" });
 
@@ -55,17 +54,17 @@ export function LiveRoom() {
   const [days, hours] = TIME_LEFT[stage - 1] ?? [0, 0];
   const timeLeft = live ? copy.live : [days > 0 && unit(days, "day"), unit(hours, "hour")].filter(Boolean).join(" ");
 
-  const choice = stage > 1 && stage < 5 && (
+  const choice = stage > 1 && stage < LAUNCH - 1 && (
     <fieldset>
       <legend className="title text-lg">{copy.choice.title}</legend>
       <p className="mt-2 text-[0.9375rem] leading-snug text-muted">{copy.choice.body}</p>
       <div className="mt-4 grid max-w-sm grid-cols-2 gap-2.5">
-        {FACADES.map(({ id, colour }) => (
+        {COLOURS.map(({ id, colour }) => (
           <button
             key={id}
             type="button"
-            aria-pressed={facade === id}
-            onClick={() => setFacade(id)}
+            aria-pressed={main === id}
+            onClick={() => setMain(id)}
             className="flex min-h-11 items-center gap-2.5 rounded-lg border border-field px-3 font-semibold hover:border-ink aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink"
           >
             <span aria-hidden="true" className="size-5 rounded-sm" style={{ background: colour }} />
@@ -103,7 +102,7 @@ export function LiveRoom() {
             <div ref={ref} className="slab overflow-hidden rounded-xl border border-field bg-bg">
               <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 p-5 md:p-7">
                 <div>
-                  <h3 className="title text-2xl">Topola 9</h3>
+                  <h3 className="title text-2xl">Klinika Wilanów</h3>
                   <p className="mt-1 flex items-center gap-2 text-[0.9375rem] text-muted">
                     <Link2 className="size-4 shrink-0" aria-hidden="true" />
                     {copy.link}
@@ -125,7 +124,7 @@ export function LiveRoom() {
                 </div>
               </div>
 
-              <div role="group" aria-label={copy.days} className="grid grid-cols-3 gap-px border-y border-line bg-line sm:grid-cols-6">
+              <div role="group" aria-label={copy.days} className="grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-5">
                 {copy.stages.map((_, i) => (
                   <button
                     key={i}
@@ -135,7 +134,7 @@ export function LiveRoom() {
                       setPlaying(false);
                       setStage(i + 1);
                     }}
-                    className="relative min-h-12 bg-bg px-2 py-3 font-semibold text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-raised aria-pressed:text-ink"
+                    className="relative min-h-12 bg-bg max-sm:last:col-span-2 px-2 py-3 font-semibold text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-raised aria-pressed:text-ink"
                   >
                     {name(i + 1)}
                     <span
@@ -152,9 +151,9 @@ export function LiveRoom() {
                     <span aria-hidden="true" className={`size-2.5 rounded-full ${live ? "bg-ok" : "bg-accent"}`} />
                     {live ? copy.online : copy.preview}
                   </p>
-                  {/* On small screens the choice sits right above the building it changes. */}
+                  {/* On small screens the choice sits right above the page it changes. */}
                   {choice && <div className="border-b border-line p-5 md:px-7 lg:hidden">{choice}</div>}
-                  <div className="grid grow grid-cols-[minmax(0,1fr)]">{near ? <Preview stage={stage} facade={facade} /> : loading()}</div>
+                  <div className="grid grow grid-cols-[minmax(0,1fr)]">{near ? <Preview stage={stage} colour={main} /> : loading()}</div>
                 </div>
 
                 <div className="flex flex-col gap-8 p-5 md:p-7">
